@@ -314,6 +314,22 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
 - Footer: the message has its own space (`flex: 1 1 260px`, it wraps to two lines) so the buttons stay on one row
   at 1100px. A hint in the footer (a practice hint, a reset note) goes at the first change, as every footer message.
 
+## Status labels (agreed 2026-11-29, LensLoom)
+- A status fact is a word plus a line icon in the status colours (rule 3), never colour alone and never a text mark
+  (✓ i ! ✕: a plain "i" looked like a typo to the user) or an emoji (⚠).
+- `.tag`: inline-flex, gap 6px, padding `1px 8px`, radius 6px, 12.5px weight 600; colour `--<status>` on
+  `--<status>-soft`. The icon is the shared `.ic` (stroke 1.8) at 14px, as GlyphGarage's `.pill .ic`.
+- Four kinds, one icon each (24px viewBox), kept in one map in the page's script:
+  - good (`--perfect`): tick `M5 12.5l4.5 4.5L19 7.5`;
+  - information (`--good`): circle r 9 plus `M12 11v6M12 7.5h.01`;
+  - warning (`--marginal`): triangle `M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z`
+    plus `M12 9v4M12 17h.01`;
+  - fault (`--tight`): circle r 9 plus `m15 9-6 6M9 9l6 6`.
+- Help has a row for each kind, built from the same map (for example `<span data-tag="ok">Good</span>` filled at
+  start), so Help and the page never differ.
+- Reference: LensLoom `web/app.html` (`MARK`, `tag()`). Not aligned yet: TensorTailor's `.tag` (no icon) and
+  GlyphGarage's "⚠" text warnings; align them when that app is next changed, with the user's OK.
+
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
   `--line-2` box, radius 10px, padding 16px, muted 13px centred text. Say what will be there and how to get it (with
