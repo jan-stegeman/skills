@@ -353,6 +353,11 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   is left out. The tick box and the group `select` belong to the step where they act (not every step shows them).
 - Ticked photos show a bar at the bottom of the list (`position: sticky; bottom: 0`, `--panel`, `--pop`, radius 12px)
   with the count, the fields and the buttons of the action, and a hint line that says what the action does.
+- Tick all (agreed 2026-11-29, LensLoom Photos step; the user chose one button over one per row, after pictures): a
+  small secondary button (`.sbtn.small`, tick-box line icon) at the right end of the list's header line (beside the
+  set's name and count; `margin-left: auto; align-self: center`), labelled with what one click does: "Tick all 30
+  photos", or "Untick all" when every photo shown is ticked (then it removes only those ticks; ticks in other sets
+  stay). Hidden while no photos are shown. The focus stays on it, and its label follows ticks made by hand.
 - Check: equal photo heights within a row (measure the `img` boxes), no horizontal scroll at 1600 and 1100 px, light
   and dark.
 
