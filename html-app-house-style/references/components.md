@@ -330,6 +330,27 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
 - Reference: LensLoom `web/app.html` (`MARK`, `tag()`). Not aligned yet: TensorTailor's `.tag` (no icon) and
   GlyphGarage's "⚠" text warnings; align them when that app is next changed, with the user's OK.
 
+## Photo tiles (agreed 2026-11-29, LensLoom Train)
+- For a set of photos the user works through one by one (pick, sort, caption). Reference: LensLoom `web/app.html`
+  (`.ph`, `photoTile()`, Train view, Photos step).
+- Grid `repeat(auto-fill, minmax(190px, 1fr))`, gap 12px (4 per row at 1600 px, 2 at 1100 px with a 300px side
+  column). Groups get an `h3` with a `--muted` count ("8 photos"); an empty group shows an `.empty-state` that says
+  what belongs there.
+- Tile: `--panel-2` + `--elev`, radius 10px, `overflow: hidden`, a flex column. The photo is a preview from the
+  server, `aspect-ratio: 4 / 5` and `object-fit: cover` on the `img` itself (on its box, a tall photo would stretch
+  the box), `loading="lazy"`, `alt=""` (the name and caption are next to it).
+- A tick box at the top left on the photo: 28px `--glass` square, radius 7px, `--elev`, a 16px checkbox with
+  `accent-color: var(--accent)` and its own `aria-label` ("Tick <name>"). A ticked tile gets a 2px `--accent` inset
+  ring drawn by `::after` on top of the photo (a ring on the tile itself hides under the photo).
+- Under the photo (padding `8px 10px 10px`, gap 6px): the file name 11.5px `--mono` `--muted`, one line with an
+  ellipsis and the whole name as `title`; beside it a small `select` (28px, 12px) for the photo's group; then the
+  text box (`textarea.fld`, 4 rows, 12.5px/1.45), and a note line for a status label ("No caption yet") that is
+  hidden while empty. Every field has a `name` and an `aria-label` with the photo's name.
+- Ticked photos show a bar at the bottom of the list (`position: sticky; bottom: 0`, `--panel`, `--pop`, radius 12px)
+  with the count, the fields and the buttons of the action, and a hint line that says what the action does.
+- Check: equal photo heights within a row (measure the `img` boxes), no horizontal scroll at 1600 and 1100 px, light
+  and dark.
+
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
   `--line-2` box, radius 10px, padding 16px, muted 13px centred text. Say what will be there and how to get it (with
