@@ -356,6 +356,18 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
 - Check: equal photo heights within a row (measure the `img` boxes), no horizontal scroll at 1600 and 1100 px, light
   and dark.
 
+## Sample grid (agreed 2026-11-29, LensLoom Train; the user chose the order after pictures of a long grid)
+- For pictures made at several moments with the same prompts (a training's checkpoints): one ROW per moment, one
+  COLUMN per prompt. Grid `76px repeat(N, minmax(0, 200px))`, gap `10px 12px`; column heads 12.5px weight 600
+  `--muted` ("Close-up", "Half body", "Full body"); the row head in `--mono` 12.5px weight 600 `--text-2` ("Step 750").
+- The NEWEST row is at the top (the user: no scrolling to the newest during a long run); while it runs, a waiting row
+  for the next moment comes first: dashed `--line-2` boxes, radius 10px, `--faint` 12px text ("in about 20 min").
+  Every grid of the same pictures (LensLoom Train and Pick the best) uses the same order.
+- Pictures: square (`aspect-ratio: 1`, `object-fit: cover`), radius 10px, `--panel-2` + `--elev`, at most 200 px
+  wide (wider made 10 rows far too long), `alt` with the prompt's column and the row ("Close-up at step 750").
+- Check: the newest row first, no horizontal scroll at 1600 and 1100 px, light and dark. Reference: LensLoom
+  `web/app.html` (`.smp`, Train step).
+
 ## Check box with its text (agreed 2026-11-29, LensLoom; GlyphGarage's `.dt-check`)
 - An on/off option inside a form or an action bar (not a setting of the app: that is a `.toggle` switch). One
   `label.dt-check` holds the native checkbox and ONE `<span>` with the text: `display: inline-flex; align-items:
