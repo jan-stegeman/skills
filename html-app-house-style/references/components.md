@@ -373,6 +373,22 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
 - Check: the newest row first, no horizontal scroll at 1600 and 1100 px, light and dark. Reference: LensLoom
   `web/app.html` (`.smp`, Train step).
 
+## Long job progress (agreed 2026-11-29, LensLoom Train; the user: "I see nothing", layout chosen after pictures)
+- For a job of minutes to hours (a training): the `.prog` box (`--sunken`, radius 10px) with the bar and its Stop
+  button, a text line with the step AND its percentage ("Step 210 of 1,500 (14%): training"), then a labelled list
+  (`dl`, the app's fact-list style, never small mono lines): **Running for** (since this start), **Time left** with
+  the clock time ("about 1 h 56 min, ready around 21:58"), **Speed**, the job's quality figure with a short
+  explanation ("Loss 0.312 (it goes down slowly, with ups and downs)"), and **Next pictures** (what comes next, when).
+- Before the first step: the `progress` has NO value (indeterminate, so no "0%" for a screen reader) and a block of
+  `--accent` moves to and fro on the bar (`background` on the element, 1.8s, standing still under reduced motion),
+  with **What happens** in one sentence and how long that usually takes.
+- The list is not a live region (it changes every 2 s); the state tag above it is. The time left comes from the speed
+  of the recent part of the job plus pauses still to come, never from the average since the start.
+- While it runs, the side bar's session list shows one more line in every view: `--accent` label "Training:" plus
+  the step and the time left; the view opens on its progress step when the user has not chosen another step.
+- Check: loading and running states, light and dark, 1600 and 1100 px. Reference: LensLoom `web/app.html`
+  (`#trnProg`, `#trnLive`, `#sideTrain`).
+
 ## Check box with its text (agreed 2026-11-29, LensLoom; GlyphGarage's `.dt-check`)
 - An on/off option inside a form or an action bar (not a setting of the app: that is a `.toggle` switch). One
   `label.dt-check` holds the native checkbox and ONE `<span>` with the text: `display: inline-flex; align-items:
