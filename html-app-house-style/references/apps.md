@@ -8,6 +8,7 @@ Each app has its own accent, so the user sees at once which app is open. Everyth
 | TensorTailor | `D:\AI\tools\llmfit-studio` | jan-stegeman/tensortailor | `tt-theme` | indigo | "T" line icon |
 | GlyphGarage | `D:\AI\tools\glyph-garage` | jan-stegeman/glyphgarage (private) | `gg-theme` | teal | "G" with a spark |
 | PromptPrism | `D:\AI\tools\prompt-prism` | jan-stegeman/promptprism (planned, private) | `pp-theme` | fuchsia | prism: triangle, one ray in, two out |
+| LensLoom | `D:\AI\tools\lens-loom` | jan-stegeman/lensloom (private) | `ll-theme` | violet | lens aperture (Lucide "aperture", ISC) |
 
 ## Accent tokens
 
@@ -51,6 +52,23 @@ Note: teal is close to the green status colour (`--perfect`), so GlyphGarage's "
 
 Contrast measured in headless Chrome: accent on panel 6.3:1 light / 7.4:1 dark, on bg 5.8:1 / 8.0:1, button text
 6.3:1 / 7.9:1.
+
+### LensLoom: violet (chosen by the user 2026-11-28 from violet, lime/olive and graphite)
+
+LensLoom is the first app with a local server (Python on 127.0.0.1, keeps the Flux model loaded); its page talks only
+to that server. Preview: `D:\AI\tools\lens-loom\design\accent-preview.html`.
+
+| Token | Light | Dark |
+|---|---|---|
+| `--accent` | `#6d28d9` | `#a78bfa` |
+| `--accent-2` | `#5b21b6` | `#8b5cf6` |
+| `--accent-soft` | `rgba(109, 40, 217, .09)` | `rgba(167, 139, 250, .13)` |
+| `--accent-text` | `#ffffff` | `#120a24` |
+| `--accent-ring` | `rgba(109, 40, 217, .3)` | `rgba(167, 139, 250, .35)` |
+| logo 1 / 2 / 3 / glow | `#c4b5fd` / `#8b5cf6` / `#4c1d95` / `rgba(139, 92, 246, .42)` | same |
+
+Contrast measured in headless Chrome: accent on panel 7.1:1 light / 6.7:1 dark, on bg 6.6:1 / 7.2:1, button text
+7.1:1 / 7.0:1.
 
 ## Picking a colour for a new app
 
