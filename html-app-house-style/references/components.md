@@ -351,13 +351,23 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
 - Check: equal photo heights within a row (measure the `img` boxes), no horizontal scroll at 1600 and 1100 px, light
   and dark.
 
+## Check box with its text (agreed 2026-11-29, LensLoom; GlyphGarage's `.dt-check`)
+- An on/off option inside a form or an action bar (not a setting of the app: that is a `.toggle` switch). One
+  `label.dt-check` holds the native checkbox and ONE `<span>` with the text: `display: inline-flex; align-items:
+  center; gap: 8px; font-size: 13px`, the checkbox with `margin: 0` and `accent-color: var(--accent)`. Loose text
+  nodes beside an inner `<span>` each get the gap, so wrap all text in that one span.
+- The text says what happens, with an example in brackets when it helps ("Number the photos (mylora_01, mylora_02
+  …)"); a `title` may add the detail. In GlyphGarage's forms it has `margin-top: 12px`; in a flex bar no margin.
+
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
   `--line-2` box, radius 10px, padding 16px, muted 13px centred text. Say what will be there and how to get it (with
   the key, `<kbd>`), and offer one way on: a button (Load an example, only when there are examples) or a "Go to …"
   link (`a.sbtn`, no underline) whose click opens that stage and moves the focus to it in the side bar.
 - A drop zone is NOT an empty-state box: a 2px dashed `--line-2` border, radius 12px, `--sunken`, min-height 240px,
-  centred text, and a 36px picture line icon (stroke 1.5) in `--faint` above it.
+  centred text, and a 36px picture line icon (stroke 1.5) in `--faint` above it. It always has a "Choose …" button
+  (`.sbtn`, opening a hidden `input type=file`) in its text, for the keyboard (PromptPrism, LensLoom); a drop next to
+  the zone is stopped on `window`, so Chrome never leaves the app to show the file.
 - A side-bar item that is not built yet: a small "soon" tag (`--sunken`, `--faint`, 10.5px) with a screen-reader comma.
 - A grey (disabled) main button gets a line under it that says why and what to do; that line is its
   `aria-describedby`.
