@@ -346,6 +346,11 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   ellipsis and the whole name as `title`; beside it a small `select` (28px, 12px) for the photo's group; then the
   text box (`textarea.fld`, 4 rows, 12.5px/1.45), and a note line for a status label ("No caption yet") that is
   hidden while empty. Every field has a `name` and an `aria-label` with the photo's name.
+- Actions for that one photo (agreed 2026-11-29, LensLoom Captions step: "Ask the AI", and "Undo" after it) are small
+  secondary buttons (`.sbtn.small`) in one row under the text box (flex, wrap, gap 6px), before the note line. A
+  button that works for a while keeps the focus: `aria-disabled="true"` with the grey look of a disabled button and a
+  label that says it works ("Asking the AI…"), never `disabled` (that drops the focus). In a read-only folder the row
+  is left out. The tick box and the group `select` belong to the step where they act (not every step shows them).
 - Ticked photos show a bar at the bottom of the list (`position: sticky; bottom: 0`, `--panel`, `--pop`, radius 12px)
   with the count, the fields and the buttons of the action, and a hint line that says what the action does.
 - Check: equal photo heights within a row (measure the `img` boxes), no horizontal scroll at 1600 and 1100 px, light
@@ -358,6 +363,17 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   nodes beside an inner `<span>` each get the gap, so wrap all text in that one span.
 - The text says what happens, with an example in brackets when it helps ("Number the photos (mylora_01, mylora_02
   …)"); a `title` may add the detail. In GlyphGarage's forms it has `margin-top: 12px`; in a flex bar no margin.
+
+## Shape buttons (agreed 2026-11-29, LensLoom Create; the user's idea, as Google Flow)
+- Buttons that choose an aspect ratio show a small outline of that shape ABOVE the ratio: a 20px `svg` (24px
+  viewBox) with one `rect`, `rx` 2, no fill, `stroke: currentColor`, width 1.75, its longest side 18 and centred,
+  drawn from the ratio itself (one helper, such as LensLoom's `shapeIcon("16:9")`), never 10 loose pictures.
+- The button is a column (`inline-flex`, `flex-direction: column`, gap 3px, padding `5px 10px`, min-height 50px);
+  the selected one has the group's selected colours, so the outline follows the text. The icon is
+  `aria-hidden="true"`: the button's name stays "16:9"; its `title` still says what the shape is for.
+- Check: every outline has its button's real ratio (within 1 %), all buttons stay on one row at 1600 and 1100 px
+  (LensLoom: 10 shapes), light and dark. Reference: LensLoom `web/app.html` (`#ratios`, `shapeIcon()`). Not aligned
+  yet: PromptPrism's Crop ratios (text only); align them when that app is next changed, with the user's OK.
 
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
