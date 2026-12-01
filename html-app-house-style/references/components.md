@@ -368,7 +368,9 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
 - The NEWEST row is at the top (the user: no scrolling to the newest during a long run); while it runs, a waiting row
   for the next moment comes first: dashed `--line-2` boxes, radius 10px, `--faint` 12px text ("in about 20 min").
   Every grid of the same pictures (LensLoom Train and Pick the best) uses the same order.
-- Pictures: square (`aspect-ratio: 1`, `object-fit: cover`), radius 10px, `--panel-2` + `--elev`, at most 200 px
+- Pictures: square (`aspect-ratio: 1`, `object-fit: cover`) when the pictures are square; pictures of another shape
+  (LensLoom Pick the best, 768 × 1024) keep that shape (`aspect-ratio` from their width and height, also for the
+  waiting boxes), so a crop never cuts off a head or feet. Radius 10px, `--panel-2` + `--elev`, at most 200 px
   wide (wider made 10 rows far too long), `alt` with the prompt's column and the row ("Close-up at step 750").
 - An action per row (agreed 2026-12-01, LensLoom Pick the best "Keep"): a `.sbtn small` with its line icon UNDER
   the row head's label (row head `flex-direction: column`, gap 8px, the button in the app font 600 12.5px, not mono),
