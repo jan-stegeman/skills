@@ -408,6 +408,56 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   (LensLoom: 10 shapes), light and dark. Reference: LensLoom `web/app.html` (`#ratios`, `shapeIcon()`). Not aligned
   yet: PromptPrism's Crop ratios (text only); align them when that app is next changed, with the user's OK.
 
+## Form and result side by side (agreed 2026-12-01, LensLoom Create; the user chose "A: large picture" after three live examples)
+- A page where you set things up and see the result: two cards in a grid `minmax(340px, 5fr) minmax(0, 7fr)`, gap
+  16px, `align-items: start` (PromptPrism's `.ex-grid` proportions), both `max-width: none`. At 1180 px or less one
+  column, the result right after the form. TensorTailor keeps its 3 columns; GlyphGarage's `.qr-grid` stays 1.15 / .85.
+- The result card sticks while the form scrolls: `position: sticky; top: 0` (Chrome counts from inside the scroll
+  area's padding, so 0 is the card's own place) and is never taller than the window: `max-height: calc(var(--content-h)
+  - 2 * var(--content-pad-top))`, with `--content-h` set on `.content` by a ResizeObserver (its `clientHeight`). It is a
+  flex column, so its list part scrolls inside it. Not sticky and no max height in one column.
+- Folding blocks in the form: `details` with a 1px `--line` top border, the summary a flex row: the name 650 14px
+  `--display` with ▸ / ▾ (`--faint`, 16px wide, as the folding table heads), and while closed a summary of its
+  settings NOW on one line (13px `--muted`, ellipsis), hidden while open. One function fills every summary, called
+  after every input in the card (one frame later, after the control's own handler) and after code that fills in
+  settings. Open or closed is remembered per block in one localStorage key (`<prefix>-create-folds`), but only for
+  the user's own clicks on a name (the summary's click marks the block; the later `toggle` saves it): a block the page
+  opens (a focus moved into it, a note written into it, a search) opens without being remembered. Every code that
+  moves the focus or writes a note into a block opens it first (`openFoldOf(el)`).
+- Run row (PromptPrism's `#runDock`): the main button, its why-line and the progress in a block at the end of the form
+  card, `position: sticky; bottom: calc(-1 * var(--content-pad-bottom))`, side margins of minus the card's padding,
+  `--panel`, a `--line` top border; while it sticks (`.stuck`, checked on scroll once per frame and on size changes)
+  a soft shade above it. A control with the keyboard focus behind it scrolls up until 8 px above it. The card's bottom
+  padding becomes 12px. `.content` gets `--content-pad-bottom` (48px).
+- Check: no horizontal scroll and the result card inside the window at 1600 and 1100 px, light and dark, the run row
+  stuck with long blocks and let go at the end, summaries right after a preset and after code fills in settings.
+  Reference: LensLoom `web/app.html` (`.cr-split`, `details.fold`, `renderFolds()`, `#runDock`); page check
+  `tools/page-checks/create-layout.js`.
+
+## Large picture with small pictures (agreed 2026-12-01, LensLoom Create Pictures card)
+- For pictures made one after another (a session's results): ONE picture large, the newest, or the one chosen below
+  it, as a button (`zoom-in` cursor, `--sunken`, radius 10px, `object-fit: contain`, about 60vh tall, at least 220px)
+  that opens the picture window; under it its facts on one line (12.5px `--muted`, the seed in `--mono` 600) and its
+  actions in one row (`.res-acts`: the main one filled, then secondary, the bin as an icon-only button at the end).
+- Then ALL pictures, newest first, as small buttons in `repeat(auto-fill, minmax(84px, 1fr))`, gap 8px,
+  `aspect-ratio: 4 / 5` and `object-fit: cover` on the `img` (on the button, the rows of a scrolling grid come out too
+  low), `loading="lazy"`, each with `aria-pressed`; the one shown large has a 2px `--accent` outline. A click shows it
+  large and keeps the focus; a redraw keeps the focus on the same picture's new button.
+- A new picture always shows large at once; a chosen one stays through redraws; after a delete the next one shows
+  (the one before at the end); after the picture window closes, the picture seen last there is the large one.
+  Nothing yet: an `.empty-state` box that says what will be there.
+- Check: in the result card of "Form and result side by side"; with 14+ pictures the small ones scroll inside the card.
+  Reference: LensLoom `web/app.html` (`#resShow`, `#resThumbs`, `renderBig()`); page check `create-layout.js`.
+
+## Status button in the top bar (agreed 2026-12-01, LensLoom; extends GlyphGarage's Offline / Online pill)
+- A state that matters all the time, with more facts behind it (LensLoom: the engine; the facts were a whole card): a
+  `button.pill` at the start of `.top-actions` with a 14px icon and the state in words ("Engine on · model loaded"),
+  `aria-haspopup="dialog"`, opening a `dialog.dlg` with the facts (a status list) and a Refresh button in its head.
+- Colours follow the status label kinds (rule 3), the same `MARK` icons: good = `--perfect` on `--perfect-soft` with a
+  1px inset ring, information = `--good`, fault = `--tight`; a resting state (off) is the neutral grey pill with its
+  own line icon (LensLoom: the power icon of Start engine). The words always say the state.
+- Reference: LensLoom `web/app.html` (`#btnStatus`, `renderPill()`, `#dlgStatus`).
+
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
   `--line-2` box, radius 10px, padding 16px, muted 13px centred text. Say what will be there and how to get it (with
