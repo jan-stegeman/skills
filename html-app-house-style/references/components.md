@@ -472,6 +472,32 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   own line icon (LensLoom: the power icon of Start engine). The words always say the state.
 - Reference: LensLoom `web/app.html` (`#btnStatus`, `renderPill()`, `#dlgStatus`).
 
+## Settings check (agreed 2026-12-01, LensLoom Create "Check my settings"; the user chose the place after two pictures)
+- Tips about the form's own settings, each with a button that makes the change and an Undo after it. No sister app
+  had this; it builds on LensLoom's Suggestion box (Improve prompt).
+- A secondary button (`.sbtn`, check-box line icon) beside the main button in the Run row, `aria-controls` the box and
+  `aria-expanded`. The box opens RIGHT ABOVE the Run row (the user's choice over "under the presets"): the Suggestion
+  box look (`.ai-box`: `--panel-2`, `--elev`, radius 10px; the head with an `h3`, a `--muted` count line "4 tips · 1
+  changed" and the cross), then one row per tip (`--panel`, 1px inset `--line`, radius 8px, padding `10px 12px`, gap
+  8px): a status label (rule 3) plus a 13.5px 600 title, a 13px `--muted` reason that also says what the button will
+  do ("Apply puts it at the start: …"), and the buttons in one row (all `.sbtn small`: the main button of the page
+  stays the only filled one). A muted hint line at the end says where the rules come from.
+- Kinds: "Change" = warning label (a setting we advise to change); "Good to know" = information label (a choice, or a
+  note without a measured fix: then no button); after a click "Changed" = good label with the old and the new value
+  and an Undo (Undo line icon). With nothing left: one row "Nothing to change" (good label).
+- A button changes the field through its own `input` and `change` events, so every summary and check follows. Undo
+  puts the old value back only while the field still holds what the button put there; otherwise that row drops its
+  Undo. A text the page already has an Undo for (a prompt) also goes on that Undo, never a second history.
+- While open the tips follow every change (redraw only when the rows change, so the focus stays). Opening scrolls the
+  box above the sticky Run row and focuses its first button; a button moves the focus to its Undo and Undo back to
+  the button; the cross, `Esc` or a second click on the opening button closes it (the Undo buttons go) and the focus
+  goes back to the opening button. No redraw while a pointer is down in the box (a field that loses the focus may
+  change, and a redraw between press and release loses the click); the release redraws.
+- A text change with no clean place (LensLoom: a word glued to the trigger word, "katmoco26's") gets no button: the
+  tip says what to write.
+- Check: light and dark at 1600 and 1100 px, the box fully above the stuck Run row after opening. Reference: LensLoom
+  `web/app.html` (`#btnCheck`, `#ckBox`, `checkTips()`, `renderCheck()`); page check `tools/page-checks/create-check.js`.
+
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
   `--line-2` box, radius 10px, padding 16px, muted 13px centred text. Say what will be there and how to get it (with
