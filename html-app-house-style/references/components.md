@@ -455,6 +455,13 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   Nothing yet: an `.empty-state` box that says what will be there.
 - Check: in the result card of "Form and result side by side"; with 14+ pictures the small ones scroll inside the card.
   Reference: LensLoom `web/app.html` (`#resShow`, `#resThumbs`, `renderBig()`); page check `create-layout.js`.
+- Live preview (agreed 2026-12-01, LensLoom S3; the user chose it after a picture): while a picture is being made, the
+  large place shows a quick preview (refreshed as the job goes) with an opaque status label at its top left
+  (`.tag.info.live-tag`: `--panel` background, `--accent` text, `--elev` shadow, a filled dot, "Live preview · step N of
+  M"); its facts line says "Picture i of n · step N of M · a quick preview: the finished picture replaces it"; the
+  actions row is hidden and the large button is disabled but at full strength (`opacity: 1`): nothing is saved yet.
+  The first small picture is a "Live" tile (the same label, 11px, at its bottom left). A chosen older picture stays
+  large; the Live tile, or a new job, follows the job again. The finished picture replaces the preview.
 
 ## Status button in the top bar (agreed 2026-12-01, LensLoom; extends GlyphGarage's Offline / Online pill)
 - A state that matters all the time, with more facts behind it (LensLoom: the engine; the facts were a whole card): a
