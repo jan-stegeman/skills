@@ -70,6 +70,29 @@ to that server. Preview: `D:\AI\tools\lens-loom\design\accent-preview.html`.
 Contrast measured in headless Chrome: accent on panel 7.1:1 light / 6.7:1 dark, on bg 6.6:1 / 7.2:1, button text
 7.1:1 / 7.0:1.
 
+## Reserved colours (not HTML apps)
+
+These are not suite apps: they have no `web\` page, no light set and no house-style check. They are listed only so
+that a new app does not take their colour.
+
+### Ventoy boot menu: lime (GRUB2 theme "AI-Toolkit" on the 2 TB Ventoy disk, 2026-12-01; dark only)
+
+The theme uses the dark house tokens (`--bg`, `--panel`, `--text`, `--faint`, amber `--marginal` for warnings).
+Colours live in `D:\AI\tools\Ventoy2TB\theme\AI-Toolkit\theme_*.txt`, `theme\ventoy.json` (tip colour) and
+`design\theme-mockup.html` (background, icons, selection); `tools\render_design.ps1` and `tools\build_theme.py` make
+the PNGs. Change all of them together.
+
+| Token | Dark |
+|---|---|
+| `--accent` | `#a3e635` |
+| `--accent-2` | `#84cc16` |
+| `--accent-soft` | `rgba(163, 230, 53, .13)` |
+| logo 1 / 2 / 3 | `#d9f99d` / `#84cc16` / `#3f6212` |
+
+Contrast (computed): accent on panel 12.1:1, on bg 13.1:1. Lime lies between green `--perfect` and amber
+`--marginal`; the boot screen shows no green status and its warnings are amber text in a fixed place, so they stay
+apart there. A new HTML app should not take lime.
+
 ## Picking a colour for a new app
 
 - Not used by another app above, and clearly different from the status colours: green `--perfect` (good),
