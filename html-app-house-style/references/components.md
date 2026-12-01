@@ -370,8 +370,13 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   Every grid of the same pictures (LensLoom Train and Pick the best) uses the same order.
 - Pictures: square (`aspect-ratio: 1`, `object-fit: cover`), radius 10px, `--panel-2` + `--elev`, at most 200 px
   wide (wider made 10 rows far too long), `alt` with the prompt's column and the row ("Close-up at step 750").
+- An action per row (agreed 2026-12-01, LensLoom Pick the best "Keep"): a `.sbtn small` with its line icon UNDER
+  the row head's label (row head `flex-direction: column`, gap 8px, the button in the app font 600 12.5px, not mono),
+  `aria-label` naming the row ("Keep Step 500"); its result goes to one `aria-live` line under the grid, which takes
+  the focus. Columns of another kind (one prompt at several strengths) come from a `.seg` switch above the form
+  ("Columns: Prompts | Strengths"); the column heads then name the value ("Strength 0.80").
 - Check: the newest row first, no horizontal scroll at 1600 and 1100 px, light and dark. Reference: LensLoom
-  `web/app.html` (`.smp`, Train step).
+  `web/app.html` (`.smp`, Train steps 4 and 5).
 
 ## Long job progress (agreed 2026-11-29, LensLoom Train; the user: "I see nothing", layout chosen after pictures)
 - For a job of minutes to hours (a training): the `.prog` box (`--sunken`, radius 10px) with the bar and its Stop
