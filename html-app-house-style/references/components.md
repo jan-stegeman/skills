@@ -518,6 +518,20 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
 - The focus moves to the first button only when it was still on the opening button or in the box; when the action row
   is hidden at close, it goes to the first visible button of the Run row. Reference: LensLoom `web/app.html`
   (`#resReview`, `#rvBox`, `reviewTips()`, `renderReview()`); page check `tools/page-checks/create-review.js`.
+- Variant "Ask the AI" (agreed 2026-12-02, LensLoom; the user chose "B: own button" over "inside the Settings check
+  box" after one side-by-side picture): AI advice about the form's settings FOR A GOAL the user writes. Its own
+  secondary button (`.sbtn`, the sparkle icon of the AI helper) right after the Settings check button in the Run row,
+  `aria-controls` + `aria-expanded`; its own box right above the Run row, below the other two boxes, so the rule box
+  stays "no AI". Under the head a label ("What do you want to change?"), then the field and a small main button
+  ("Ask", `.pbtn small` as high as the field) in one `.sel-row`, then a muted hint with examples; Enter asks. Opening
+  focuses the field. The answer: the AI's summary as a muted line, then one "Change" row per piece of advice (title
+  "Steps 20 → 28", from the settings as they were when asked; reason "The AI says: “…”"; one `.sbtn small` button),
+  a "Good to know" row that counts the advice the app left out (against its measured rules, or no change), or one
+  "Nothing to change" row. Buttons and Undo work as in the Settings check (shared code); a text the button adds is
+  made at the click from the field as it is then. A muted note at the end says what went to the AI. Waiting, focus on
+  the cross while busy, a late answer after closing, and the Run row's main button waiting: as in "Picture review".
+  The goal text stays when the box closes. Reference: LensLoom `web/app.html` (`#btnAsk`, `#adBox`, `adviceTips()`,
+  `renderAdvice()`); page check `tools/page-checks/create-advice.js`.
 
 ## Name parts (agreed 2026-12-02, TensorTailor Help "Reading a model file name"; the user chose it after pictures)
 - Explains a code or name made of parts (a file name, a version string): one panel `.nameparts` (`--panel-2` +
