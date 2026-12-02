@@ -580,6 +580,23 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   Taste ("dark on purpose?", a warm sunset) is "Good to know"; only a clear fault is "Change". The measurements run
   once per picture in use, in the same pass as the overview's checks. Reference: PromptPrism `web/app.html`
   (`toolTips()`, `renderToolTips()`, `.tt-box`).
+- Variant "AI advice in tools" (agreed 2026-12-02, PromptPrism Picture editor; the user chose "A: own box" over "B:
+  AI rows inside the tips box" after two pictures): AI advice about ONE PICTURE in an editor that has "Tool tips". The
+  shape of "Picture review": a fixed checklist, no goal field. The overview tool gets a section "Ask the AI" (a `vrow`
+  label, a muted hint, one `.sbtn small` with the sparkle icon of the AI helper): one vision call for the whole
+  picture. The answer box `.ai-box` "AI advice" in the overview: the count line names the model, the seconds and the
+  tips ("gemma-4-12b · 14 s · 3 tips"), a muted line with the AI's one-sentence summary, one `.sbtn small` per tool
+  with advice ("Light & colour · 2") that opens that tool as "Tips in other tools" does, and a muted note. Each tool
+  shows its rows in its OWN box "AI advice" right under "Tips for this picture" (same rows, count line "model · 2
+  tips", a cross), so the measured box keeps its "No AI" note; the muted note of the AI box says what went to the AI.
+- The AI says WHAT and WHY; the app makes the number from its own measurement and clamps it to the control's range.
+  The reason starts "The AI says: “…”", then what was measured and what the button sets. When the measurement does not
+  back the advice (AI: too dark; measured: normal), a "Good to know" row without a button says so. When the AI calls a
+  measured fault "on purpose" (evening light), a "Good to know" row without a button points to the measured tip, which
+  stays. Buttons, Undo and "only while the controls hold their start values" are shared with Tool tips. Waiting line
+  with the seconds, the opening button grey while busy, the focus on the box's cross, a late answer dropped after
+  closing or after a new picture; the page's main action that uses the same AI (Run) waits. Reference: PromptPrism
+  `web/app.html` (`aaTips()`, `renderAiAdvice()`, `askAiAdvice()`, `#aaBox`).
 
 ## Name parts (agreed 2026-12-02, TensorTailor Help "Reading a model file name"; the user chose it after pictures)
 - Explains a code or name made of parts (a file name, a version string): one panel `.nameparts` (`--panel-2` +
