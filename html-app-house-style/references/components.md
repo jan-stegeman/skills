@@ -566,6 +566,20 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   the cross while busy, a late answer after closing, and the Run row's main button waiting: as in "Picture review".
   The goal text stays when the box closes. Reference: LensLoom `web/app.html` (`#btnAsk`, `#adBox`, `adviceTips()`,
   `renderAdvice()`); page check `tools/page-checks/create-advice.js`.
+- Variant "Tool tips" (agreed 2026-12-02, PromptPrism Picture editor; the user chose "B: in each tool" over "A: all
+  tips in the overview tool" after two pictures): measured tips about ONE PICTURE in an editor with a tool rail and
+  one Apply per tool. Each tool panel shows its own tips at the top, right under the panel's intro, in the same box
+  and rows (head `h3` "Tips for this picture", count line, cross); no opening button, because the panel is the form.
+  No tips: no box. The cross hides the box for this picture only. A button sets that tool's own controls the way a
+  hand change does (its settings, then the normal redraw), so the "not applied yet" dot, the preview and the tool's
+  Apply follow; the focus goes to its Undo. A tip shows only while its controls still hold their start values (you
+  have not touched them yet); a "Changed" row keeps its Undo while the controls hold what the button put there.
+  NEVER a button in one tool that changes another tool's controls: the Apply on screen would not include it. The
+  overview tool (PromptPrism: Prepare for AI) keeps its own steps and adds one line "Tips in other tools" with one
+  `.sbtn small` per tool ("Detail · 1 tip") that opens that tool, shows its box again and focuses its first button.
+  Taste ("dark on purpose?", a warm sunset) is "Good to know"; only a clear fault is "Change". The measurements run
+  once per picture in use, in the same pass as the overview's checks. Reference: PromptPrism `web/app.html`
+  (`toolTips()`, `renderToolTips()`, `.tt-box`).
 
 ## Name parts (agreed 2026-12-02, TensorTailor Help "Reading a model file name"; the user chose it after pictures)
 - Explains a code or name made of parts (a file name, a version string): one panel `.nameparts` (`--panel-2` +
