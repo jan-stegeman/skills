@@ -126,6 +126,31 @@ kbd { border: 0; box-shadow: inset 0 0 0 1px var(--line-2), 0 1px 0 var(--line-2
 ::-webkit-scrollbar-corner { background: transparent; }
 h1, h2, .brand-name, .dlg-head h2 { font-family: var(--display); letter-spacing: -.01em; }
 
+/* Windows contrast themes (forced colours; agreed 2026-12-02, PromptPrism; components.md "Single-key shortcuts and
+   contrast themes"). Chrome then paints the page in the theme's few system colours and drops every box-shadow and
+   gradient, so the rings drawn with box-shadow, the soft backgrounds and the accent that mark "chosen" all vanish.
+   This block gives back what carries meaning: a real border on cards, buttons and keys, the chosen item as a
+   Highlight block (as Windows itself does), a focus ring and grey for disabled. Its !important beats the apps' own
+   state rules (higher specificity) and acts only in a contrast theme. A chosen item keeps its colours itself
+   (forced-color-adjust: none), or Chrome lays a Canvas plate behind its text and hides it. App-only parts (colour
+   swatches, focus marks drawn with box-shadow) go in the app's own forced-colors block. */
+@media (forced-colors: active) {
+  kbd, .card, .menu, dialog.dlg, .seg, .step, .chip, .toast { border: 1px solid CanvasText; }
+  .sbtn, .pbtn, .toggle, .tabs button, .tile { border: 1px solid ButtonText; }
+  :is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]) {
+    forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; border-color: Highlight !important; }
+  :is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]) * {
+    color: HighlightText !important; background: transparent !important; border-color: HighlightText !important; box-shadow: none !important; }
+  :focus-visible { outline: 2px solid CanvasText; }
+  /* Fields show focus with an accent border, which becomes the same system colour as the rest: an outline instead;
+     the search box draws it around the whole box, not around its inner field. */
+  :is(input, select, textarea):focus-visible { outline: 2px solid CanvasText !important; outline-offset: 1px; }
+  .search:focus-within { outline: 2px solid CanvasText; outline-offset: 1px; }
+  .search input:focus-visible { outline: none !important; }
+  :disabled, [aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+  .logo { forced-color-adjust: none; }
+}
+
 /* Brand (top left): logo square + name + version line (TensorTailor lines 161, 600-603). The logo colours come
    from the app's --logo-1/2/3 and --logo-glow tokens (references/apps.md). */
 .brand { display: flex; gap: 10px; align-items: center; }

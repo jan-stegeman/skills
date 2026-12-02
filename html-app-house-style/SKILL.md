@@ -41,7 +41,8 @@ icon differ. TensorTailor (`D:\AI\tools\llmfit-studio`) is the reference. Agreed
   stroke 2.2), the name (`--display`, 700, 15px), and under it the version line (`.brand-sub`, 11px, `--faint`).
 - Middle: search with a `/` key hint (`<kbd>/</kbd>`); `/` focuses it, `Esc` clears or leaves it.
 - Right, icon buttons: Help (`?` opens it, `Esc` closes) and a Tools menu (☰) with "Light or dark" (key `T`, a
-  half-filled circle icon) and "About and licences"; an app may add its own items to that menu.
+  half-filled circle icon), "Single-key shortcuts" (On/Off) and "About and licences"; an app may add its own items to
+  that menu. Contrast themes: components.md.
 - App text is natural British English (owner, 2026-11-21): colour, analyse, the noun "licence"; "license" only as a
   verb or in a name such as "MIT License". Code names never change.
 - Theme: follows Windows (`prefers-color-scheme`) until the user chooses "Light or dark"; the choice goes in

@@ -90,6 +90,40 @@ Reference: GlyphGarage `web/app.html` (Alt codes and ASCII table). Use these in 
   (`Math.max(2200, 60 * text.length)`); a failure message ("Not saved…", "Could not…") stays until the next click or
   key; TensorTailor 3.2 s and GlyphGarage 1.8 s fixed times move to this rule in their own chats.
 
+## Single-key shortcuts and contrast themes (agreed 2026-12-02, PromptPrism; the user chose "Tools menu" after pictures)
+- Why: WCAG 2.1.4 asks that a shortcut of one letter, digit or punctuation key that works on the whole page can be
+  turned off, because speech input that types single letters can trigger it. Windows contrast themes (forced colours)
+  must keep every state visible.
+- Which keys the switch covers: only page-wide single keys: `/`, `?` and `T` in every app (TensorTailor also `1`-`4`,
+  `j`, `k`, `c`, `w`). Never: keys with `Ctrl` or `Alt`, `Esc`, the arrow keys, Home and End in menus, tabs and lists,
+  and keys that work only while one control has the focus (an editor stage's `+ - 0 1`, a calculator, Space or Enter
+  on a list row): WCAG 2.1.4 does not cover them.
+- Place: the ☰ Tools menu, right under "Light or dark": `button.btn` `role="menuitemcheckbox"` `aria-checked`, the
+  Lucide "keyboard" line icon (ISC), the label "Single-key shortcuts" and an On/Off chip `.sw-state` (`aria-hidden`,
+  `margin-left: auto`; on = `--accent` / `--accent-text`, off = `--sunken` / `--muted`, 11px, 600, radius 99px). A
+  click flips it, closes the menu and puts the focus on the ☰ button (like "Light or dark"), and a toast says the new
+  state and where to turn it back.
+- On by default (nothing changes for current users). Stored as `<prefix>-keys` = `off` (no entry = on) with
+  `safeGet` / `safeSet`; the keydown handler reads it on every key press, so a change works at once.
+- While off, the page names none of those keys: the `<kbd>/</kbd>` in the search box, the `<kbd>T</kbd>` beside "Light
+  or dark" and the "(/)", "(?)", "(T)" in titles are hidden or left out; in Help the rows of those keys are hidden and a
+  line says "Single-key shortcuts are off. Turn them on in the Tools menu (☰)."
+- Help: a row "Single-key shortcuts" with the icon (Menu section) and the line above the key list.
+- Contrast themes: copy the `@media (forced-colors: active)` block of `house-style.css` unchanged. Then add the app's
+  own block for: elements whose colour IS the content (colour swatches, a picked colour, a status dot, a chart
+  legend): `forced-color-adjust: none`, and inside a chosen item also its colour again with `!important` (the shared
+  block clears every background inside a chosen item; PromptPrism's "not applied yet" dot in the chosen editor tool);
+  focus marks drawn with box-shadow: an `outline` in `CanvasText`; app-only buttons and fields without a border of
+  their own (an editor's tool rail, a history list); any state shown only by a background colour that the shared
+  block does not reach. The shared block already outlines focused fields and the search box (their accent border
+  becomes the theme's one colour). Status colours need a word or an icon as well: a contrast theme makes them alike.
+- Test: real CDP key presses (`Input.dispatchKeyEvent`): with the switch off, `/`, `?` and `T` do nothing while
+  `Ctrl` + `Enter` and `Esc` still work; after a reload it is still off; the hints are hidden. Contrast: CDP
+  `Emulation.setEmulatedMedia` with `forced-colors: active` in light and in dark: the chosen item's background differs
+  from an unchosen one, a button has a 1px border, a focused element's outline is not `none`, and a swatch keeps its
+  colour. Take pictures of both themes.
+- PromptPrism has it first (2026-12-02); TensorTailor, GlyphGarage and LensLoom move to it in their own chats.
+
 ## Converters (two boxes that fill each other)
 - `.conv`: two equal columns (`repeat(2, minmax(0, 1fr))`, gap 16px). Each box: a head row (label 600 on the left,
   a Copy button on the right, disabled while the box is empty), a textarea (min-height 150px, `--sunken`, 1px
