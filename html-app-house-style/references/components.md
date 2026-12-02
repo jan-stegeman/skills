@@ -500,6 +500,24 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   tip says what to write.
 - Check: light and dark at 1600 and 1100 px, the box fully above the stuck Run row after opening. Reference: LensLoom
   `web/app.html` (`#btnCheck`, `#ckBox`, `checkTips()`, `renderCheck()`); page check `tools/page-checks/create-check.js`.
+- Variant "Picture review" (agreed 2026-12-02, LensLoom "Review this picture"; the user chose "B: above Generate"
+  after two pictures): tips about one RESULT, from an AI, in the same box and rows. The opening button (`.sbtn small`,
+  eye line icon) sits in the result's action row (beside Open large), not in the Run row; the box opens right above
+  the Run row too, below the Settings check box when both are open. The head's count line names the model and the
+  seconds ("vision-12b · 4.2 s · 3 to change"), a muted line under it gives the AI's one-sentence summary, and a
+  waiting line counts the seconds while the AI works (the opening button is grey until the answer is in; closing the
+  box drops a late answer).
+- Its first button puts the result's own settings in the form (as "Use these settings"), then makes its change; one
+  snapshot per review. Each change has its Undo; the last Undo puts the form back as it was before the first button,
+  including the text's own Undo list. A change by hand to ANY field (also the text's own Undo) drops the Undo rows and
+  the snapshot, so a last Undo never overwrites it. Two buttons for one field: the second takes over the first one's
+  Undo (back to the result's value). While the AI works, the focus waits on the box's cross (the grey opening button
+  cannot hold it) and the main button of the Run row waits when both would use the same hardware (LensLoom: the GPU).
+- A check the AI does unreliably (LensLoom: hands) is always "Good to know" without a button, and says to check it
+  yourself. The checks that are fine go in one "Good" row at the end (unsure ones with the AI's reason).
+- The focus moves to the first button only when it was still on the opening button or in the box; when the action row
+  is hidden at close, it goes to the first visible button of the Run row. Reference: LensLoom `web/app.html`
+  (`#resReview`, `#rvBox`, `reviewTips()`, `renderReview()`); page check `tools/page-checks/create-review.js`.
 
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
