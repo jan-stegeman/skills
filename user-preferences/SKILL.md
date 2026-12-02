@@ -2,7 +2,7 @@
 name: user-preferences
 description: "Always load at the start of every task. Global rules for every AI tool and chat: simple English, always a selection question when you wait for the user, Windows 11 PowerShell, safe code changes, and Git. Hardware, storage and Python rules are in the skill ai-workstation."
 metadata:
-  version: "2026-11-20.2"
+  version: "2026-12-02.1"
 ---
 
 # User Preferences
@@ -25,11 +25,11 @@ metadata:
 - If you cannot run them, give complete commands in one code block. Name the shell and working folder.
 - Never claim a command ran when it did not.
 
-## 4. Long Tasks: Warn First, Save Often
+## 4. Long Tasks: Warn First, Keep Moving
 - Before work likely to take over 30 seconds, say what will run and give a rough time. Give progress updates; do not invent exact times.
-- The PC can restart without warning. Work in steps: one change you can test alone, at most about 20 minutes.
-- Keep `PROGRESS.md` in the project's main folder: done and next. After each step, update it, save to disk, and post `💾 Save point: <step> — next: <what>`.
-- After an unexpected restart, read its top first. Long jobs log results line by line.
+- The PC is stable (user, 2026-12-02): no extra save steps only in case of a restart. Commits are the save points.
+- Keep `PROGRESS.md` in the project's main folder: done and next. Update it at the end of a phase, before a pause, and at chat end; no `💾 Save point` line after every small step.
+- Long jobs write their results to a log file.
 
 ## 5. Long Chats: Handover Summary
 - After long work, suggest a new chat with three handover bullets: what was done, current state, next step. Include full paths of changed files and checks still needed.

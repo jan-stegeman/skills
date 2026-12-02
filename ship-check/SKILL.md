@@ -31,7 +31,8 @@ git hooks (`~/.githooks`: commit-msg, pre-push) stay the hard safety net; this l
 7. **Push.** Only after the user's OK (rule 18); push finished work in one go. If the pre-push hook refuses: stop and
    tell the user. After a push to a repo with GitHub Actions: wait for the run, report its result, then show the cost
    overview (`D:\AI\uv\python\cpython-3.13.18-windows-x86_64-none\python.exe -I D:\AI\tools\actions_usage_all.py`).
-8. **Log.** One row in `D:\AI\tools\Dictate-Speak-work\research\log\YYYY-MM-DD.md` (time from `Get-Date`), then
+8. **Log.** Once per phase, not per commit (user, 2026-12-02): one row in
+   `D:\AI\tools\Dictate-Speak-work\research\log\YYYY-MM-DD.md` (time from `Get-Date`), then
    this must report 0 invalid (the script needs `yaml` and the vault folder):
    `& "D:\AI\envs\skillspector\Scripts\python.exe" -I -X utf8 "D:\AI\tools\Dictate-Speak-work\scripts\check_vault_yaml.py" "D:\AI\tools\Dictate-Speak-work\research"`.
    Say it in one line.
