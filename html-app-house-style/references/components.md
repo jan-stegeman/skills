@@ -519,6 +519,25 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   is hidden at close, it goes to the first visible button of the Run row. Reference: LensLoom `web/app.html`
   (`#resReview`, `#rvBox`, `reviewTips()`, `renderReview()`); page check `tools/page-checks/create-review.js`.
 
+## Name parts (agreed 2026-12-02, TensorTailor Help "Reading a model file name"; the user chose it after pictures)
+- Explains a code or name made of parts (a file name, a version string): one panel `.nameparts` (`--panel-2` +
+  `--elev`, radius 12px, padding `16px 18px 18px`, like a chart panel). At the top the example in `500 18px
+  var(--mono)`, each part with a 2px `--accent` underline (`inset 0 -2px 0`) and an 18px `--accent` number circle
+  centred above it; the separators (`-`, `.`) in `--faint`. One accent colour for all parts, never one colour per
+  part (amber and green already mean warning and OK).
+- Under it a grid of part cards `repeat(3, minmax(0, 1fr))`, gap 10px: `--panel` + `--elev`, radius 10px, padding
+  `9px 12px 10px 40px`, the number in a 20px `--accent` circle at `left: 12px; top: 10px` (as Steps), the part in
+  `600 13px var(--mono)` `--accent`, then a bold short name and one muted 12.5px sentence. Number text in
+  `--accent-text` (white text on the light dark-mode accent is too faint).
+- Optional: a small to-scale bar row for what the parts change (TensorTailor: F16 54 GB vs Q4_K_M 16.4 GB), and one
+  muted note with the limits ("read from the name only"). The name line is `aria-hidden`; a `.sr-only` line reads
+  the whole example, and the cards carry the meaning. A Help search hides the panel when its text does not match.
+- Per item in a list (TensorTailor Files): a `button.q` "?" after the name toggles a full-width row under it (`td
+  colspan`, spanning the grid in a narrow panel) with a soft `--accent-soft` box: a `dl` of part (mono, `--accent`)
+  and meaning (muted), one "read from the name only" line, and a link to the Help part. The open state survives a
+  redraw; `aria-expanded` on the button. Reference: TensorTailor `web/app.html` (`.nameparts`, `nameParts()`,
+  `partsRow()`, `toggleParts()`); test `tools/test-filename-parts.json`.
+
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
   `--line-2` box, radius 10px, padding 16px, muted 13px centred text. Say what will be there and how to get it (with
