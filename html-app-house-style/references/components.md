@@ -86,6 +86,9 @@ Reference: GlyphGarage `web/app.html` (Alt codes and ASCII table). Use these in 
   its buttons. A fallback `<textarea>` for Copy goes into the same dialog. Test it: `document.elementFromPoint` at
   the toast's centre is the toast while a dialog is open. (GlyphGarage and TensorTailor still had the toast outside
   their dialogs on 2026-11-23: each app's own chat fixes it.)
+- Toast time (2026-12-02, PromptPrism, the owner's choice): about 60 ms a character, at least 2.2 s
+  (`Math.max(2200, 60 * text.length)`); a failure message ("Not saved…", "Could not…") stays until the next click or
+  key; TensorTailor 3.2 s and GlyphGarage 1.8 s fixed times move to this rule in their own chats.
 
 ## Converters (two boxes that fill each other)
 - `.conv`: two equal columns (`repeat(2, minmax(0, 1fr))`, gap 16px). Each box: a head row (label 600 on the left,
