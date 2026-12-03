@@ -271,6 +271,24 @@ Reference: GlyphGarage, Convert page (2026-11-26, checked against the real Windo
   heard on any page. Focus stays on the card when a button changes (Stop sound → Dismiss, Dismiss → Start); Remove
   moves focus to the next card, else the previous one, else Name.
 - Check: 1600 and 1100 px, light and dark; at 1100 px the chips wrap under the fields and the cards go two per row.
+
+## Stopwatch (one big clock card with a laps table; agreed 2026-12-03, GlyphGarage Stopwatch, layout "B" after pictures)
+- Two cards side by side like "Form and result side by side" (`minmax(340px, 5fr) minmax(0, 7fr)`, gap 16px, one
+  column at 1180 px or less; not sticky): left the clock card of "Timers" (state word as its name: Ready, Running,
+  Paused; the time `--mono` 600 in `--accent`, `min(56px, 13cqi)` on a card with `container-type: inline-size` (so
+  `100:00:12.34` fits a narrow card; the grid items get `min-width: 0`), `MM:SS.cc`, cut down to hundredths; one line
+  "Lap 6 · 00:24.45 so far"; buttons Start/Pause filled, Lap and Reset `.sbtn`, off with `aria-disabled` and a click
+  guard), marked as a current card while it runs. Right "Laps": Copy as CSV and Save as CSV above a table Lap · Lap
+  time · Total, newest at the top, the times as copy chips; with two or more different laps every fastest lap gets a
+  `.good` and every slowest lap an `.info` status label with the word, never colour alone; each chip's name says its
+  lap and column ("Copy lap 3 time, 01:05.80"); an empty state before the first lap.
+- The display runs on `requestAnimationFrame` only while its page shows; the time comes from a monotonic clock in
+  memory and a wall-clock start in storage (written only on a click), so F5 carries on and a clock change does not
+  jump. CSV: `Lap,Lap time,Lap (s),Total,Total (s)`, oldest first, CRLF. Laps are stored cut to hundredths, so the
+  lap times add up to the total exactly; a pause keeps whole milliseconds (the monotonic clock has fractions); after
+  F5 a running one never shows less than its last lap.
+- Check: 1600 px two columns with level tops, 1181 px two columns with `100:00:12.34` inside the card, 1100 px one
+  column, light and dark, no horizontal scroll.
 - A converted time uses the same cards, static and as buttons (a click copies "2026-11-16 03:07"): In = To side by
   side (a small uppercase tag "In" / "To", To marked), and the same moment in every city below, in time order.
 - Explain the clock words once on the page: UTC never changes; the user's zone in winter and summer (computed);
