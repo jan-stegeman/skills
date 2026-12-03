@@ -9,6 +9,7 @@ Each app has its own accent, so the user sees at once which app is open. Everyth
 | GlyphGarage | `D:\AI\tools\glyph-garage` | jan-stegeman/glyphgarage (private) | `gg-theme` | teal | "G" with a spark |
 | PromptPrism | `D:\AI\tools\prompt-prism` | jan-stegeman/promptprism (planned, private) | `pp-theme` | fuchsia | prism: triangle, one ray in, two out |
 | LensLoom | `D:\AI\tools\lens-loom` | jan-stegeman/lensloom (private) | `ll-theme` | violet | lens aperture (Lucide "aperture", ISC) |
+| BootBay | `D:\AI\tools\bootbay` | jan-stegeman/bootbay (private) | `bb-theme` | lime | USB stick |
 
 ## Accent tokens
 
@@ -70,6 +71,23 @@ to that server. Preview: `D:\AI\tools\lens-loom\design\accent-preview.html`.
 Contrast measured in headless Chrome: accent on panel 7.1:1 light / 6.7:1 dark, on bg 6.6:1 / 7.2:1, button text
 7.1:1 / 7.0:1.
 
+### BootBay: lime (the start page of the Ventoy disk; the same lime as its boot menu below)
+
+BootBay's start page (`stick\Start.html`, built from `src\start.template.html` by `build-start.ps1`) is a suite app;
+its build-info version comes from `BB_VERSION`. Its boot menu (below) is not an HTML page.
+
+| Token | Light | Dark |
+|---|---|---|
+| `--accent` | `#4d7c0f` | `#a3e635` |
+| `--accent-2` | `#3f6212` | `#bef264` |
+| `--accent-soft` | `rgba(77, 124, 15, .1)` | `rgba(163, 230, 53, .12)` |
+| `--accent-text` | `#ffffff` | `#1a2e05` |
+| `--accent-ring` | `rgba(77, 124, 15, .35)` | `rgba(163, 230, 53, .4)` |
+| logo 1 / 2 / 3 / glow | `#d9f99d` / `#84cc16` / `#3f6212` / `rgba(132, 204, 22, .35)` (dark `.3`) | same |
+
+Contrast (check_house_style.py): accent on panel 4.99:1 light / 12.13:1 dark, on bg 4.62:1 / 13.06:1, button text
+4.99:1 / 9.69:1.
+
 ## Reserved colours (not HTML apps)
 
 These are not suite apps: they have no `web\` page, no light set and no house-style check. They are listed only so
@@ -91,7 +109,7 @@ the PNGs. Change all of them together.
 
 Contrast (computed): accent on panel 12.1:1, on bg 13.1:1. Lime lies between green `--perfect` and amber
 `--marginal`; the boot screen shows no green status and its warnings are amber text in a fixed place, so they stay
-apart there. A new HTML app should not take lime.
+apart there. Lime is taken by BootBay (above); a new HTML app should not take it.
 
 ## Picking a colour for a new app
 

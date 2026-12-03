@@ -15,10 +15,18 @@ LIGHT = "--accent: #0f766e; --accent-2: #115e59; --accent-soft: rgba(15, 118, 11
 DARK = "--accent: #2dd4bf; --accent-2: #14b8a6; --accent-soft: rgba(45, 212, 191, .12); --accent-text: #04201d; --accent-ring: rgba(45, 212, 191, .35);"
 
 
-def page(css=CSS, light=LIGHT, dark=DARK, chosen=DARK, media=True):
+# The top bar and build info of a built page (sections 4 and 6), as GlyphGarage's build writes them.
+INFO = '{"built":"2026-12-03","commit":"a28f4d1","version":""}'
+BAR = ('<div class="brand-name">App</div><div class="brand-sub" id="ver"></div>'
+       '<button>About and licences</button>'
+       "<script>const BUILD = /*INFO*/;ver.textContent = BUILD.version || ('dev build ' + BUILD.commit);</script>")
+
+
+def page(css=CSS, light=LIGHT, dark=DARK, chosen=DARK, media=True, bar=BAR, info=INFO):
     auto = f':root:not([data-theme="light"]) {{ {dark} }}'
     auto = f"@media (prefers-color-scheme: dark) {{ {auto} }}" if media else auto
-    return f'<style>{css}\n:root {{ {light} }}\n{auto}\n:root[data-theme="dark"] {{ {chosen} }}</style>'
+    style = f'<style>{css}\n:root {{ {light} }}\n{auto}\n:root[data-theme="dark"] {{ {chosen} }}</style>'
+    return style + bar.replace("/*INFO*/", info)
 
 
 CASES = [
@@ -35,11 +43,22 @@ CASES = [
     ("missing field border token", page(css=CSS.replace("--field-line: #646e80;", "")), 1),
     ("dark block outside its @media", page(css=CSS.replace("@media (prefers-color-scheme: dark) {", "/* no media */", 1)
                                            .replace("--data: #6b7789;\n}\n}", "--data: #6b7789;\n}"), media=False), 1),
+    # Sections 4 and 6: version and top bar.
+    ("release version v2026.12.03-2", page(info=INFO.replace('"version":""', '"version":"v2026.12.03-2"')), 0),
+    ("commit local outside a git repo", page(info=INFO.replace("a28f4d1", "local")), 0),
+    ("source page with a build marker", page(info="/*__BUILD_INFO__*/null"), 0),
+    ("no version line under the name", page(bar=BAR.replace("brand-sub", "brand-x")), 1),
+    ("no dev build text", page(bar=BAR.replace("dev build ", "")), 1),
+    ("no About and licences", page(bar=BAR.replace("About and licences", "About")), 1),
+    ("no build info and no marker", page(info="null"), 1),
+    ("commit that is not a git commit", page(info=INFO.replace("a28f4d1", "source")), 1),
+    ("version that is not a date tag", page(info=INFO.replace('"version":""', '"version":"1.2.0"')), 1),
+    ("build info without a version", page(info='{"built":"2026-12-03","commit":"a28f4d1"}'), 1),
 ]
 
 
-def run_full(path):
-    r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(CHECK), str(path)],
+def run_full(path, *extra):
+    r = subprocess.run([sys.executable, "-I", "-X", "utf8", str(CHECK), str(path), *extra],
                        capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout
 
@@ -62,6 +81,15 @@ FAINT = CSS.replace("--field-line: #7a8493;", "--field-line: #cfd2d7;")
 OUTPUT_CASES = [
     ("field border at 3:1 or more is measured", page(), 0, "light: --field-line on --sunken = 3.40:1"),
     ("field border too faint fails on contrast", page(css=FAINT), 1, "light: --field-line on --sunken = 1.36:1 (below 3)"),
+]
+
+
+# (name, README text, expected exit code) for --readme
+README_CASES = [
+    ("README with Which version do I have?", "# App\n\n### Which version do I have?\n\nA page built on a PC says `dev build`.\n", 0),
+    ("README with How to check your version", "## How to check your version\n\nIt says dev build and the commit.\n", 0),
+    ("README without a version heading", "# App\n\nA page built on a PC says dev build.\n", 1),
+    ("README without dev build", "### Which version do I have?\n\nThe version is under the name.\n", 1),
 ]
 
 
@@ -97,7 +125,26 @@ def main():
         if run(Path(tmp) / "missing.html") != 2:
             failed += 1
             print("FAIL a missing file must give exit 2")
-    total = len(CASES) + len(WARNING_CASES) + len(OUTPUT_CASES) + 2
+        # A page inside a git repo must have a real commit: "local" is only for a build without git.
+        repo = Path(tmp) / "repo"
+        (repo / ".git").mkdir(parents=True)
+        (repo / "dist").mkdir()
+        local = repo / "dist" / "app.html"
+        local.write_text(page(info=INFO.replace("a28f4d1", "local")), encoding="utf-8")
+        code, out = run_full(local)
+        if code != 1 or '"local" in a git repo' not in out:
+            failed += 1
+            print(f"FAIL commit local inside a git repo: exit {code}")
+        good = Path(tmp) / "good.html"
+        good.write_text(page(), encoding="utf-8")
+        for name, readme, want in README_CASES:
+            path = Path(tmp) / "README.md"
+            path.write_text(readme, encoding="utf-8")
+            code, out = run_full(good, "--readme", str(path))
+            if code != want:
+                failed += 1
+                print(f"FAIL {name}: exit {code}, expected {want}\n{out}")
+    total = len(CASES) + len(WARNING_CASES) + len(OUTPUT_CASES) + 3 + len(README_CASES)
     print(f"{total - failed} of {total} tests passed" if failed else f"all {total} tests passed")
     return 1 if failed else 0
 

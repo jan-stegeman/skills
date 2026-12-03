@@ -6,7 +6,7 @@ description: House style and project setup for the user's standalone single-file
 # HTML App House Style
 
 The user's standalone HTML apps form one suite: they look and work the same; only the accent colour and logo
-icon differ. TensorTailor (`D:\AI\tools\llmfit-studio`) is the reference. Agreed with the user on 2026-11-15.
+icon differ. TensorTailor (`D:\AI\tools\llmfit-studio`) is the reference (user, 2026-11-15).
 
 ## 1. When This Applies
 - Every app that is one HTML page, opened by a double-click in Chrome (file://), with no server.
@@ -52,7 +52,7 @@ icon differ. TensorTailor (`D:\AI\tools\llmfit-studio`) is the reference. Agreed
 ## 5. Accent Colour per App
 - Each app has its own accent (`--accent`, `--accent-2`, `--accent-soft`, `--accent-text`, `--accent-ring`) in all three
   token blocks, and logo tokens `--logo-1/2/3`, `--logo-glow`. Taken: TensorTailor indigo, GlyphGarage teal,
-  PromptPrism fuchsia, LensLoom violet; reserved outside the suite: lime (Ventoy boot menu, see apps.md).
+  PromptPrism fuchsia, LensLoom violet, BootBay lime (also its Ventoy boot menu, see apps.md).
 - A new app: pick a free colour (rules in apps.md), show the user 2-3 choices as pictures in light and dark, let them
   choose, then add the app to apps.md.
 
@@ -83,8 +83,7 @@ icon differ. TensorTailor (`D:\AI\tools\llmfit-studio`) is the reference. Agreed
   `## [YYYY.MM.DD] - YYYY-MM-DD` with Added / Changed / Fixed, one sentence per change with its commit in backticks;
   every commit adds its line, and the README links to it at the top. The USB stick turns it into `WHATS-NEW.html`;
   a new app also gets an entry in `D:\AI\tools\Dictate-Speak-work\scripts\usb-kit\apps.json`.
-- Build script: `web\build.mjs` (Node) like TensorTailor; data generators may be Python (one environment per
-  project under `D:\AI\envs`).
+- Build script: `web\build.mjs` (Node) like TensorTailor; data generators may be Python (`D:\AI\envs\<project>`).
 - GitHub repo `jan-stegeman/<name>`, private first. Before it goes public: full trademark check of the name (WIPO
   Global Brand Database + BOIP).
 - Also: a T3 project, a Claude project memory, a handover `D:\AI\tools\<Name>-handover.md`, and Obsidian, the
@@ -99,17 +98,17 @@ icon differ. TensorTailor (`D:\AI\tools\llmfit-studio`) is the reference. Agreed
 
 ## 9. Tests for Every Step
 - Build, then open the page in headless Chrome by file://: pictures in light and dark, no console errors, the
-  network check, and the data tests.
-- Steps for the user always say Chrome, never Edge.
+  network check, and the data tests (always Chrome, never Edge).
 
 ## 10. House Style Check
-Run it on the source and the built file after every change to the look; it must print `OK`:
+Every app's tests check the source page, built page and README; each must print `OK`:
 ```powershell
-& "D:\AI\envs\<project>\Scripts\python.exe" -I -X utf8 "$HOME\.agents\skills\html-app-house-style\scripts\check_house_style.py" "D:\AI\tools\<folder>\web\<page>.html"
+& <python> -I -X utf8 "$HOME\.agents\skills\html-app-house-style\scripts\check_house_style.py" "web\app.html" "dist\<name>.html" --readme README.md
 ```
-It compares every shared token with `house-style.css`, checks the accent tokens in all three blocks, and checks
-contrast (4.5:1). Add it to the app's own test list. After a change to the script itself, run
-`scripts\test_check_house_style.py` (it must print "all ... tests passed").
+It checks the shared tokens, the accent tokens, contrast, and what sections 4 and 6 show in the page (version line,
+`dev build`, About, build-info) and README. A rule a script can see goes into this script, with a test, the day it is
+agreed (user, 2026-12-03); then run `scripts\test_check_house_style.py`. Every review of an app's look gets
+`references/review-checklist.md`.
 
 ## 11. Ready to Go Public From Day One
 Every repo starts private but stays ready to go public, so going public needs no clean-up round. Add this check to

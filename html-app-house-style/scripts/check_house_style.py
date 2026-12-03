@@ -1,7 +1,7 @@
 """Check that a standalone HTML app follows the house style.
 
 Usage:
-    python -I -X utf8 check_house_style.py <app.html or app.css> [more files ...]
+    python -I -X utf8 check_house_style.py <app.html or app.css> [more files ...] [--readme README.md]
 
 For each file it compares the shared tokens with references/house-style.css in three blocks:
   light  = ":root { ... }"
@@ -10,6 +10,12 @@ For each file it compares the shared tokens with references/house-style.css in t
 A token that is missing or has another value is a fault. Extra tokens of the app are fine.
 It also checks the app's own accent tokens: present in all three blocks, the same in both dark blocks, and
 contrast 4.5:1 or more (WCAG AA) for --accent on --panel and --bg, and --accent-text on --accent.
+For an .html file it also checks the rules a script can see in the page (SKILL.md sections 4 and 6): the version
+line under the name (class "brand-sub"), the "dev build" text, the "About and licences" item, and the build-info
+object of a built page: "built" YYYY-MM-DD, "commit" 7 characters of a git commit ("local" only outside a git repo),
+"version" empty or vYYYY.MM.DD(-N). A source page with a build marker (__BUILD_INFO__ or /*BUILD_JSON*/) and no
+filled object is fine. --readme checks that the README has a heading "Which version do I have?" (or "How to check
+your version") and explains "dev build".
 Exit code 0 = follows the house style, 1 = faults found (listed), 2 = cannot read a file.
 Only the Python standard library is used.
 """
@@ -107,11 +113,67 @@ def contrast(fg, bg):
 
 HIDDEN_RULE = re.compile(r"(^|[\s}])\[hidden\]\s*\{\s*display\s*:\s*none\s*!\s*important")
 
+# Sections 4 and 6 of SKILL.md: the rules a script can see in the text of a page.
+BUILT = re.compile(r'"built"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
+BUILD_MARKERS = ("__BUILD_INFO__", "/*BUILD_JSON*/")
+RELEASE = re.compile(r"v\d{4}\.\d{2}\.\d{2}(-\d+)?")
+PAGE_RULES = [
+    (re.compile(r'class="[^"]*\bbrand-sub\b'), 'no version line under the name (class "brand-sub"; section 4)'),
+    (re.compile(r"dev build"), 'no "dev build" text: without a release version the page shows "dev build <commit>" (section 6)'),
+    (re.compile(r"About and licences"), 'no "About and licences" item in the Tools menu (section 4)'),
+]
+README_HEADING = re.compile(r"^#{1,6}[ \t]+.*(which version do i have|how to check your version)", re.I | re.M)
+
+
+def in_git_repo(path):
+    here = path.resolve().parent
+    return any((p / ".git").exists() for p in (here, *here.parents))
+
+
+def check_page(path, text):
+    """Faults and notes of the version and top-bar rules in the raw text of an .html page."""
+    faults = [msg for rx, msg in PAGE_RULES if not rx.search(text)]
+    m = BUILT.search(text)
+    if not m:
+        if not any(k in text for k in BUILD_MARKERS):
+            faults.append('no build-info object ("built", "commit", "version") and no build marker (section 6)')
+        return faults, []
+    near = text[max(0, m.start() - 400):m.end() + 400]
+    c = re.search(r'"commit"\s*:\s*"([^"]*)"', near)
+    v = re.search(r'"version"\s*:\s*"([^"]*)"', near)
+    commit = c.group(1) if c else None
+    version = v.group(1) if v else None
+    if commit is None:
+        faults.append('build-info has no "commit" (section 6)')
+    elif commit == "local":
+        if in_git_repo(path):
+            faults.append('build-info commit is "local" in a git repo: the build must write git rev-parse --short=7 HEAD (section 6)')
+    elif not re.fullmatch(r"[0-9a-f]{7}", commit):
+        faults.append(f'build-info commit "{commit}" is not 7 characters of a git commit (section 6)')
+    if version is None:
+        faults.append('build-info has no "version" (section 6)')
+    elif version and not RELEASE.fullmatch(version):
+        faults.append(f'build-info version "{version}" is not vYYYY.MM.DD or vYYYY.MM.DD-N (section 6)')
+    shown = version or f"dev build {commit}"
+    return faults, [f"build-info: built {m.group(1)}, shows \"{shown}\""]
+
+
+def check_readme(path):
+    text = path.read_text(encoding="utf-8")
+    faults = []
+    if not README_HEADING.search(text):
+        faults.append('no heading "Which version do I have?" or "How to check your version" (section 6)')
+    if "dev build" not in text:
+        faults.append('it does not explain "dev build" (section 6)')
+    return faults
+
 
 def check(path, ref):
     text = css_text(path)
     app = blocks(text)
     faults, notes = [], []
+    if path.suffix.lower() in (".html", ".htm"):
+        faults, notes = check_page(path, path.read_text(encoding="utf-8"))
     if not HIDDEN_RULE.search(text):
         # A warning, not a fault: apps made before 2026-11-15 (TensorTailor) hide element by element.
         notes.append("WARNING: no general rule [hidden] { display: none !important; } (house-style.css base rules)")
@@ -166,7 +228,30 @@ def main(argv):
         print(f"cannot read the house style {REFERENCE}: {e}")
         return 2
     worst = 0
-    for arg in argv[1:]:
+    args = argv[1:]
+    readmes = []
+    while "--readme" in args:
+        i = args.index("--readme")
+        if i + 1 >= len(args):
+            print("--readme needs a file")
+            return 2
+        readmes.append(Path(args[i + 1]))
+        del args[i:i + 2]
+    for path in readmes:
+        try:
+            faults = check_readme(path)
+        except (OSError, UnicodeDecodeError) as e:
+            print(f"{path}: cannot read it: {e}")
+            worst = 2
+            continue
+        if faults:
+            print(f"FAULT {path}: {len(faults)} problem(s)")
+            for f in faults:
+                print(f"  - {f}")
+            worst = max(worst, 1)
+        else:
+            print(f"OK {path}: explains which version you have")
+    for arg in args:
         path = Path(arg)
         try:
             shared, faults, notes = check(path, ref)
@@ -182,7 +267,7 @@ def main(argv):
         else:
             print(f"OK {path}: {shared} shared tokens match the house style")
         for n in notes:
-            print(f"  {n}" if n.startswith("WARNING") else f"  contrast {n}")
+            print(f"  {n}" if n.startswith(("WARNING", "build-info")) else f"  contrast {n}")
     return worst
 
 
