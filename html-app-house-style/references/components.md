@@ -255,6 +255,12 @@ Reference: GlyphGarage, Convert page (2026-11-26, checked against the real Windo
   has no "Here:" in its title (a `.sr-only` ", your own zone" for screen readers). Cards go in time order by their UTC
   offset now: behind the user on the left, their own zone, ahead on the right (same offset: order added); redraw when
   it changes.
+- A converted time uses the same cards, static and as buttons (a click copies "2026-11-16 03:07"): In = To side by
+  side (a small uppercase tag "In" / "To", To marked), and the same moment in every city below, in time order.
+- Explain the clock words once on the page: UTC never changes; the user's zone in winter and summer (computed);
+  24-hour and AM / PM (AM before noon, 00:30 = 12:30 AM, 12:00 = 12:00 PM); times come from the PC's clock.
+- A running clock changes just after each whole second of the PC (`setTimeout` to the next second, not a plain
+  1000 ms interval) and only while its page is shown. Times come from `Intl` only, never a typed offset rule.
 
 ## Timers (countdown cards; agreed 2026-12-03, GlyphGarage Timer; the user chose it after pictures)
 - An extension of the clock card: grid `minmax(260px, 1fr)`, gap 10px, card padding `14px 16px`; name 13px 600 with
@@ -289,12 +295,27 @@ Reference: GlyphGarage, Convert page (2026-11-26, checked against the real Windo
   F5 a running one never shows less than its last lap.
 - Check: 1600 px two columns with level tops, 1181 px two columns with `100:00:12.34` inside the card, 1100 px one
   column, light and dark, no horizontal scroll.
-- A converted time uses the same cards, static and as buttons (a click copies "2026-11-16 03:07"): In = To side by
-  side (a small uppercase tag "In" / "To", To marked), and the same moment in every city below, in time order.
-- Explain the clock words once on the page: UTC never changes; the user's zone in winter and summer (computed);
-  24-hour and AM / PM (AM before noon, 00:30 = 12:30 AM, 12:00 = 12:00 PM); times come from the PC's clock.
-- A running clock changes just after each whole second of the PC (`setTimeout` to the next second, not a plain
-  1000 ms interval) and only while its page is shown. Times come from `Intl` only, never a typed offset rule.
+
+## Pomodoro (a phase card with round dots beside its settings; agreed 2026-12-03, GlyphGarage Pomodoro, layout "A" after pictures)
+- Two cards side by side like "Stopwatch" (same grid, one column at 1180 px or less): left "Now" = the clock card of
+  "Timers" with the phase as its name ("Work", "Short break") and, at the right end of that head line, the place in
+  the round ("Session 3 of 4", "2 of 4 done"; 12px, weight 400, `--muted`); the time in `min(56px, 13cqi)` like
+  "Stopwatch"; one line ("Rings at 18:14 · then a short break (5 min)"); a row of DOTS, one per step of the round:
+  12px circles (`flex: none`, `box-sizing: border-box`, gap 8px), done = filled `--accent`, the current one = a 2px
+  `--accent` ring, the rest = a 2px `--line-2` ring; the row is `role="img"` with its words as `aria-label` ("Work
+  session 3 of 4"); in forced colours CanvasText and Highlight (`forced-color-adjust: none`). Give the dot states
+  app-own class names (`po-done`, `po-now`): a generic `.now` or `.done` may already style something else (it made
+  the current dot an oval once). Then the button row (main action filled) and a count line 12px `--muted`.
+- A phase that ended and waits for a click is marked like a timer whose time is up (`--marginal` edge, status label
+  with the bell and words such as "Time for a break"); the tab title says "Time is up: Work".
+- Right "Settings": the rule in one sentence ("A change applies from the next session or break; the one that runs
+  now keeps its time."), then rows label | 84px number field + unit in a two-column grid (`max-content
+  max-content`, gap 10px 12px; label 600 13px, unit 13px `--muted`). On change all fields are checked together: each
+  wrong field gets `aria-invalid`, the note under them names the field just changed (else the first wrong one) and
+  is read aloud, the right fields apply at once, and the focus never moves. Then the check boxes in one column, with
+  a small "Test sound" button beside "Ring with a sound".
+- Check: 1600 px two columns, 1181 px two columns with "3:00:00" inside the card, 1100 px one column, light and dark,
+  every dot 12 × 12 px.
 
 ## World map (time zones)
 - One box with a fixed shape (`aspect-ratio`, here 3600 / 1640 = 84° N … 80° S, equirectangular), radius 10px,
