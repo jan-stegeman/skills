@@ -317,6 +317,31 @@ Reference: GlyphGarage, Convert page (2026-11-26, checked against the real Windo
 - Check: 1600 px two columns, 1181 px two columns with "3:00:00" inside the card, 1100 px one column, light and dark,
   every dot 12 × 12 px.
 
+## File panes (two folders side by side; agreed 2026-12-03, GlyphGarage Files, the user chose it after pictures)
+- Two equal `.nb-panel` panes (`minmax(0,1fr) minmax(0,1fr)`, gap 16px, `align-items: stretch`), two columns at
+  every PC width (1100 px checked). The ACTIVE pane (last clicked or focused) gets an inset 2px `--accent-ring` on top
+  of `--elev`; copy and move always go to the other pane.
+- Pane head: `h2` ("Left", "Right"), then the folder path as small text buttons (`nav` with an `aria-label`, `›`
+  between parts, 13px `--muted`, the last part 600 `--text`, overflow hidden), then `Up` (arrow-up icon) and
+  `Choose folder…` (`.sbtn.small`). At 1280 px or less the path moves to its own row under the head.
+- List: a `.mt` table in a scroll box (max-height 420px, `--panel`, radius 10px, 1px inset `--line` ring, sticky
+  head on `--panel`, cells `6px 10px` 13px): check box | Name (16px folder icon in `--accent`, file icon in `--muted`,
+  ellipsis, the full name as `title`; the name cell gets `width: 100%; max-width: 0` and a flex span INSIDE it, never
+  `display: flex` on the `td`, which breaks the row lines) | Size (right, `--mono` 12.5px) | Modified (`--mono`
+  `YYYY-MM-DD HH:MM`, at 1280 px or less only the date with the full value as `title`). A folder shows "—" where
+  a value does not exist. Selected rows `--accent-soft`; the keyboard row a 1px `--accent` line top and bottom.
+  Sort by a click on a head (▲/▼, `aria-sort`), folders first, natural order.
+- Pane foot (12px `--muted`, flex, pushed to the bottom): "2 of 9 selected · 8.1 MB" and a per-pane button such as
+  `Deleted (3)` (`.sbtn.small`, `aria-disabled` at 0).
+- Empty pane: `.empty-state` that fills the pane, ONE sentence in a `<p>` (a bare `<b>` in a flex box becomes its own
+  item) and the main button (`.pbtn`), for example "Choose folder…" or, when the browser needs a new OK, "Allow
+  access" with "Choose another folder…".
+- Action bar under the panes: `--panel-2` + `--elev`, radius 12px, padding `12px 16px`: a short line of what is
+  chosen ("**2 files** selected on the left"), the main action `.pbtn` ("Copy to right →"), the others `.sbtn`; the
+  direction words hide at 1280 px or less (`aria-label` keeps them), so the bar stays on one row at 1100 px. Under it
+  one info `.note` with what the user must know (limits, where deleted things go).
+- Check: 1600 and 1100 px, light and dark, no sideways scroll, the action bar on one row, row lines unbroken.
+
 ## World map (time zones)
 - One box with a fixed shape (`aspect-ratio`, here 3600 / 1640 = 84° N … 80° S, equirectangular), radius 10px,
   `--elev`. Inside: an SVG for what may scale (land, lines with `vector-effect: non-scaling-stroke`, night) and
