@@ -138,7 +138,9 @@ def check_page(path, text):
         if not any(k in text for k in BUILD_MARKERS):
             faults.append('no build-info object ("built", "commit", "version") and no build marker (section 6)')
         return faults, []
-    near = text[max(0, m.start() - 400):m.end() + 400]
+    # "built" is the first key of every app's build-info; look only after it, so a "version" elsewhere in the page
+    # (BootBay's ISO list) is never read as the build version
+    near = text[m.start():m.end() + 400]
     c = re.search(r'"commit"\s*:\s*"([^"]*)"', near)
     v = re.search(r'"version"\s*:\s*"([^"]*)"', near)
     commit = c.group(1) if c else None
