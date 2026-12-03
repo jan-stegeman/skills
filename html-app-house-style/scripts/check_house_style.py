@@ -14,7 +14,7 @@ For an .html file it also checks the rules a script can see in the page (SKILL.m
 line under the name (class "brand-sub"), the "dev build" text, the "About and licences" item, and the build-info
 object of a built page: "built" YYYY-MM-DD, "commit" 7 characters of a git commit ("local" only outside a git repo),
 "version" empty or vYYYY.MM.DD(-N). A source page with a build marker (__BUILD_INFO__ or /*BUILD_JSON*/) and no
-filled object is fine. --readme checks that the README has a heading "Which version do I have?" (or "How to check
+filled object is fine, except in a folder named dist (there the build must have filled it). --readme checks that the README has a heading "Which version do I have?" (or "How to check
 your version") and explains "dev build".
 Exit code 0 = follows the house style, 1 = faults found (listed), 2 = cannot read a file.
 Only the Python standard library is used.
@@ -137,6 +137,8 @@ def check_page(path, text):
     if not m:
         if not any(k in text for k in BUILD_MARKERS):
             faults.append('no build-info object ("built", "commit", "version") and no build marker (section 6)')
+        elif "dist" in (p.lower() for p in path.resolve().parent.parts):
+            faults.append("built page in dist still has the build marker: the build did not fill the build-info (section 6)")
         return faults, []
     # "built" is the first key of every app's build-info; look only after it, so a "version" elsewhere in the page
     # (BootBay's ISO list) is never read as the build version
@@ -150,7 +152,7 @@ def check_page(path, text):
     elif commit == "local":
         if in_git_repo(path):
             faults.append('build-info commit is "local" in a git repo: the build must write git rev-parse --short=7 HEAD (section 6)')
-    elif not re.fullmatch(r"[0-9a-f]{7}", commit):
+    elif not re.fullmatch(r"[0-9a-f]{7,40}", commit):  # git gives more than 7 when 7 are not unique
         faults.append(f'build-info commit "{commit}" is not 7 characters of a git commit (section 6)')
     if version is None:
         faults.append('build-info has no "version" (section 6)')

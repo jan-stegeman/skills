@@ -135,6 +135,19 @@ def main():
         if code != 1 or '"local" in a git repo' not in out:
             failed += 1
             print(f"FAIL commit local inside a git repo: exit {code}")
+        # A page in a dist folder is a built page: a build marker left in it means the build did not fill it.
+        (Path(tmp) / "dist").mkdir()
+        unfilled = Path(tmp) / "dist" / "app.html"
+        unfilled.write_text(page(info="/*__BUILD_INFO__*/null"), encoding="utf-8")
+        code, out = run_full(unfilled)
+        if code != 1 or "did not fill" not in out:
+            failed += 1
+            print(f"FAIL build marker left in a dist page: exit {code}")
+        longer = Path(tmp) / "long.html"
+        longer.write_text(page(info=INFO.replace("a28f4d1", "a28f4d1b")), encoding="utf-8")
+        if run(longer) != 0:
+            failed += 1
+            print("FAIL an 8-character commit (7 were not unique) must pass")
         good = Path(tmp) / "good.html"
         good.write_text(page(), encoding="utf-8")
         for name, readme, want in README_CASES:
@@ -144,7 +157,7 @@ def main():
             if code != want:
                 failed += 1
                 print(f"FAIL {name}: exit {code}, expected {want}\n{out}")
-    total = len(CASES) + len(WARNING_CASES) + len(OUTPUT_CASES) + 3 + len(README_CASES)
+    total = len(CASES) + len(WARNING_CASES) + len(OUTPUT_CASES) + 5 + len(README_CASES)
     print(f"{total - failed} of {total} tests passed" if failed else f"all {total} tests passed")
     return 1 if failed else 0
 
