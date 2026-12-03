@@ -255,6 +255,22 @@ Reference: GlyphGarage, Convert page (2026-11-26, checked against the real Windo
   has no "Here:" in its title (a `.sr-only` ", your own zone" for screen readers). Cards go in time order by their UTC
   offset now: behind the user on the left, their own zone, ahead on the right (same offset: order added); redraw when
   it changes.
+
+## Timers (countdown cards; agreed 2026-12-03, GlyphGarage Timer; the user chose it after pictures)
+- An extension of the clock card: grid `minmax(260px, 1fr)`, gap 10px, card padding `14px 16px`; name 13px 600 with
+  a × remove button ("Remove Tea"); the time left `--mono` 600 40px in `--accent` (not `aria-hidden`, no
+  `aria-live`); one line 12px `--muted` ("Rings at 14:35 · sound on", "Paused · 4 min 10 s left"); then a button row
+  (gap 6px, small buttons `--ctl-sm`): the main action filled (`.pbtn`: Start, Pause, Stop sound), the rest `.sbtn`.
+- A running card is marked like a current card (`--accent-soft` + `--accent-ring`). A card whose time is up: an inset
+  2px `--marginal` edge, the time in `--marginal`, and a status label "Time is up" with a bell line icon (Status
+  labels, `.warn`), never colour alone; a forced-colors border.
+- Above the cards a form card: Name ("e.g. Tea"), Hours, Minutes, Seconds (84px number fields), quick-time chips
+  (`.kchip`, pressed when the fields match), and one filled button that adds AND starts ("Start timer"). Below the
+  cards the options as check boxes with their text, and a small "Test sound" button.
+- Announcements go to two live regions in the page frame (polite, and `role="alert"` for "time is up"), so they are
+  heard on any page. Focus stays on the card when a button changes (Stop sound → Dismiss, Dismiss → Start); Remove
+  moves focus to the next card, else the previous one, else Name.
+- Check: 1600 and 1100 px, light and dark; at 1100 px the chips wrap under the fields and the cards go two per row.
 - A converted time uses the same cards, static and as buttons (a click copies "2026-11-16 03:07"): In = To side by
   side (a small uppercase tag "In" / "To", To marked), and the same moment in every city below, in time order.
 - Explain the clock words once on the page: UTC never changes; the user's zone in winter and summer (computed);
