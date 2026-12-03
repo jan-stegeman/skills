@@ -18,7 +18,10 @@ BAD_MAIL = "someone" + "@" + "mail-provider.test"
 FAKE_GH = "gh" + "p_" + "A1b2C3d4" * 5
 GOOD_SHA = "0123456789abcdef0123456789abcdef01234567"
 PUBLIC = {
-    "README.md": "# App\n\n- **No warranty.** Use it at your own risk.\n",
+    "README.md": "# App\n\nWhat's new: [CHANGELOG.md](CHANGELOG.md)\n\n- **No warranty.** Use it at your own risk.\n",
+    "CHANGELOG.md": "# Changelog\n\n## [2026.12.03] - 2026-12-03\n\n### Added\n\n- The app (`abc1234`).\n",
+    ".gitattributes": "* text=auto\n",
+    ".github/ISSUE_TEMPLATE/bug_report.yml": "name: Bug report\ndescription: A problem.\nbody: []\n",
     "LICENSE": "MIT License\n",
     "SECURITY.md": "# Security\n",
     "CONTRIBUTING.md": "# Contributing\n",
@@ -156,6 +159,36 @@ def main() -> int:
         files["README.md"] = "# App\n"
         r = new_repo(tmp, "nowarranty", files)
         case("README without 'No warranty' fails", r, False, "README.md has no 'No warranty' line")
+
+        # Section 8 of SKILL.md: changelog, .gitattributes and issue forms (2026-12-03).
+        files = dict(PUBLIC)
+        del files["CHANGELOG.md"]
+        r = new_repo(tmp, "nochangelog", files)
+        case("missing CHANGELOG.md fails", r, False, "public file missing (not in git): CHANGELOG.md")
+        files = dict(PUBLIC)
+        del files[".gitattributes"]
+        r = new_repo(tmp, "nogitattributes", files)
+        case("missing .gitattributes fails", r, False, "public file missing (not in git): .gitattributes")
+        files = dict(PUBLIC)
+        files["README.md"] = "# App\n\n- **No warranty.** Use it at your own risk.\n"
+        r = new_repo(tmp, "nochangeloglink", files)
+        case("README without a CHANGELOG link at the top fails", r, False, "does not link CHANGELOG.md")
+        files = dict(PUBLIC)
+        files["CHANGELOG.md"] = "# Changelog\n\nSoon.\n"
+        r = new_repo(tmp, "nodayblock", files)
+        case("CHANGELOG without a day block fails", r, False, "CHANGELOG.md has no block")
+        files = dict(PUBLIC)
+        files[".github/ISSUE_TEMPLATE/config.yml"] = "blank_issues_enabled: true\n"
+        r = new_repo(tmp, "blankissues", files)
+        case("blank issues on fails", r, False, "blank_issues_enabled: false")
+        files = dict(PUBLIC)
+        files[".github/ISSUE_TEMPLATE/config.yml"] = "﻿blank_issues_enabled: False  # off\r\n"
+        r = new_repo(tmp, "blankoffbom", files)
+        case("blank issues off with a BOM, False and a comment is OK", r, True, "OK public ready")
+        files = dict(PUBLIC)
+        del files[".github/ISSUE_TEMPLATE/bug_report.yml"]
+        r = new_repo(tmp, "noforms", files)
+        case("no issue form fails", r, False, "no issue form")
 
         r = new_repo(tmp, "wf-bad")
         write(r, {".github/workflows/ci.yml": "on: push\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n"})

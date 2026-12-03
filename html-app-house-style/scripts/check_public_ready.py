@@ -14,7 +14,9 @@ Checks:
      Place: --private-list, else $PUBLIC_READY_PRIVATE_LIST, else ~/.config/public-ready/private.txt.
   3. Work notes (PROGRESS.md, research/, design/) are ignored by git and never were in git.
   4. The public files are there (README with a "no warranty" line, LICENSE, SECURITY, CONTRIBUTING, ACCESSIBILITY,
-     THIRD-PARTY-NOTICES, the pull request template and the issue form settings).
+     THIRD-PARTY-NOTICES, CHANGELOG, .gitattributes, the pull request template and the issue form settings), and
+     (SKILL.md section 8): the README links CHANGELOG.md in its first 15 lines, CHANGELOG.md has a block
+     "## [YYYY.MM.DD]" or "## [Unreleased]", blank issues are off and there is at least one issue form.
   5. GitHub workflows (when there are any): every action pinned to a full commit SHA (also in the repo's own
      .github/actions), a "permissions:" block for the whole workflow or for every job, "persist-credentials: false"
      in every checkout step, and Dependabot watching the actions.
@@ -64,7 +66,7 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-
 DEFAULT_NOTES = ["PROGRESS.md", "research/", "design/"]
 DEFAULT_REQUIRED = [
     "README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "ACCESSIBILITY.md", "THIRD-PARTY-NOTICES.md",
-    ".github/pull_request_template.md", ".github/ISSUE_TEMPLATE/config.yml",
+    "CHANGELOG.md", ".gitattributes", ".github/pull_request_template.md", ".github/ISSUE_TEMPLATE/config.yml",
 ]
 REFS = ["--branches", "--tags", "--remotes", "HEAD"]  # what can be pushed; HEAD also when it is detached
 MAX_BYTES = 20 * 1024 * 1024  # bigger files are reported, not scanned
@@ -340,6 +342,20 @@ def main() -> int:
     readme = repo / "README.md"
     if readme.is_file() and not re.search(r"\bno warranty\b", readme.read_text(encoding="utf-8", errors="replace"), re.I):
         problems.add("FAIL README.md has no 'No warranty' line")
+    # SKILL.md section 8: a changelog the README links at the top, and issue forms without blank issues.
+    if readme.is_file() and "CHANGELOG.md" not in "\n".join(readme.read_text(encoding="utf-8", errors="replace").splitlines()[:15]):
+        problems.add("FAIL README.md does not link CHANGELOG.md in its first 15 lines")
+    changelog = repo / "CHANGELOG.md"
+    if changelog.is_file() and not re.search(r"^## \[(\d{4}\.\d{2}\.\d{2}|Unreleased)\]",
+                                             changelog.read_text(encoding="utf-8", errors="replace"), re.M):
+        problems.add("FAIL CHANGELOG.md has no block '## [YYYY.MM.DD] - YYYY-MM-DD' or '## [Unreleased]'")
+    issue_config = repo / ".github/ISSUE_TEMPLATE/config.yml"
+    # utf-8-sig: a file written by Windows PowerShell 5.1 starts with a BOM; "False" and a comment are valid YAML too
+    if issue_config.is_file() and not re.search(r"^blank_issues_enabled:[ \t]*false[ \t]*(#.*)?$",
+                                                issue_config.read_text(encoding="utf-8-sig", errors="replace"), re.M | re.I):
+        problems.add("FAIL .github/ISSUE_TEMPLATE/config.yml does not say 'blank_issues_enabled: false'")
+    if not [p for p in tracked if re.match(r"\.github/ISSUE_TEMPLATE/(?!config\.ya?ml$)[^/]+\.ya?ml$", p)]:
+        problems.add("FAIL no issue form in .github/ISSUE_TEMPLATE/ (for example bug_report.yml)")
 
     # 5. GitHub workflows and the repo's own actions (.github/actions/*/action.yml).
     wfs = [p for p in tracked if re.match(r"\.github/workflows/[^/]+\.ya?ml$", p)]
