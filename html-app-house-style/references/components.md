@@ -18,6 +18,8 @@ Reference: GlyphGarage `web/app.html` (Alt codes and ASCII table). Use these in 
   `position: absolute; left: 12px; top: 10px`. Never a wrapping flex row (uneven steps look homemade).
 - A sub line under the step name gets at most 2 lines (`-webkit-line-clamp: 2`, `text-wrap: balance`, no single word
   alone) and the whole text as its `title`.
+- Four steps in a narrow window: below 1200 px the row becomes 2 × 2 (`repeat(2, minmax(0, 1fr))`), so a step title
+  never needs three lines (agreed 2026-12-04, BootBay GUI review).
 
 ## Toolbar
 - View switch = real tabs (`role="tablist"`, arrow keys, Home/End, only the chosen tab has `tabindex="0"`),
@@ -443,6 +445,10 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   - warning (`--marginal`): triangle `M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z`
     plus `M12 9v4M12 17h.01`;
   - fault (`--tight`): circle r 9 plus `m15 9-6 6M9 9l6 6`.
+  - neutral fact (`.tag.plain`, agreed 2026-12-04, BootBay GUI review): a fact that is neither good nor bad, such as
+    "Read-only" or "No administrator rights". `--text-2` on `--sunken` with a 1px inset `--line-2` ring (no status
+    colour: "read-only" is not a success). Icon: eye `M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z` plus circle
+    r 3. A label that warns about a change ("Writes to this stick · asks first", "Changes this PC") stays `warn`.
 - Help has a row for each kind, built from the same map (for example `<span data-tag="ok">Good</span>` filled at
   start), so Help and the page never differ.
 - Reference: LensLoom `web/app.html` (`MARK`, `tag()`). Not aligned yet: TensorTailor's `.tag` (no icon) and
@@ -745,7 +751,9 @@ GlyphGarage's and PromptPrism's `.copy` button (with its copy icon) and GlyphGar
   (TensorTailor `toggleParts()`); a second click, or `Esc` inside the panel, closes it and puts the focus back on the
   Command button. Copy has the textarea + `execCommand` fallback (TensorTailor) and confirms with the toast. A button
   that needs a helper or a file that is not there is grey with a why line (`aria-describedby`, rule "Empty states").
-  Contrast themes: the panel, the command line and the chips get a 1px `CanvasText` border.
+  Contrast themes: the panel, the command line and the chips get a 1px `CanvasText` border. While its panel is open
+  the Command button looks pressed: `.sbtn[aria-expanded="true"]` gets `--accent-soft`, `--accent` text and an inset
+  1px `--accent-ring` (agreed 2026-12-04, BootBay GUI review; every toggle button with `aria-expanded` does the same).
 - Setup warning with buttons (something the page needs is missing on this PC; BootBay: QEMU): one block at the top of the
   view, TensorTailor's `.warn-box` fill and edge (`--marginal-soft`, 1px inset ring of `--marginal` at 26%, radius
   10px), with block room: padding `14px 18px` (TensorTailor's one-line boxes: `8px 10px`). Not the Internet switch's
@@ -763,7 +771,8 @@ GlyphGarage's and PromptPrism's `.copy` button (with its copy icon) and GlyphGar
   the app's own list rows (BootBay `.item`: a 40px icon tile, the text, the buttons on the right): the item's title in
   `650 15px var(--mono)` when it is a command, else `--display`; one 13px description; a muted 12.5px line "App ·
   group · sub-group"; on the right `.copy` "Copy" and `.pbtn small` "Open in <App>" (opens the sister app at that
-  item, `#hash` links only; one filled button per row, as BootBay's Test and Run, is the row's own action). At most 20 rows per app, then a `.sbtn small` "Show
+  item, `#hash` links only; the row's main action, as BootBay's Test and Run, follows "Long lists" below: quiet at
+  rest, filled in the row with hover or focus). At most 20 rows per app, then a `.sbtn small` "Show
   all n"; a muted line at the end names the apps searched without a result and the ones that have no search index.
   When the page itself has no match, its sub line says so first ("Nothing on this stick matches. These are results
   from …"). Each app writes the shared file `search-index.json` next to its page (`{app, version, items: [{title,
@@ -772,6 +781,47 @@ GlyphGarage's and PromptPrism's `.copy` button (with its copy icon) and GlyphGar
   apps it searches in `menu.json` `toolkit.apps` and reads `AI-Toolkit\<folder>\search-index.json`.
 - Reference (as each part is built): BootBay `src/start.template.html` (`cmdPanel()`, then `#qemuWarn`); pictures
   `D:\AI\tools\Ventoy2TB\design\proposals\2026-12-04\mock-command.png`, `mock-qemu.png`, `mock-search.png`.
+
+## Long lists, numbers, app cards, search mode and motion (agreed 2026-12-04, BootBay GUI review)
+Four reviewers (GPT-6.2 Sol, Gemini 4 Neon, Claude Fable 5.2, Claude Opus 5.5) judged BootBay; the user chose these
+after before/after pictures (`D:\AI\tools\Ventoy2TB\design\gui-review\2026-12-04\after-*.png`, `proposal.md`).
+- **Long lists** (more than about 20 rows in groups; BootBay Test ISOs, Portable apps):
+  - A toolbar of group chips under the sub line (Toolbar: 30 px, 12.5 px; a line icon of 14 px, the count in
+    `--mono` 11.5 px `--faint`; "All n" first; `aria-pressed`; the chosen one `--accent-soft`, `--accent`, inset
+    `--accent-ring`). It sticks to the top of the content (`position: sticky; top: calc(-1 * var(--content-pad-top));
+    background: var(--panel)`, a 1px `--line` under it) and filters the list.
+  - Group heading: the group's line icon (16 px, `--accent`), the name 650 12.5 px, uppercase, `letter-spacing: .05em`,
+    `--muted`, then the count (the boot menu's "KEYS" style). The rows of the group carry the same icon.
+  - One panel per group (`--panel-2`, `--elev`, radius 12px, `overflow: hidden`) with the rows inside it, no box per
+    row: a row has no own fill, padding `10px 14px`, a 1px `--line` between rows, `--hover` on hover and
+    `:focus-within`; icon tile 32 px.
+  - Row actions are quiet: every button is `.sbtn small` at rest, the main one with an `--accent` icon. Only the row
+    with hover or focus fills its main button (`--accent`, `--accent-text`). This replaces "one filled button per row"
+    (variant B, the user's choice). A disabled button stays grey in every state. A secondary action that is clear
+    from its icon (Show in folder) is a 30 px icon-only button with `aria-label` and `title`.
+  - A long technical line (a file path) stays on one line with an ellipsis and the full text as `title`.
+  - Narrow windows (below 1240 px): the buttons move under the text (`grid-column: 2; justify-content: flex-start`).
+  - A reason that holds for the whole page (a missing helper, a missing program) is said once at the top; the
+    disabled buttons point to it with `aria-describedby`. A row's own why line is only for that row's own reason.
+- **Numbers at the top of a start page** (stat boxes): a grid `repeat(4, minmax(0, 1fr))`, gap 12px; each box
+  `--panel-2`, `--elev`, radius 12px, padding `14px 16px`; the number `700 26px/1.1 var(--display)` `--text`, under
+  it a 12.5px `--muted` label. Only real facts the app can read (counts, free space); no box for a state the top bar
+  already shows.
+- **App cards** (a launcher of sister apps; BootBay AI Toolkit): a grid `repeat(auto-fill, minmax(280px, 1fr))`, gap
+  12px; each card `--panel-2`, `--elev`, radius 12px, padding 16px, a 40 px logo square in that app's own
+  `--logo-1/2/3` gradient (apps.md) with its white line icon, the name 650 15px `--display` with the version in
+  12px `--mono` `--faint`, one 13px `--muted` sentence, and `.sbtn small` "Open". A missing app: `tag bad` "Missing".
+  The one filled button of the page ("Open the AI Toolkit") sits at the right of the title.
+- **Search mode** (a search over several views): while the box has text, no side-bar item is current
+  (`aria-current` removed), the views' sub lines and tips are hidden, and one head line says what was found
+  ("5 results for "ipconfig"", `role="status"`) with a `.sbtn small` "Clear the search". The matching words are
+  marked with `<mark>` in `--accent-soft`.
+- **Motion**: buttons, side-bar links, tiles, chips and rows change `background-color`, `color` and `box-shadow`
+  in 120 ms (`cubic-bezier(.2, 0, 0, 1)`); a pressed button moves 1px down (`:active`); dialogs and menus fade in over
+  160 ms. The house rule `prefers-reduced-motion: reduce` turns all of it off. A busy button shows a 14 px turning
+  ring in place of its icon and has `aria-busy="true"`.
+- Reference: BootBay `src/start.template.html` (as each part is built). Sister apps take these over when they are
+  next changed, with the user's OK (the checker does not ask for them).
 
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed

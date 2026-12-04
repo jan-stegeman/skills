@@ -18,3 +18,7 @@ screenshots in light and dark at 1600 px and 1100 px wide. Each point gets "OK" 
 8. Every icon and label on screen has its own Help row that shows it.
 9. Text is natural British English (colour, licence), no clipped word lists, and no old name of the app is left
    (page title, menus, Help, About, window titles, stored keys such as `<prefix>-theme`).
+10. Calm and focus (added 2026-12-04, BootBay GUI review): a long list does not show a wall of filled buttons (one
+    filled main button per view; rows follow components.md "Long lists"); a state that holds for the whole page is
+    said once, not in every row; after a click that changes the view, the focus lands on the new view's heading; a
+    search does not leave the old view marked in the side bar.

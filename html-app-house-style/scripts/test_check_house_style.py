@@ -95,6 +95,12 @@ FAINT = CSS.replace("--field-line: #7a8493;", "--field-line: #cfd2d7;")
 OUTPUT_CASES = [
     ("field border at 3:1 or more is measured", page(), 0, "light: --field-line on --sunken = 3.40:1"),
     ("field border too faint fails on contrast", page(css=FAINT), 1, "light: --field-line on --sunken = 1.36:1 (below 3)"),
+    # Accent text on the see-through accent-soft fill, laid over --side, --panel and --panel-2 (2026-12-04, BootBay
+    # GUI review): teal passes just, BootBay's old light lime (#4d7c0f, soft .1) does not
+    ("accent on accent-soft is measured over --panel-2", page(), 0, "light: --accent on --accent-soft over --panel-2 = 4.53:1"),
+    ("accent on accent-soft too low fails",
+     page(light=LIGHT.replace("#0f766e", "#4d7c0f").replace("rgba(15, 118, 110, .09)", "rgba(77, 124, 15, .1)")), 1,
+     "light: --accent on --accent-soft over --side = 4.24:1 (below 4.5)"),
     # components.md "Commands": a warning (exit 0) that names the .cmd code rule
     ("command line that does not wrap: warning", page(css=CSS + "\n.cmd code { flex: 1; }"), 0, "WARNING: a .cmd code rule"),
     # house-style.css "Windows contrast themes": the shared forced-colors block, unchanged, when an app has one

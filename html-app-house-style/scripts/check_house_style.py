@@ -9,7 +9,8 @@ For each file it compares the shared tokens with references/house-style.css in t
   chosen = ':root[data-theme="dark"] { ... }'
 A token that is missing or has another value is a fault. Extra tokens of the app are fine.
 It also checks the app's own accent tokens: present in all three blocks, the same in both dark blocks, and
-contrast 4.5:1 or more (WCAG AA) for --accent on --panel and --bg, and --accent-text on --accent.
+contrast 4.5:1 or more (WCAG AA) for --accent on --panel and --bg, --accent-text on --accent, and --accent on
+--accent-soft laid over --side, --panel and --panel-2.
 For an .html file it also checks the rules a script can see in the page (SKILL.md sections 4 and 6): the version
 line under the name (class "brand-sub"), the "dev build" text, the "About and licences" item, and the build-info
 object of a built page: "built" YYYY-MM-DD, "commit" 7 characters of a git commit ("local" only outside a git repo),
@@ -267,6 +268,21 @@ def check(path, ref):
                 continue
             ratio = contrast(fg, bgc)
             (faults if ratio < 4.5 else notes).append(f"{theme}: {label} = {ratio:.2f}:1" + (" (below 4.5)" if ratio < 4.5 else ""))
+        # Accent text on an accent-soft fill (the current side-bar item, a hovered button, a chosen chip): the soft
+        # fill is see-through, so it is laid over each surface it sits on (agreed 2026-12-04, BootBay GUI review:
+        # BootBay's light lime came to 4.12:1 here while every other app passed).
+        soft_raw = tokens.get("--accent-soft", "")
+        for under in ("--side", "--panel", "--panel-2"):
+            base = parse_colour(tokens.get(under, ""))
+            if base is None and under == "--side":
+                continue  # an app without a side bar
+            soft = parse_colour(soft_raw, base) if base else None
+            fg = parse_colour(tokens.get("--accent", ""), soft or (1, 1, 1))
+            if fg is None or soft is None:
+                faults.append(f"{theme}: cannot read the colours for --accent on --accent-soft over {under}")
+                continue
+            ratio = contrast(fg, soft)
+            (faults if ratio < 4.5 else notes).append(f"{theme}: --accent on --accent-soft over {under} = {ratio:.2f}:1" + (" (below 4.5)" if ratio < 4.5 else ""))
         # The border of an input field must stand out from the field and from what is around it: 3:1 (WCAG 1.4.11).
         field = parse_colour(tokens.get("--field-line", ""), panel or (1, 1, 1))
         for under in ("--panel", "--panel-2", "--raised", "--sunken", "--bg"):  # every surface a field sits on

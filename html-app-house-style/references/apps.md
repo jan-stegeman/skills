@@ -78,15 +78,16 @@ its build-info version comes from `BB_VERSION`. Its boot menu (below) is not an 
 
 | Token | Light | Dark |
 |---|---|---|
-| `--accent` | `#4d7c0f` | `#a3e635` |
+| `--accent` | `#436b0d` | `#a3e635` |
 | `--accent-2` | `#3f6212` | `#bef264` |
-| `--accent-soft` | `rgba(77, 124, 15, .1)` | `rgba(163, 230, 53, .12)` |
+| `--accent-soft` | `rgba(67, 107, 13, .1)` | `rgba(163, 230, 53, .12)` |
 | `--accent-text` | `#ffffff` | `#1a2e05` |
-| `--accent-ring` | `rgba(77, 124, 15, .35)` | `rgba(163, 230, 53, .4)` |
+| `--accent-ring` | `rgba(67, 107, 13, .35)` | `rgba(163, 230, 53, .4)` |
 | logo 1 / 2 / 3 / glow | `#d9f99d` / `#84cc16` / `#3f6212` / `rgba(132, 204, 22, .35)` (dark `.3`) | same |
 
-Contrast (check_house_style.py): accent on panel 4.99:1 light / 12.13:1 dark, on bg 4.62:1 / 13.06:1, button text
-4.99:1 / 9.69:1.
+Light accent darker since 2026-12-04 (was `#4d7c0f`): on its own `--accent-soft` fill it came to 4.12-4.39:1 (side
+bar, hovered buttons), below 4.5. `#436b0d` gives about 5.1-5.4:1 there and keeps `--accent-2` a different, darker
+green. Contrast (check_house_style.py): accent on panel 6.27:1 light / 12.13:1 dark, button text 6.27:1 / 9.69:1.
 
 ## Reserved colours (not HTML apps)
 
