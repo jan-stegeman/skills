@@ -766,7 +766,9 @@ GlyphGarage's and PromptPrism's `.copy` button (with its copy icon) and GlyphGar
   all n"; a muted line at the end names the apps searched without a result and the ones that have no search index.
   When the page itself has no match, its sub line says so first ("Nothing on this stick matches. These are results
   from …"). Each app writes the shared file `search-index.json` next to its page (`{app, version, items: [{title,
-  text, group, link}]}`, `link` starts with `#`); its build makes it and its tests check it.
+  text, group, link, kind}]}`: `link` is `#` plus letters, digits and `_-.:~` (at most 120), `kind` is optional and
+  `"command"` makes the title `--mono`; at most 8 MB); its build makes it and its tests check it. BootBay lists the
+  apps it searches in `menu.json` `toolkit.apps` and reads `AI-Toolkit\<folder>\search-index.json`.
 - Reference (as each part is built): BootBay `src/start.template.html` (`cmdPanel()`, then `#qemuWarn`); pictures
   `D:\AI\tools\Ventoy2TB\design\proposals\2026-12-04\mock-command.png`, `mock-qemu.png`, `mock-search.png`.
 
