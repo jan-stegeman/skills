@@ -694,7 +694,13 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   measured fault "on purpose" (evening light), a "Good to know" row without a button points to the measured tip, which
   stays. Buttons, Undo and "only while the controls hold their start values" are shared with Tool tips. Waiting line
   with the seconds, the opening button grey while busy, the focus on the box's cross, a late answer dropped after
-  closing or after a new picture; the page's main action that uses the same AI (Run) waits. Reference: PromptPrism
+  closing or after a new picture; the page's main action that uses the same AI (Run) waits. One voice for screen
+  readers (release review 2026-12-04): the waiting line, the count line and the error line are NOT live regions (a
+  live waiting line reads its seconds every second, and a live count or error line repeats the announcement); the
+  page's own announcer (an off-screen `aria-live="polite"` region in the page frame, PromptPrism `#srLive`) says the
+  start once and the result or the error once. The answer moves the focus from the box's cross to its first tool
+  button, but not while the editor is locked (an Apply at work): then the opening button stays grey too. Reference:
+  PromptPrism
   `web/app.html` (`aaTips()`, `renderAiAdvice()`, `askAiAdvice()`, `#aaBox`).
 - Folding tips in a narrow window (agreed 2026-12-04, PromptPrism Picture editor; the user chose it after a picture
   at 1100 px, because the tips and the AI advice pushed the tool's own controls out of view): at the editor's narrow
@@ -789,7 +795,8 @@ after before/after pictures (`D:\AI\tools\Ventoy2TB\design\gui-review\2026-12-04
   - A toolbar of group chips under the sub line (Toolbar: 30 px, 12.5 px; a line icon of 14 px, the count in
     `--mono` 11.5 px `--faint`; "All n" first; `aria-pressed`; the chosen one `--accent-soft`, `--accent`, inset
     `--accent-ring`). It sticks to the top of the content (`position: sticky; top: calc(-1 * var(--content-pad-top));
-    background: var(--panel)`, a 1px `--line` under it) and filters the list.
+    background: var(--panel)`, a 1px `--line` under it) and filters the list. At 1240 px or less the chips wrap to
+    several lines, so there the bar is `position: static` and scrolls away with the list.
   - Group heading: the group's line icon (16 px, `--accent`), the name 650 12.5 px, uppercase, `letter-spacing: .05em`,
     `--muted`, then the count (the boot menu's "KEYS" style). The rows of the group carry the same icon.
   - One panel per group (`--panel-2`, `--elev`, radius 12px, `overflow: hidden`) with the rows inside it, no box per

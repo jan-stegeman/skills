@@ -86,6 +86,14 @@ WARNING_CASES = [
     ("the shared block without spaces and in other case: no warning",
      page(css=CSS.replace("kbd, .card, .menu, dialog.dlg, .seg, .step, .chip, .toast, .ai-box, .ck-row, .tag { border: 1px solid CanvasText; }",
                           "kbd,.card,.menu,dialog.dlg,.seg,.step,.chip,.toast,.ai-box,.ck-row,.tag{border:1px solid canvastext}")), 0, False),
+    # components.md "AI advice in tools" (new 2026-12-04, a warning first): the waiting line with the seconds is not
+    # a live region; the page's announcer speaks the start and the end once
+    ("waiting line that is not live: no warning", page() + '<p class="ai-busy" id="aaBusy" hidden></p>', 0, False),
+    ("live region that is not a waiting line: no warning", page() + '<p class="ai-meta" aria-live="polite"></p><p class="ai-busyx" aria-live="polite"></p>', 0, False),
+    ("look-alike attributes, words in a value, a comment: no warning",
+     page() + '<p class="ai-busy" data-role="status"></p><p data-class="ai-busy" aria-live="polite"></p>'
+              '<p class="ai-busy" title="role=status means live" aria-label="the aria-live=polite thing"></p>'
+              '<!-- <p class="ai-busy" aria-live="polite"> -->', 0, False),
 ]
 
 # (name, page, expected exit code, text the output must contain): the contrast rule itself, not only the token match.
@@ -110,6 +118,11 @@ OUTPUT_CASES = [
     ("command line with nowrap: warning", page(css=CSS + "\n.cmd code { overflow-wrap: anywhere; white-space: nowrap }"), 0, "WARNING: a .cmd code rule"),
     ("command line .cmd > code: warning", page(css=CSS + "\n.cmd > code { flex: 1 }"), 0, "WARNING: a .cmd code rule"),
     ("command line div.cmd code in @media: warning", page(css=CSS + "\n@media print { div.cmd code { flex: 1 } }"), 0, "WARNING: a .cmd code rule"),
+    # components.md "AI advice in tools": a live waiting line reads its seconds every second
+    ("live waiting line: warning", page() + '<p class="ai-busy" id="rvBusy" aria-live="polite" hidden></p>', 0, "WARNING: a waiting line (.ai-busy) is a live region"),
+    ("waiting line with role=status: warning", page() + "<p role='status' class='hint ai-busy'></p>", 0, "WARNING: a waiting line (.ai-busy) is a live region"),
+    ("upper case and a > in a value: warning", page() + '<p CLASS="ai-busy" title="a > b" ARIA-LIVE="Polite"></p>', 0, "is a live region (1x)"),
+    ("a role list and an output element: warning", page() + '<p class="ai-busy" role="region status"></p><output class="ai-busy"></output>', 0, "is a live region (2x)"),
 ]
 
 

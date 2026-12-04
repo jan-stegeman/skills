@@ -19,7 +19,8 @@ filled object is fine, except in a folder named dist (there the build must have 
 your version") and explains "dev build".
 Warnings (exit code stays 0): no general [hidden] rule; a .cmd code rule that does not wrap; a copy of the shared
 contrast block (@media (forced-colors: active)) that misses or changes a shared rule (only for an app that has taken
-the block over: at least half of its rules).
+the block over: at least half of its rules); a waiting line (.ai-busy) that is a live region (aria-live polite or
+assertive, role status, alert or log, or an <output>).
 Exit code 0 = follows the house style, 1 = faults found (listed), 2 = cannot read a file.
 Only the Python standard library is used.
 """
@@ -155,6 +156,27 @@ CSS_RULE = re.compile(r"([^{}]+)\{([^{}]*)\}")
 CMD_CODE = re.compile(r"(^|[\s,>])[\w-]*\.cmd\s*>?\s*code\b")
 WRAPS = re.compile(r"overflow-wrap\s*:\s*anywhere")
 NOWRAP = re.compile(r"white-space\s*:\s*nowrap")
+# Start tags (a ">" inside a quoted value does not end one) and their attributes, outside HTML comments; tags inside
+# script template strings count too, as apps build boxes that way (components.md, AI advice in tools).
+COMMENT = re.compile(r"<!--.*?-->", re.S)
+TAG = re.compile(r"""<([a-zA-Z][\w-]*)((?:[^<>"']|"[^"]*"|'[^']*')*)>""")
+ATTR = re.compile(r"""(?<![\w:-])([a-zA-Z][\w:-]*)\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+)""")
+
+
+def live_busy_lines(text):
+    """Start tags of a waiting line (class ai-busy) that is a live region: aria-live polite or assertive, a role
+    status, alert or log, or an <output> element.
+    shortcut: only the tag's own attributes; a live element around it, or one made live with setAttribute in script,
+    is not seen. Upgrade to an HTML parser with a stack if an app ever does that."""
+    found = []
+    for name, rest in TAG.findall(COMMENT.sub("", text)):
+        attrs = {k.lower(): v.strip("\"'") for k, v in ATTR.findall(rest)}
+        if "ai-busy" not in attrs.get("class", "").split():
+            continue
+        roles = set(attrs.get("role", "").lower().split())
+        if name.lower() == "output" or attrs.get("aria-live", "").strip().lower() in ("polite", "assertive") or roles & {"status", "alert", "log"}:
+            found.append(name)
+    return found
 
 # Sections 4 and 6 of SKILL.md: the rules a script can see in the text of a page.
 BUILT = re.compile(r'"built"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
@@ -220,7 +242,13 @@ def check(path, ref):
     app = blocks(text)
     faults, notes = [], []
     if path.suffix.lower() in (".html", ".htm"):
-        faults, notes = check_page(path, path.read_text(encoding="utf-8"))
+        page_text = path.read_text(encoding="utf-8")
+        faults, notes = check_page(path, page_text)
+        # components.md "AI advice in tools": a waiting line with the seconds is not a live region, or a screen reader
+        # reads it every second. A warning, not a fault (new 2026-12-04, observe mode as below).
+        busy = live_busy_lines(page_text)
+        if busy:
+            notes.append(f"WARNING: a waiting line (.ai-busy) is a live region ({len(busy)}x): drop aria-live / role and let the page's announcer say the start and the end once (components.md, AI advice in tools)")
     if not HIDDEN_RULE.search(text):
         # A warning, not a fault: apps made before 2026-11-15 (TensorTailor) hide element by element.
         notes.append("WARNING: no general rule [hidden] { display: none !important; } (house-style.css base rules)")

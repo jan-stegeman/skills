@@ -22,3 +22,8 @@ screenshots in light and dark at 1600 px and 1100 px wide. Each point gets "OK" 
     filled main button per view; rows follow components.md "Long lists"); a state that holds for the whole page is
     said once, not in every row; after a click that changes the view, the focus lands on the new view's heading; a
     search does not leave the old view marked in the side bar.
+11. One voice for screen readers (added 2026-12-04, PromptPrism release review): a line that changes by itself (a
+    waiting line with seconds, a count line, an error line under a box) is not a live region when the page's
+    announcer already says the same; nothing is read every second; a redraw or an Undo never drops the focus to the
+    top of the page. The script warns only for an `.ai-busy` tag that is live by its own attributes or is an
+    `<output>`; a live element around it is checked here, by hand.
