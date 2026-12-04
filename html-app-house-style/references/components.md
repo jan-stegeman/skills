@@ -689,6 +689,21 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   with the seconds, the opening button grey while busy, the focus on the box's cross, a late answer dropped after
   closing or after a new picture; the page's main action that uses the same AI (Run) waits. Reference: PromptPrism
   `web/app.html` (`aaTips()`, `renderAiAdvice()`, `askAiAdvice()`, `#aaBox`).
+- Folding tips in a narrow window (agreed 2026-12-04, PromptPrism Picture editor; the user chose it after a picture
+  at 1100 px, because the tips and the AI advice pushed the tool's own controls out of view): at the editor's narrow
+  width (the same media query that moves its history under the panel; PromptPrism: `max-width: 1280px`) every tool's
+  "Tips for this picture" and "AI advice" box starts folded: only its head row, with the count line and the cross,
+  so the controls stay in view. A variant of "Folding blocks", but NOT a `details`: the cross must stay visible and
+  clickable while folded, and a button inside a `summary` is not allowed. The `h3` holds one toggle button (no
+  frame, the head's font) with ▸ / ▾ (`--faint`, 16px wide) before the name, `aria-expanded` and `aria-controls` (the
+  rows and the note); a class on the box hides the rows and the note (never `hidden`: that stays the cross's state).
+  The box's bottom padding equals its top padding while folded. A click on the name opens or folds it and is
+  remembered per box (`tt-light`, `aa-document`, …) in one localStorage key (`<prefix>-tip-folds`, try/catch), but
+  only the user's own clicks: code that opens a box (the overview's "Tips in other tools" and AI buttons, a focus
+  moved into the box) opens it without remembering. Every code that moves the focus into a box opens it first. Above
+  the narrow width every box is open and the toggle is inert (no ▸, not a button in the tab order); crossing the
+  width (a `matchMedia` change) redraws. Contrast themes: the toggle gets the normal focus outline. Reference:
+  PromptPrism `web/app.html` (`ttFold`, `ttFoldNow()`).
 
 ## Name parts (agreed 2026-12-02, TensorTailor Help "Reading a model file name"; the user chose it after pictures)
 - Explains a code or name made of parts (a file name, a version string): one panel `.nameparts` (`--panel-2` +
