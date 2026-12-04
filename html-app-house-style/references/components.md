@@ -864,11 +864,14 @@ Picture: `D:\AI\tools\Ventoy2TB\design\proposals\2026-12-04\mock-winutils.html` 
   14px`): what is chosen in words, "Command" (`.sbtn small`) and the one filled button ("Install 3 apps"), grey with
   a why line when nothing is chosen.
 - **Choice cards** (one of a few states of the PC; BootBay Windows Update Normal / Security only / Paused): a grid
-  `repeat(3, minmax(0, 1fr))`, gap 10px, max 1100px, below 900px one column; each card `--panel-2`, `--elev`, radius
-  12px, padding `14px 16px`, a 650 15px `--display` name, a 13px `--muted` sentence, then either a `tag ok` "Now on
-  this PC" (the current state, read from the PC; that card `--accent-soft` + inset `--accent-ring`) or a `.sbtn
-  small` that switches to it. A `role="radiogroup"` with `aria-checked` on the cards; the buttons do the work. Under
-  the grid a `.tip` line that says how to go back.
+  `repeat(3, minmax(0, 1fr))`, gap 10px, max 1100px, below 1180px one column (three cards with a button do not fit
+  next to the sidebar at 1100px); each card `--panel-2`, `--elev`, radius 12px, padding `14px 16px`, a 650 15px
+  `--display` name, a 13px `--muted` sentence, then either a `tag ok` "Now on this PC" (the current state, read from
+  the PC; that card class `cur`: `--accent-soft` + inset `--accent-ring`, in forced colours a 2px `Highlight` border)
+  or a `.sbtn small` that switches to it (a button under a tag: 8px gap). The grid is a `role="group"` with an `aria-label`; no
+  `radiogroup` or `aria-checked` on the cards, because the cards hold buttons and two states can be true at once (a
+  pause next to Security only): the tag says the current state in words, the buttons do the work (corrected
+  2026-12-05, BootBay page review). Under the grid a `.tip` line that says how to go back.
 - **Release check of an upstream project** (BootBay "New ideas from WinUtil"): one list row; it asks the network only
   when the user presses its button (never on page load); the remote text is shown as plain text only (`textContent`),
   links only after a strict pattern check; buttons "Copy chat message" (filled), "Check again", "Open the release
