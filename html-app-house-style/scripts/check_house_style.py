@@ -31,6 +31,7 @@ BLOCKS = {
     "chosen": re.compile(r""":root\[data-theme=["']dark["']\]\s*\{([^{}]*)\}"""),
 }
 DARK_MEDIA = re.compile(r"@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)\s*\{")
+FORCED_MEDIA = re.compile(r"@media\s*\(\s*forced-colors\s*:\s*active\s*\)\s*\{")
 DECL = re.compile(r"(--[\w-]+|color-scheme)\s*:\s*([^;]+)(?:;|$)")
 NAMED = {"white": "#ffffff", "black": "#000000"}
 
@@ -55,16 +56,26 @@ def norm(value):
     return NAMED.get(v, v)
 
 
-def dark_media_bodies(text):
-    """The text inside every @media (prefers-color-scheme: dark) { ... } (braces counted)."""
+def dark_media_bodies(text, rx=None):
+    """The text inside every @media (prefers-color-scheme: dark) { ... } (braces counted); rx: another @media."""
     bodies = []
-    for m in DARK_MEDIA.finditer(text):
+    for m in (rx or DARK_MEDIA).finditer(text):
         depth, i = 1, m.end()
         while i < len(text) and depth:
             depth += {"{": 1, "}": -1}.get(text[i], 0)
             i += 1
         bodies.append(text[m.end():i - 1])
     return bodies
+
+
+def forced_rules(text):
+    """The rules inside every @media (forced-colors: active) block, as 'selector { sorted declarations }' strings."""
+    rules = set()
+    for body in dark_media_bodies(text, FORCED_MEDIA):
+        for sel, decls in CSS_RULE.findall(body):
+            parts = sorted(re.sub(r"\s+", " ", d).strip() for d in decls.split(";") if d.strip())
+            rules.add(re.sub(r"\s+", " ", sel).strip() + " { " + "; ".join(parts) + " }")
+    return rules
 
 
 def blocks(text):
@@ -190,6 +201,14 @@ def check(path, ref):
     cmd_rules = [body for sel, body in CSS_RULE.findall(text) if CMD_CODE.search(sel)]
     if cmd_rules and (not any(WRAPS.search(body) for body in cmd_rules) or any(NOWRAP.search(body) for body in cmd_rules)):
         notes.append("WARNING: a .cmd code rule without overflow-wrap: anywhere, or with white-space: nowrap: a long command scrolls the page (components.md, Commands)")
+    # house-style.css "Windows contrast themes": an app that has a contrast block carries the shared one unchanged (its
+    # own parts go in its own block). A warning, not a fault (new 2026-12-04, observe mode as above). An app without
+    # any contrast block is not warned yet: TensorTailor and LensLoom take the block over in their own chats.
+    app_forced = forced_rules(text)
+    if app_forced:
+        missing = sorted(forced_rules(css_text(REFERENCE)) - app_forced)
+        if missing:
+            notes.append(f"WARNING: the contrast block (forced-colors) differs from house-style.css: {len(missing)} shared rule(s) missing or changed, first: {missing[0][:120]}")
     shared = 0
     for name, ref_tokens in ref.items():
         for key, value in ref_tokens.items():

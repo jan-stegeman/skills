@@ -133,9 +133,10 @@ h1, h2, .brand-name, .dlg-head h2 { font-family: var(--display); letter-spacing:
    Highlight block (as Windows itself does), a focus ring and grey for disabled. Its !important beats the apps' own
    state rules (higher specificity) and acts only in a contrast theme. A chosen item keeps its colours itself
    (forced-color-adjust: none), or Chrome lays a Canvas plate behind its text and hides it. App-only parts (colour
-   swatches, focus marks drawn with box-shadow) go in the app's own forced-colors block. */
+   swatches, focus marks drawn with box-shadow) go in the app's own forced-colors block. The AI boxes, their check rows
+   and the status labels (components.md "Settings check") keep an outline too: their words say the kind (2026-12-04). */
 @media (forced-colors: active) {
-  kbd, .card, .menu, dialog.dlg, .seg, .step, .chip, .toast { border: 1px solid CanvasText; }
+  kbd, .card, .menu, dialog.dlg, .seg, .step, .chip, .toast, .ai-box, .ck-row, .tag { border: 1px solid CanvasText; }
   .sbtn, .pbtn, .toggle, .tabs button, .tile { border: 1px solid ButtonText; }
   :is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]) {
     forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; border-color: Highlight !important; }

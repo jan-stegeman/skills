@@ -77,6 +77,10 @@ WARNING_CASES = [
     ("command line wraps in a second rule: no warning", page(css=CSS + "\n.cmd code { flex: 1; }\n.x, .cmd code { overflow-wrap:anywhere }"), 0, False),
     ("other code rules are not command lines: no warning", page(css=CSS + "\n.cmdx code, .card code { white-space: nowrap; }"), 0, False),
     ("command line inside @media that wraps: no warning", page(css=CSS + "\n@media (min-width: 1px) { .foo .cmd code { overflow-wrap: anywhere } }"), 0, False),
+    # house-style.css "Windows contrast themes" (new 2026-12-04, a warning first): the app's own rules in a second
+    # block are fine, and an app without any contrast block is not warned yet
+    ("contrast block plus own rules in a second block: no warning", page(css=CSS + "\n@media (forced-colors: active) { .dot { forced-color-adjust: none; } }"), 0, False),
+    ("no contrast block at all: no warning", page(css=CSS.replace("@media (forced-colors: active)", "@media (forced-colors: none-here)")), 0, False),
 ]
 
 # (name, page, expected exit code, text the output must contain): the contrast rule itself, not only the token match.
@@ -88,6 +92,8 @@ OUTPUT_CASES = [
     ("field border too faint fails on contrast", page(css=FAINT), 1, "light: --field-line on --sunken = 1.36:1 (below 3)"),
     # components.md "Commands": a warning (exit 0) that names the .cmd code rule
     ("command line that does not wrap: warning", page(css=CSS + "\n.cmd code { flex: 1; }"), 0, "WARNING: a .cmd code rule"),
+    # house-style.css "Windows contrast themes": the shared forced-colors block, unchanged, when an app has one
+    ("contrast block changed: warning", page(css=CSS.replace(".toast, .ai-box, .ck-row, .tag {", ".toast {")), 0, "WARNING: the contrast block"),
     ("command line with nowrap: warning", page(css=CSS + "\n.cmd code { overflow-wrap: anywhere; white-space: nowrap }"), 0, "WARNING: a .cmd code rule"),
     ("command line .cmd > code: warning", page(css=CSS + "\n.cmd > code { flex: 1 }"), 0, "WARNING: a .cmd code rule"),
     ("command line div.cmd code in @media: warning", page(css=CSS + "\n@media print { div.cmd code { flex: 1 } }"), 0, "WARNING: a .cmd code rule"),
