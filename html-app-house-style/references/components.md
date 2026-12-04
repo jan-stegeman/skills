@@ -830,6 +830,37 @@ after before/after pictures (`D:\AI\tools\Ventoy2TB\design\gui-review\2026-12-04
 - Reference: BootBay `src/start.template.html` (as each part is built). Sister apps take these over when they are
   next changed, with the user's OK (the checker does not ask for them).
 
+## Tabbed tool page, checklist cards and choice cards (agreed 2026-12-04, BootBay Windows Utilities; the user approved the picture)
+Picture: `D:\AI\tools\Ventoy2TB\design\proposals\2026-12-04\mock-winutils.html` (+ `mock-winutils-repair.png`,
+`mock-winutils-updates.png`). Built from Toolbar tabs, BootBay's list rows and the Setup warning.
+- **Tabs that switch panes inside one view** (Repair, Install apps, Windows Update, Tweaks): the Toolbar tabs (32px,
+  `role="tablist"`, arrow keys, Home/End, only the chosen tab `tabindex="0"`), each tab with a `--mono` 11.5px
+  `--muted` count; under them one `role="tabpanel"` per tab (`aria-labelledby` its tab, `hidden` when not chosen).
+  The chosen tab survives a redraw and is kept per tab (`sessionStorage`).
+- **A row that changes the PC**: the BootBay list row with an amber caution label (`tag warn`, a warning icon) that
+  says who asks: "Changes this PC · asks Windows first" (needs administrator rights) or "Changes your settings · asks
+  first" (runs as the user). The main button of an admin row has a shield icon and says "Run as administrator"; a
+  row that runs as the user has the play icon. The Command panel (above) shows the real command line, never only the
+  inner command, and its label says the user needs PowerShell as administrator when that is true.
+- **Checklist cards with an action bar** (choose several things, then one action; BootBay Install apps): a filter
+  box + group chips (Toolbar sizes) with a "Chosen n" chip; per group an `h2` with a `--mono` count, then a grid
+  `repeat(auto-fill, minmax(270px, 1fr))`, gap 10px, of `label` cards (`--panel-2`, `--elev`, radius 12px, padding
+  `11px 14px`, a 16px check box with `accent-color: var(--accent)`, the name 600 + its id in 12px `--mono` `--muted`,
+  one 12.5px `--muted` line). A chosen card: `--accent-soft` with an inset 1px `--accent-ring`. Under the grid a bar
+  that sticks to the bottom of the content (`position: sticky`, `--panel`, `--pop`, radius 12px, padding `12px
+  14px`): what is chosen in words, "Command" (`.sbtn small`) and the one filled button ("Install 3 apps"), grey with
+  a why line when nothing is chosen.
+- **Choice cards** (one of a few states of the PC; BootBay Windows Update Normal / Security only / Paused): a grid
+  `repeat(3, minmax(0, 1fr))`, gap 10px, max 1100px, below 900px one column; each card `--panel-2`, `--elev`, radius
+  12px, padding `14px 16px`, a 650 15px `--display` name, a 13px `--muted` sentence, then either a `tag ok` "Now on
+  this PC" (the current state, read from the PC; that card `--accent-soft` + inset `--accent-ring`) or a `.sbtn
+  small` that switches to it. A `role="radiogroup"` with `aria-checked` on the cards; the buttons do the work. Under
+  the grid a `.tip` line that says how to go back.
+- **Release check of an upstream project** (BootBay "New ideas from WinUtil"): one list row; it asks the network only
+  when the user presses its button (never on page load); the remote text is shown as plain text only (`textContent`),
+  links only after a strict pattern check; buttons "Copy chat message" (filled), "Check again", "Open the release
+  notes".
+
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
   `--line-2` box, radius 10px, padding 16px, muted 13px centred text. Say what will be there and how to get it (with
