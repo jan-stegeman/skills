@@ -531,6 +531,18 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
 - Check: every outline has its button's real ratio (within 1 %), all buttons stay on one row at 1600 and 1100 px
   (LensLoom: 10 shapes), light and dark. Reference: LensLoom `web/app.html` (`#ratios`, `shapeIcon()`). Not aligned
   yet: PromptPrism's Crop ratios (text only); align them when that app is next changed, with the user's OK.
+- **Shape menu** (agreed 2026-12-04, LensLoom Create; the user chose "A: menu" after a picture of a menu beside two
+  rows of buttons, as Google Flow now does): with more than about 10 shapes, one button (36px, `--panel-2`, 1px
+  `--line`, radius 10px, min-width 220px) shows the chosen shape: outline, ratio (600 13px), name (`--muted`) and a
+  chevron that turns. It opens a menu under it like the ☰ menu (`--panel`, `--pop`, radius 12px, padding 6px, 360px,
+  `max-width: calc(100vw - 32px)`) with two columns: wide shapes on the left, tall ones on the right, one pair per
+  row, 1:1 at the bottom right. Each item: outline 22px beside the ratio (600 13px) over its name (12px); the chosen
+  one has the accent colours. Names as Google Flow: 8:1 Wide banner, 4:1 Panoramic, 21:9 Cinematic, 16:9
+  Widescreen, 3:2 Photo, 4:3 TV, 5:4 Print / 1:8 Skyscraper, 1:4 Tall banner, 9:16 Stories, 2:3 Poster, 3:4
+  Portrait, 4:5 Social, 1:1 Profile. Opening puts the focus on the chosen item; a choice closes it and returns the
+  focus to the button; Esc, a click outside or the focus leaving closes it; left/right go to the other column,
+  up/down one row. A very thin outline (8:1) keeps its real ratio with a smaller corner (`rx` at most half the
+  short side). Reference: LensLoom `web/app.html` (`.ratio-pick`, `#ratioBtn`, `#ratios`, `setRatioMenu()`).
 
 ## Form and result side by side (agreed 2026-12-01, LensLoom Create; the user chose "A: large picture" after three live examples)
 - A page where you set things up and see the result: two cards in a grid `minmax(340px, 5fr) minmax(0, 7fr)`, gap
@@ -696,6 +708,52 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   and meaning (muted), one "read from the name only" line, and a link to the Help part. The open state survives a
   redraw; `aria-expanded` on the button. Reference: TensorTailor `web/app.html` (`.nameparts`, `nameParts()`,
   `partsRow()`, `toggleParts()`); test `tools/test-filename-parts.json`.
+
+## Commands, setup warnings and results from sister apps (agreed 2026-12-04, BootBay; the user chose all three after pictures)
+Built from parts the sister apps already have: TensorTailor's command line `.cmd` (code + Copy) and `.warn-box`,
+GlyphGarage's and PromptPrism's `.copy` button (with its copy icon) and GlyphGarage's self-copying `.kb` chips.
+- Command panel (a button that runs a command; BootBay PowerShell tools): beside the row's main button a `.sbtn small`
+  "Command" (code line icon `<>`), `aria-expanded` and `aria-controls`. It toggles a panel under the row that spans the
+  whole row (`grid-column: 1 / -1`): `--panel` with a 1px inset `--line`, radius 10px, padding `12px 14px`. Inside: a
+  13px `--text-2` label that says what the command does and whether it changes anything (taken from the item, never a
+  fixed "read-only"); the command line as TensorTailor's `.cmd` (flex, gap 8px, padding `8px 8px 8px 10px`, radius 9px,
+  `--sunken` + 1px inset `--line`; the code `12.5px var(--mono)`, a little larger than TensorTailor's 12px so it reads
+  as the chips, `white-space: pre-wrap; overflow-wrap: anywhere`, so a long path wraps and never scrolls the page;
+  `check_house_style.py` warns when a `.cmd code` rule does not wrap) with a `.copy` button at its end; then the
+  secondary buttons in one row (`.sbtn small`, for example "Open script"); then a label "Main commands inside the script:" and the chips, each a
+  `button.kb` (`12.5px var(--mono)`, `--sunken`, 1px `--line`, radius 6px, padding `1px 7px`; hover `--accent-soft`,
+  `--accent-ring`, `--accent`) that copies itself, `aria-label` "Copy command: …". The shown command is exactly what the
+  button runs (same arguments, same order; a test compares them), and every chip is a literal piece of the script (a
+  test checks it). Search words that are not commands (BootBay: `ipconfig` for Network) only feed the search.
+- The open state survives a redraw (a `Set` of open ids that the render reads), as Name parts' per-item toggle does
+  (TensorTailor `toggleParts()`); a second click, or `Esc` inside the panel, closes it and puts the focus back on the
+  Command button. Copy has the textarea + `execCommand` fallback (TensorTailor) and confirms with the toast. A button
+  that needs a helper or a file that is not there is grey with a why line (`aria-describedby`, rule "Empty states").
+  Contrast themes: the panel, the command line and the chips get a 1px `CanvasText` border.
+- Setup warning with buttons (something the page needs is missing on this PC; BootBay: QEMU): one block at the top of the
+  view, TensorTailor's `.warn-box` fill and edge (`--marginal-soft`, 1px inset ring of `--marginal` at 26%, radius
+  10px), with block room: padding `14px 18px` (TensorTailor's one-line boxes: `8px 10px`). Not the Internet switch's
+  note with a 3px left edge: that one shows a lasting state, this one asks for an action. Inside: a 15px 650 `--text` title that states the fact ("QEMU is not installed on this PC") and a 13px
+  `--text-2` sentence: why it is needed, what the fix does and asks (a Windows Yes box), and what to do after it. Text
+  stays `--text`/`--text-2`, only the edge and fill are amber (TensorTailor's one-line `.warn-box` messages keep their
+  amber text; this block holds a title, a paragraph and buttons, and amber text there reads badly). Then
+  one button row: the fix as the only `.pbtn small` ("Install QEMU"), "Command" (`.sbtn small`, opens the same
+  `.cmd` line with Copy inside the block) and "Check again" (`.sbtn small`, asks again and hides the block when the
+  thing is found). An optional extra step that needs administrator rights or a restart is only SHOWN, as one muted
+  12.5px line with its command in `<code>`; the app never runs it. The same block also appears where the action
+  failed for this reason (the toast alone is not enough).
+- Results from sister apps in the search (BootBay: the AI Toolkit apps on the same stick): under the page's own
+  results, one `h2` "In the AI Toolkit" with a `--mono` count and the app name in `--muted` ("5 · GlyphGarage"), then
+  the app's own list rows (BootBay `.item`: a 40px icon tile, the text, the buttons on the right): the item's title in
+  `650 15px var(--mono)` when it is a command, else `--display`; one 13px description; a muted 12.5px line "App ·
+  group · sub-group"; on the right `.copy` "Copy" and `.pbtn small` "Open in <App>" (opens the sister app at that
+  item, `#hash` links only; one filled button per row, as BootBay's Test and Run, is the row's own action). At most 20 rows per app, then a `.sbtn small` "Show
+  all n"; a muted line at the end names the apps searched without a result and the ones that have no search index.
+  When the page itself has no match, its sub line says so first ("Nothing on this stick matches. These are results
+  from …"). Each app writes the shared file `search-index.json` next to its page (`{app, version, items: [{title,
+  text, group, link}]}`, `link` starts with `#`); its build makes it and its tests check it.
+- Reference (as each part is built): BootBay `src/start.template.html` (`cmdPanel()`, then `#qemuWarn`); pictures
+  `D:\AI\tools\Ventoy2TB\design\proposals\2026-12-04\mock-command.png`, `mock-qemu.png`, `mock-search.png`.
 
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed

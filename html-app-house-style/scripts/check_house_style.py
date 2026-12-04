@@ -112,6 +112,10 @@ def contrast(fg, bg):
 
 
 HIDDEN_RULE = re.compile(r"(^|[\s}])\[hidden\]\s*\{\s*display\s*:\s*none\s*!\s*important")
+CSS_RULE = re.compile(r"([^{}]+)\{([^{}]*)\}")
+CMD_CODE = re.compile(r"(^|[\s,>])[\w-]*\.cmd\s*>?\s*code\b")
+WRAPS = re.compile(r"overflow-wrap\s*:\s*anywhere")
+NOWRAP = re.compile(r"white-space\s*:\s*nowrap")
 
 # Sections 4 and 6 of SKILL.md: the rules a script can see in the text of a page.
 BUILT = re.compile(r'"built"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
@@ -181,6 +185,11 @@ def check(path, ref):
     if not HIDDEN_RULE.search(text):
         # A warning, not a fault: apps made before 2026-11-15 (TensorTailor) hide element by element.
         notes.append("WARNING: no general rule [hidden] { display: none !important; } (house-style.css base rules)")
+    # components.md "Commands": the code of a command line (.cmd code) wraps, so a long path never scrolls the page.
+    # A warning, not a fault (new 2026-12-04; ship-check rule 5: a new check warns first, blocks later with the OK).
+    cmd_rules = [body for sel, body in CSS_RULE.findall(text) if CMD_CODE.search(sel)]
+    if cmd_rules and (not any(WRAPS.search(body) for body in cmd_rules) or any(NOWRAP.search(body) for body in cmd_rules)):
+        notes.append("WARNING: a .cmd code rule without overflow-wrap: anywhere, or with white-space: nowrap: a long command scrolls the page (components.md, Commands)")
     shared = 0
     for name, ref_tokens in ref.items():
         for key, value in ref_tokens.items():
