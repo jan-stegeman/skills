@@ -81,6 +81,11 @@ WARNING_CASES = [
     # block are fine, and an app without any contrast block is not warned yet
     ("contrast block plus own rules in a second block: no warning", page(css=CSS + "\n@media (forced-colors: active) { .dot { forced-color-adjust: none; } }"), 0, False),
     ("no contrast block at all: no warning", page(css=CSS.replace("@media (forced-colors: active)", "@media (forced-colors: none-here)")), 0, False),
+    ("only the app's own contrast rules (not taken over yet): no warning",
+     page(css=CSS.replace("@media (forced-colors: active)", "@media (forced-colors: none-here)") + "\n@media (forced-colors: active) { .po-dot { forced-color-adjust: none; } }"), 0, False),
+    ("the shared block without spaces and in other case: no warning",
+     page(css=CSS.replace("kbd, .card, .menu, dialog.dlg, .seg, .step, .chip, .toast, .ai-box, .ck-row, .tag { border: 1px solid CanvasText; }",
+                          "kbd,.card,.menu,dialog.dlg,.seg,.step,.chip,.toast,.ai-box,.ck-row,.tag{border:1px solid canvastext}")), 0, False),
 ]
 
 # (name, page, expected exit code, text the output must contain): the contrast rule itself, not only the token match.
@@ -93,7 +98,9 @@ OUTPUT_CASES = [
     # components.md "Commands": a warning (exit 0) that names the .cmd code rule
     ("command line that does not wrap: warning", page(css=CSS + "\n.cmd code { flex: 1; }"), 0, "WARNING: a .cmd code rule"),
     # house-style.css "Windows contrast themes": the shared forced-colors block, unchanged, when an app has one
-    ("contrast block changed: warning", page(css=CSS.replace(".toast, .ai-box, .ck-row, .tag {", ".toast {")), 0, "WARNING: the contrast block"),
+    ("contrast block changed: warning that names the rule", page(css=CSS.replace(".toast, .ai-box, .ck-row, .tag {", ".toast {")), 0, "differs from house-style.css in 1 shared rule(s): kbd; .card; .menu"),
+    ("a shared rule only inside a nested @media: warning",
+     page(css=CSS.replace("  .logo { forced-color-adjust: none; }\n}", "  @media (max-width: 900px) { .logo { forced-color-adjust: none; } }\n}")), 0, "WARNING: the contrast block"),
     ("command line with nowrap: warning", page(css=CSS + "\n.cmd code { overflow-wrap: anywhere; white-space: nowrap }"), 0, "WARNING: a .cmd code rule"),
     ("command line .cmd > code: warning", page(css=CSS + "\n.cmd > code { flex: 1 }"), 0, "WARNING: a .cmd code rule"),
     ("command line div.cmd code in @media: warning", page(css=CSS + "\n@media print { div.cmd code { flex: 1 } }"), 0, "WARNING: a .cmd code rule"),

@@ -106,7 +106,7 @@ Every app's tests check the source page, built page and README; each must print 
 & <python> -I -X utf8 "$HOME\.agents\skills\html-app-house-style\scripts\check_house_style.py" "web\app.html" "dist\<name>.html" --readme README.md
 ```
 It checks the shared tokens, the accent tokens, contrast, and what sections 4 and 6 show in the page (version line,
-`dev build`, About, build-info) and README. A rule a script can see goes into this script, with a test, the day it is
+`dev build`, About, build-info) and README, and warns when an app's copy of the shared contrast block differs. A rule a script can see goes into this script, with a test, the day it is
 agreed (user, 2026-12-03); then run `scripts\test_check_house_style.py`. Every review of an app's look gets
 `references/review-checklist.md`.
 

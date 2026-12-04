@@ -16,6 +16,9 @@ object of a built page: "built" YYYY-MM-DD, "commit" 7 characters of a git commi
 "version" empty or vYYYY.MM.DD(-N). A source page with a build marker (__BUILD_INFO__ or /*BUILD_JSON*/) and no
 filled object is fine, except in a folder named dist (there the build must have filled it). --readme checks that the README has a heading "Which version do I have?" (or "How to check
 your version") and explains "dev build".
+Warnings (exit code stays 0): no general [hidden] rule; a .cmd code rule that does not wrap; a copy of the shared
+contrast block (@media (forced-colors: active)) that misses or changes a shared rule (only for an app that has taken
+the block over: at least half of its rules).
 Exit code 0 = follows the house style, 1 = faults found (listed), 2 = cannot read a file.
 Only the Python standard library is used.
 """
@@ -68,14 +71,38 @@ def dark_media_bodies(text, rx=None):
     return bodies
 
 
+def top_rules(body):
+    """The (selector, declarations) pairs at the top level of a block body; rules nested in another at-rule
+    (@media, @supports) are left out, because they apply only sometimes."""
+    out, depth, start, sel = [], 0, 0, ""
+    for i, ch in enumerate(body):
+        if ch == "{":
+            if depth == 0:
+                sel, start = body[start:i], i + 1
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                if not sel.strip().startswith("@"):
+                    out.append((sel, body[start:i]))
+                start = i + 1
+    return out
+
+
+def rule_key(sel, decls):
+    """One rule as comparable text: spaces, case and the order of the declarations do not count."""
+    s = re.sub(r"\s*([,>+~:!])\s*", r"\1", re.sub(r"\s+", " ", sel.strip().lower()))
+    parts = []
+    for d in decls.split(";"):
+        if ":" in d:
+            prop, value = d.split(":", 1)
+            parts.append(prop.strip().lower() + ":" + re.sub(r"\s*!\s*important", "!important", norm(value)))
+    return s + "{" + ";".join(sorted(parts)) + "}"
+
+
 def forced_rules(text):
-    """The rules inside every @media (forced-colors: active) block, as 'selector { sorted declarations }' strings."""
-    rules = set()
-    for body in dark_media_bodies(text, FORCED_MEDIA):
-        for sel, decls in CSS_RULE.findall(body):
-            parts = sorted(re.sub(r"\s+", " ", d).strip() for d in decls.split(";") if d.strip())
-            rules.add(re.sub(r"\s+", " ", sel).strip() + " { " + "; ".join(parts) + " }")
-    return rules
+    """The top-level rules inside every @media (forced-colors: active) block, as rule_key() texts."""
+    return {rule_key(sel, decls) for body in dark_media_bodies(text, FORCED_MEDIA) for sel, decls in top_rules(body)}
 
 
 def blocks(text):
@@ -201,14 +228,16 @@ def check(path, ref):
     cmd_rules = [body for sel, body in CSS_RULE.findall(text) if CMD_CODE.search(sel)]
     if cmd_rules and (not any(WRAPS.search(body) for body in cmd_rules) or any(NOWRAP.search(body) for body in cmd_rules)):
         notes.append("WARNING: a .cmd code rule without overflow-wrap: anywhere, or with white-space: nowrap: a long command scrolls the page (components.md, Commands)")
-    # house-style.css "Windows contrast themes": an app that has a contrast block carries the shared one unchanged (its
-    # own parts go in its own block). A warning, not a fault (new 2026-12-04, observe mode as above). An app without
-    # any contrast block is not warned yet: TensorTailor and LensLoom take the block over in their own chats.
-    app_forced = forced_rules(text)
-    if app_forced:
-        missing = sorted(forced_rules(css_text(REFERENCE)) - app_forced)
-        if missing:
-            notes.append(f"WARNING: the contrast block (forced-colors) differs from house-style.css: {len(missing)} shared rule(s) missing or changed, first: {missing[0][:120]}")
+    # house-style.css "Windows contrast themes": an app that has taken over the shared contrast block carries it
+    # unchanged (its own parts go in its own block). A warning, not a fault (new 2026-12-04, observe mode as above).
+    # "Taken over" = at least half of the shared rules are there: an app with only its own forced-colors rules
+    # (GlyphGarage) or none at all (TensorTailor, LensLoom) is not warned yet; they take the block over in their own
+    # chats. shortcut: an own rule that undoes a shared one is not seen; check it by hand in a contrast theme.
+    ref_forced = forced_rules(css_text(REFERENCE))
+    missing = ref_forced - forced_rules(text)
+    if missing and len(missing) * 2 <= len(ref_forced):
+        names = ["; ".join(s.strip() for s in re.findall(r"[^,{]+", m.split("{")[0])[:3]) for m in sorted(missing)]
+        notes.append(f"WARNING: the contrast block (forced-colors) differs from house-style.css in {len(missing)} shared rule(s): " + " | ".join(n[:70] for n in names))
     shared = 0
     for name, ref_tokens in ref.items():
         for key, value in ref_tokens.items():

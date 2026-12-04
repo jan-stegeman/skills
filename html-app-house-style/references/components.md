@@ -109,7 +109,8 @@ Reference: GlyphGarage `web/app.html` (Alt codes and ASCII table). Use these in 
   or dark" and the "(/)", "(?)", "(T)" in titles are hidden or left out; in Help the rows of those keys are hidden and a
   line says "Single-key shortcuts are off. Turn them on in the Tools menu (☰)."
 - Help: a row "Single-key shortcuts" with the icon (Menu section) and the line above the key list.
-- Contrast themes: copy the `@media (forced-colors: active)` block of `house-style.css` unchanged. Then add the app's
+- Contrast themes: copy the `@media (forced-colors: active)` block of `house-style.css` unchanged
+  (`check_house_style.py` warns when a copy misses or changes a shared rule, since 2026-12-04). Then add the app's
   own block for: elements whose colour IS the content (colour swatches, a picked colour, a status dot, a chart
   legend): `forced-color-adjust: none`, and inside a chosen item also its colour again with `!important` (the shared
   block clears every background inside a chosen item; PromptPrism's "not applied yet" dot in the chosen editor tool);
