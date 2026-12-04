@@ -433,6 +433,14 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   it says so.
 - Footer: the message has its own space (`flex: 1 1 260px`, it wraps to two lines) so the buttons stay on one row
   at 1100px. A hint in the footer (a practice hint, a reset note) goes at the first change, as every footer message.
+Variant "One tool" (agreed 2026-12-04, LensLoom Edit picture; the user chose "B: rail with one tile" over "A: no
+rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
+- An editor with one tool keeps the rail (84px), so the shape stays the same as a many-tool editor and a second tool
+  needs no rebuild. Its one tile is a name plate, not a button: a `div` with `aria-hidden="true"` (the panel's own
+  heading names the tool), no tablist role, not focusable, `cursor: default`, no hover; `--panel-2` background, a 1px
+  `--line` border, icon in `--faint`, name in `--text-2`. Never the accent (accent = the chosen tile of a real rail)
+  and never a faded or half-transparent look (that reads as "disabled", and it was hard to read in dark).
+- With a second tool the plates become the normal tablist tiles above.
 
 ## Status labels (agreed 2026-11-29, LensLoom)
 - A status fact is a word plus a line icon in the status colours (rule 3), never colour alone and never a text mark
