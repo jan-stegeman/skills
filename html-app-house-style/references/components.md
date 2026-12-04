@@ -449,6 +449,11 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
     "Read-only" or "No administrator rights". `--text-2` on `--sunken` with a 1px inset `--line-2` ring (no status
     colour: "read-only" is not a success). Icon: eye `M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z` plus circle
     r 3. A label that warns about a change ("Writes to this stick · asks first", "Changes this PC") stays `warn`.
+  - feature labels (agreed 2026-12-04, GlyphGarage Public DNS; the user chose it after pictures): several neutral
+    facts about one item ("Malware", "Ads", "Trackers", "Adult sites", "Encrypted only") are `.tag.plain`, each with
+    its own Lucide icon (downloaded, never drawn by hand) that shows the meaning, in one map in the script (GlyphGarage
+    `PD_IC`). A fact that says "none" ("No filtering", "Not stated") is `.tag.plain.faint`: `--muted` text, no
+    background. Several labels wrap in a flex row with gap `4px 6px`; a short note under them is 12.5px `--muted`.
 - Help has a row for each kind, built from the same map (for example `<span data-tag="ok">Good</span>` filled at
   start), so Help and the page never differ.
 - Reference: LensLoom `web/app.html` (`MARK`, `tag()`). Not aligned yet: TensorTailor's `.tag` (no icon) and
