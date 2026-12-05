@@ -680,6 +680,24 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   The first small picture is a "Live" tile (the same label, 11px, at its bottom left). A chosen older picture stays
   large; the Live tile, or a new job, follows the job again. The finished picture replaces the preview.
 
+## Picture window (one picture large in a dialog; LensLoom viewer 2026-11-29, written down 2026-12-05 for BootBay's app pictures, the user chose "with ← →" after pictures)
+- A modal `dialog.dlg.viewer`, `width: min(1500px, 96vw)`, `height: 92vh`: the house `.dlg-head` (the `h2` says what
+  is shown, "GlyphGarage: the main page"), at its right ← and → as 30px `.dlg-x` buttons ("Previous picture (←)",
+  "Next picture (→)") and the × "Close (Esc)". The stage fills the rest on `--sunken`; the `img` sits at `inset: 14px`
+  with `object-fit: contain` (the whole picture, as large as fits), with a real `alt`.
+- The arrow keys step too (not while typing), through the list the window was opened from, in its order; no wrap:
+  ← is `disabled` on the first picture and → on the last. On opening the focus goes to → (← when → is grey, else ×);
+  a step that greys the button just used keeps the focus in the window the same way. A click on the backdrop closes.
+  When it closes, the focus goes to the button of the picture seen last (the app code moves it there; Chrome's own
+  return goes to the opener).
+- What goes beside or under the picture depends on the app: LensLoom has a 340px side column with the picture's
+  settings and its actions; BootBay has a foot line (`--line` on top, 12.5px `--muted`) with the facts of the picture
+  ("Picture of version v2026.12.05, made on 2026-12-05 in an empty browser") and at its right the same action as the
+  card (`.sbtn small` "Open <App>", grey with the same reason as the card's button).
+- Check: opens from the button and with Enter, ← → and the arrow keys step, Esc and × close, the focus comes back,
+  no scroll bar in the stage at 1600 and 1100 px, light and dark. Reference: LensLoom `web/app.html` (`#dlgView`),
+  BootBay `src/start.template.html` (`#dlgShot`).
+
 ## Status button in the top bar (agreed 2026-12-01, LensLoom; extends GlyphGarage's Offline / Online pill)
 - A state that matters all the time, with more facts behind it (LensLoom: the engine; the facts were a whole card): a
   `button.pill` at the start of `.top-actions` with a 14px icon and the state in words ("Engine on · model loaded"),
@@ -900,6 +918,16 @@ after before/after pictures (`D:\AI\tools\Ventoy2TB\design\gui-review\2026-12-04
   `--logo-1/2/3` gradient (apps.md) with its white line icon, the name 650 15px `--display` with the version in
   12px `--mono` `--faint`, one 13px `--muted` sentence, and `.sbtn small` "Open". A missing app: `tag bad` "Missing".
   The one filled button of the page ("Open the AI Toolkit") sits at the right of the title.
+  - **App picture** (agreed 2026-12-05, BootBay AI Toolkit; the user chose "C" after a live example, then approved
+    pictures of the real page): the card's first row is a button over the whole width (`grid-column: 1 / -1`),
+    `aspect-ratio: 16 / 9`, radius 8px, `--sunken`, a 1px `--line` ring (`box-shadow`), `zoom-in` cursor, 8px under it.
+    It shows a CUT-OUT of the part the app is known by (GlyphGarage: the calculator; TensorTailor: the model table),
+    never the whole page: the sister apps share one house style, so whole pages look alike. Label and `title`: "Show
+    the main page of <App> large". Hover adds a 3px `--accent-soft` ring; focus is the 2px `--accent` outline. It
+    opens the Picture window (below). The picture is made by a tool in an EMPTY throw-away browser (no data of the
+    user) from the newest tested build, dark theme, one per app, and a page with nothing in it at start (PromptPrism)
+    is pictured with a built-in example loaded. A page whose CSP allows only `img-src data:` gets the pictures built
+    in (`data:` URIs), never wider rules. A missing app keeps its picture.
 - **Search mode** (a search over several views): while the box has text, no side-bar item is current
   (`aria-current` removed), the views' sub lines and tips are hidden, and one head line says what was found
   ("5 results for "ipconfig"", `role="status"`) with a `.sbtn small` "Clear the search". The matching words are
