@@ -973,6 +973,26 @@ Picture: `D:\AI\tools\Ventoy2TB\design\proposals\2026-12-04\mock-winutils.html` 
   links only after a strict pattern check; buttons "Copy chat message" (filled), "Check again", "Open the release
   notes".
 
+## Cards in columns and text tabs in a card (agreed 2026-12-05, BootBay Bookmarks; the user approved the picture)
+Pictures: `D:\AI\tools\Ventoy2TB\design\proposals\2026-12-05\bm-dark-1600.png` and `bm-light-1100.png`.
+- **Cards in columns** (many cards of very different heights, such as link lists; never for cards that should line
+  up in rows, which stay a grid like App cards): CSS columns `columns: 4 300px; column-gap: 12px` (4 at 1600 px, fewer
+  as the window narrows; 2 at 1100 px), each card `break-inside: avoid`, `margin: 0 0 12px`, `--panel-2`, `--elev`,
+  radius 12px, padding `14px 16px 12px`, its name as an `h2` 650 15px `--display` (`overflow-wrap: anywhere`). The
+  cards read down the first column, then the next: only for cards that do not depend on each other's order. A card
+  shows its first 10 items, then a `.sbtn small` "Show N more"; after it the focus goes to the first new item.
+  Group chips above the columns (Long lists) choose which set of cards shows.
+- **Text tabs in a card** (a card whose items come in a few named groups): GlyphGarage's second-level text tabs
+  (Two-level tabs, below) at the top of the card: a wrapping row, gap `4px 18px`, 600 13px `--muted`, padding
+  `4px 0 6px`, a 1px `--line` under the whole row and 8px under it; the chosen tab `--text` with a 2px `--accent` line
+  (`box-shadow: inset 0 -2px 0`). `role="tablist"` with `aria-label` "Tabs of <card>", each tab a `button
+  role="tab"` with `aria-selected` and `aria-controls`; only the chosen tab has `tabindex="0"`; ← → step (wrapping
+  around inside the card), Home/End; a click or key keeps the focus on the chosen tab. One `role="tabpanel"`
+  (`aria-labelledby` the chosen tab) holds its items; the choice is kept per card.
+- Check: at 1600 px at least 3 columns, at 1100 px at least 2, no sideways scroll, a tab click and the arrow keys
+  keep the focus, contrast 4.5:1 light and dark. Reference: BootBay `src/start.template.html` (`.bm-cols`, `.bm-card`,
+  `.bm-tabs`, `bmCard()`); UI checks `tests/ui-checks.js` (`bm`).
+
 ## Two-level tabs, topic jump bar, Back/Next and word cards (agreed 2026-12-05, GlyphGarage Network basics; the user chose "A: twee niveaus" and "Alle drie" after pictures)
 Pictures: `D:\AI\tools\glyph-garage\design\pictures\gg53-tabbar-*.png` and `gg53-jump-*.png` (light and dark, 1600 and
 1100 px). For a learning page with more topics than one Toolbar row holds at 1100 px (more than about 7).
