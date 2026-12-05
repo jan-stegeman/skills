@@ -931,7 +931,8 @@ The user chose all four kinds and "every step picture" after live demos (`D:\AI\
   step; an animation stops when its tab or page is hidden (cancel its frames and timers).
 - **Controls under the picture**: `.sbtn small` Previous, Next and Play (the same button then says Pause), then
   "Step n of m" in 12px `--muted`. Under that a step box (`--sunken`, radius 8px, padding `8px 12px`,
-  `aria-live="polite"`) with the step name in bold `--accent-text` and one or two sentences. Previous and Next are
+  `aria-live="polite"`) with the step name in bold `--accent` and one or two sentences (`--accent-text` is only for text ON an accent fill;
+  on `--sunken` it fails contrast). Previous and Next are
   grey (`disabled`) at the first and last step. A slider is a real `input type=range` with an `aria-label`.
 - **A packet** is a chip: `--mono` 10px 600 on its fill, radius 3px, segments side by side (header, data, check).
   It moves at about 220 px a second, at least 0.7 s, and stops beside a box (its path is cut by half its width), so
