@@ -77,6 +77,18 @@ WARNING_CASES = [
     ("command line wraps in a second rule: no warning", page(css=CSS + "\n.cmd code { flex: 1; }\n.x, .cmd code { overflow-wrap:anywhere }"), 0, False),
     ("other code rules are not command lines: no warning", page(css=CSS + "\n.cmdx code, .card code { white-space: nowrap; }"), 0, False),
     ("command line inside @media that wraps: no warning", page(css=CSS + "\n@media (min-width: 1px) { .foo .cmd code { overflow-wrap: anywhere } }"), 0, False),
+    # components.md "Narrow window and zoom" and "Segment buttons" (new 2026-12-05, PromptPrism V4-1 / VG-2)
+    ("body min-width with html overflow-x auto: no warning",
+     page(css=CSS + "\nhtml { overflow-x: auto; overflow-y: hidden; }\nbody { overflow: hidden; min-width: 960px; }"), 0, False),
+    ("min-width on other elements only: no warning", page(css=CSS + "\n.card, .body { min-width: 960px; }\n.x body { min-width: 1px }"), 0, False),
+    ("body min-width 0: no warning", page(css=CSS + "\nbody { min-width: 0; }\n.x { min-width: 0px }"), 0, False),
+    ("overflow shorthand or :root: no warning",
+     page(css=CSS + "\nhtml { overflow: auto hidden }\nbody { min-width: 960px }") + "<style>:root{overflow-x:scroll}</style>", 0, False),
+    ("segment look-alikes: no warning",
+     page(css=CSS + '\n.seg-w[aria-pressed=true]{background:var(--accent)}\n.seg button:not([aria-pressed="true"]){background:var(--accent)}'
+                    '\n.seg button[aria-pressed="true"]{--seg-background:var(--accent)}'), 0, False),
+    ("pressed segment button with the soft accent: no warning",
+     page(css=CSS + '\n.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }\n.menu .x[aria-pressed="true"] { background: var(--accent); }'), 0, False),
     # house-style.css "Windows contrast themes" (new 2026-12-04, a warning first): the app's own rules in a second
     # block are fine, and an app without any contrast block is not warned yet
     ("contrast block plus own rules in a second block: no warning", page(css=CSS + "\n@media (forced-colors: active) { .dot { forced-color-adjust: none; } }"), 0, False),
@@ -163,6 +175,22 @@ OUTPUT_CASES = [
               "<NAV ARIA-LABEL='On this topic'><span class='t'>On this tab:</span></NAV>"
               '<nav aria-label="On this tab"> <span class="t">On this tab</span></nav>', 0,
      'WARNING: a jump bar label (3x)'),
+    # components.md "Narrow window and zoom" (PromptPrism V4-1): a body min-width without a scrollbar on html
+    ("body min-width without html overflow-x: warning", page(css=CSS + "\nbody { display: flex; overflow: hidden; min-width: 960px; }"), 0,
+     "WARNING: body has a min-width but html has no overflow-x: auto"),
+    ("html, body min-width and html overflow hidden: warning",
+     page(css=CSS + "\n/* frame */ html, body { min-width:960px }\nhtml { overflow-x: hidden }"), 0, "WARNING: body has a min-width"),
+    # components.md "Segment buttons" (PromptPrism VG-2, the user's choice C): no solid --accent fill when pressed
+    ("pressed segment buttons with a solid accent: warning",
+     page(css=CSS + '\n.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }'
+                    "\n@media (prefers-color-scheme: dark) { .x, .seg > button[aria-pressed=true]{background-color:var( --accent )} }"), 0,
+     "WARNING: a pressed segment button (.seg or .ca-ang [aria-pressed=true]) with a solid --accent fill (2x)"),
+    ("Deg / Rad / Grad and a fallback value: warning",
+     page(css=CSS + '\n.ca-ang button[aria-pressed="true"] { background: var(--accent); }\n.seg b[aria-pressed=true]{background:var(--accent, teal)}'), 0,
+     "with a solid --accent fill (2x)"),
+    ("min-width from a token: warning", page(css=CSS + "\nbody { min-width: var(--page-min); }"), 0, "WARNING: body has a min-width"),
+    ("the scrollbar rule only inside @media: warning",
+     page(css=CSS + "\n@media (max-width: 1px) { html { overflow-x: auto } }\nbody { min-width: 960px }"), 0, "WARNING: body has a min-width"),
 ]
 
 

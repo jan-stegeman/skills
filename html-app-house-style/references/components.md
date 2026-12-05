@@ -11,6 +11,16 @@ Reference: GlyphGarage `web/app.html` (Alt codes and ASCII table). Use these in 
 - Scrollbars: the thin `::-webkit-scrollbar` block of `house-style.css` (8px, a `--line-2` thumb, `--faint` on hover,
   no track and no arrows), in lists, tables, dialogs and Help alike. Never set `scrollbar-width` or `scrollbar-color`
   on an element: Chrome 121+ then shows its own bar there and ignores the block (agreed 2026-11-21).
+- Narrow window and zoom (agreed 2026-12-05, PromptPrism full check V4-1; WCAG 1.4.10): a page whose `body` has a
+  `min-width` (960px) never cuts anything off below it. Add `html { overflow-x: auto; overflow-y: hidden; }`: under
+  960 CSS px (a 1280 px window at 150% zoom is 853 CSS px) the page then gets a horizontal scrollbar, so Help and the
+  ☰ Tools menu at the right end of the top bar stay in reach. Without it, `body { overflow: hidden }` passes to the
+  window and cuts them off with no scrollbar. `html, body { height: 100% }` keeps the body inside the window above that
+  scrollbar; the scroll areas inside keep their own scrolling. A full reflow at 320 px is not a goal for these desktop
+  tools (rule 12 of user-preferences: PC only). Test: an 800 × 600 window, the page scrolls sideways and the ☰ button
+  can be scrolled into view. `check_house_style.py` warns when `body` has a `min-width` and `html` has no
+  `overflow-x: auto`. PromptPrism has it first; TensorTailor, GlyphGarage, LensLoom and BootBay follow in their own
+  chats.
 
 ## Steps ("how to")
 - Equal boxes in one row: `display: grid; grid-template-columns: repeat(N, minmax(0, 1fr)); gap: 10px`.
@@ -27,6 +37,16 @@ Reference: GlyphGarage `web/app.html` (Alt codes and ASCII table). Use these in 
 - The chosen tab is `--panel` on a `--panel-2` track. In dark mode `--panel` is darker than the track (1.06:1), so
   there, in both dark paths, it is `color-mix(in srgb, var(--text) 9%, var(--panel-2))` (1.27:1). PromptPrism `.tabs`
   and GlyphGarage `.seg` (2026-11-21).
+- Segment buttons (a short group of `aria-pressed` buttons, such as Before / Split / After, Smooth / Pixel art or a
+  scale; agreed 2026-12-05, PromptPrism full check VG-2, the user chose "C: soft accent" after a picture of three
+  styles): the pressed button has the soft accent, as a pressed toggle such as Fit: `--accent-soft` fill, `--accent`
+  text, a 1px inset `--accent-ring`. Never a solid `--accent` fill: in a picture editor three or four groups then show
+  filled blocks that compete with the one filled main button (Apply). Contrast: `--accent` on `--accent-soft` is checked
+  by `check_house_style.py` (5.48:1 light, 6.10:1 dark in PromptPrism). The shared contrast block keeps the pressed
+  button visible in forced colours (`[aria-pressed="true"]`). Tabs (`role="tablist"`) keep the calm style above.
+  `check_house_style.py` warns for a `.seg … [aria-pressed="true"]` or `.ca-ang … [aria-pressed="true"]` rule with
+  `background: var(--accent)`. PromptPrism has it first; LensLoom (solid today), GlyphGarage (the calculator's
+  Deg / Rad / Grad, `.ca-ang`, solid today) and TensorTailor (calm lift today) follow in their own chats.
 - Input fields, lists (`select`), number boxes and search boxes: a 1px `--field-line` border on a `--sunken` fill;
   on focus the border is `--accent`. `--field-line` stands out 3:1 or more from `--panel`, `--panel-2`, `--raised`, `--sunken`
   and `--bg` (3.4:1 light, 3.3:1 dark; WCAG 1.4.11 asks 3:1 for the edge that shows where a control is), and
@@ -214,7 +234,7 @@ Reference: GlyphGarage, Convert page (2026-11-26, checked against the real Windo
   / ²√x ( ) n! ÷ / xʸ 7 8 9 × / 10ˣ 4 5 6 − / log 1 2 3 + / ln ± 0 . =). **2nd** (`aria-pressed`, filled `--accent`
   while on) swaps the first column for x³, ³√x, ʸ√x, 2ˣ, logᵧx and eˣ; one clear key shows CE while a number is typed.
   Above the memory row two flat buttons: **DEG** (each click goes to RAD, GRAD, DEG; one angle setting with the head
-  row's Deg / Rad / Grad) and **F-E** (`aria-pressed`). 32 digits; the big line may shrink to 13px. The small line marks
+  row's Deg / Rad / Grad, which are segment buttons with the soft accent, see "Toolbar") and **F-E** (`aria-pressed`). 32 digits; the big line may shrink to 13px. The small line marks
   the unit of a trig function as Windows does (sin₀ degrees, sinᵣ radians, sin₉ gradians), with a spoken copy ("sin
   degrees (30)") in an `.sr-only` live region. In a narrow window History | Memory moves under the device.
 - Scientific menus (under the memory row): two flat disclosure buttons **Trigonometry** and **Function** (32px, icon,
@@ -437,6 +457,23 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
   it says so.
 - Footer: the message has its own space (`flex: 1 1 260px`, it wraps to two lines) so the buttons stay on one row
   at 1100px. A hint in the footer (a practice hint, a reset note) goes at the first change, as every footer message.
+Added 2026-12-05 (PromptPrism full check; the user chose "Alles" after pictures of each):
+- Click to place (WCAG 2.2 2.5.7, single pointer): everything you can drag on a picture also works with two clicks,
+  without holding the button down. A click on a handle (a corner of Four corners, a grip of a box) or on a box picks it
+  up: it gets the `.picked` look (a 2px `--accent` outline plus a 3px `--accent-ring` halo; in the app's own
+  forced-colours block `outline-color: Highlight`) and the footer line says what is picked up and what to do
+  ("Corner 1 of 4 is picked up. Click on the picture where it belongs, or press Esc."). The next click anywhere else on
+  the picture, also inside the picked box, puts it there (a box: its top-left corner goes there and it keeps its size;
+  a grip: that corner of the box); a click on another handle picks that one up instead. A click on the same handle
+  again or a tool change puts it down where it was. While something is picked up, `Esc` only puts it down: it stops
+  the dialog's cancel, so it does not close the editor or open a question bar. A press that moves more than 4px is a
+  drag, as before, and picks nothing up. The keyboard path (Tab to the handle, arrow keys) stays. Help and
+  ACCESSIBILITY.md name all three ways.
+- Question bars (Close with changes not applied, Clear history…, Load another picture?): the safe choice ("Keep
+  editing", "Cancel") is the filled main button and has the focus; the choice that loses work ("Discard changes", "Clear
+  history") is a secondary button with its plain words, never red alone (a contrast theme makes colours alike). While
+  the bar is open it takes the place of the footer's buttons (Apply, Download), so the safe choice is the only filled
+  button on screen.
 Variant "One tool" (agreed 2026-12-04, LensLoom Edit picture; the user chose "B: rail with one tile" over "A: no
 rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
 - An editor with one tool keeps the rail (84px), so the shape stays the same as a many-tool editor and a second tool
@@ -672,6 +709,11 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   `--panel`, a `--line` top border; while it sticks (`.stuck`, checked on scroll once per frame and on size changes)
   a soft shade above it. A control with the keyboard focus behind it scrolls up until 8 px above it. The card's bottom
   padding becomes 12px. `.content` gets `--content-pad-bottom` (48px).
+- View result (agreed 2026-12-05, PromptPrism full check VG-23, after a picture): in one column the result card lies
+  below the form, out of sight after a run. The run row then gets a secondary button "View result" with a ↓ line icon,
+  right after the main button. It shows only in one column, while there is a result and the result card's top lies
+  below the top of the stuck run row (so it also shows while the card hides behind that row); a click scrolls the result card into view (smooth unless the user asked for reduced motion) and
+  puts the focus on its heading (`tabindex="-1"`). Two columns: never shown.
 - Check: no horizontal scroll and the result card inside the window at 1600 and 1100 px, light and dark, the run row
   stuck with long blocks and let go at the end, summaries right after a preset and after code fills in settings.
   Reference: LensLoom `web/app.html` (`.cr-split`, `details.fold`, `renderFolds()`, `#runDock`); page check

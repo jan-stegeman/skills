@@ -31,3 +31,7 @@ screenshots in light and dark at 1600 px and 1100 px wide. Each point gets "OK" 
     holds status labels or chips, in light and dark. Each label there keeps a solid `--panel` under its `-soft` fill
     (components.md "Status labels") and reaches 4.5:1; on the bare accent tint it falls to about 3.9-4.3:1. The script
     cannot see this: it does not know which labels sit inside a selected item.
+13. Zoom and single pointer (added 2026-12-05, PromptPrism full check): at 150% zoom (or an 800 × 600 window) the page
+    scrolls sideways and Help and the ☰ Tools menu can be reached; everything you can drag on a picture (a corner, a
+    box, a grip) can also be placed with two clicks (components.md "Picture editor", Click to place); in a question bar
+    the safe choice is the filled button.

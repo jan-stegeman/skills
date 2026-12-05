@@ -21,7 +21,8 @@ your version") and explains "dev build".
 Warnings (exit code stays 0): no general [hidden] rule; a .cmd code rule that does not wrap; a copy of the shared
 contrast block (@media (forced-colors: active)) that misses or changes a shared rule (only for an app that has taken
 the block over: at least half of its rules); a waiting line (.ai-busy) that is a live region (aria-live polite or
-assertive, role status, alert or log, or an <output>).
+assertive, role status, alert or log, or an <output>); a body with a min-width while html has no overflow-x: auto;
+a pressed segment button (.seg [aria-pressed=true]) with a solid --accent fill.
 Exit code 0 = follows the house style, 1 = faults found (listed), 2 = cannot read a file.
 Only the Python standard library is used.
 """
@@ -157,6 +158,14 @@ CSS_RULE = re.compile(r"([^{}]+)\{([^{}]*)\}")
 CMD_CODE = re.compile(r"(^|[\s,>])[\w-]*\.cmd\s*>?\s*code\b")
 WRAPS = re.compile(r"overflow-wrap\s*:\s*anywhere")
 NOWRAP = re.compile(r"white-space\s*:\s*nowrap")
+CSS_COMMENT = re.compile(r"/\*.*?\*/", re.S)
+# A min-width that is not zero: a number, or var() / calc() / min() / max() / clamp().
+MIN_WIDTH = re.compile(r"(^|[;\s{])min-width\s*:\s*(?!0(\.0*)?(px|%|r?em|vw)?\s*(;|!|$))(\d|\.\d|var\(|calc\(|min\(|max\(|clamp\()")
+# overflow-x: auto / scroll, or the shorthand overflow with auto / scroll as its first (x) value.
+OVERFLOW_X = re.compile(r"(^|[;\s{])(overflow-x\s*:\s*|overflow\s*:\s*)(auto|scroll)\b")
+# A segment group: .seg, and GlyphGarage's Deg / Rad / Grad (.ca-ang). shortcut: other group classes are not known.
+SEG_PRESSED = re.compile(r"\.(seg|ca-ang)(?![\w-])[^,]*?(?<!:not\()\[\s*aria-pressed\s*=\s*[\"']?true")
+SOLID_ACCENT = re.compile(r"(^|[;\s{])background(-color)?\s*:\s*var\(\s*--accent\s*[,)]")
 # Start tags (a ">" inside a quoted value does not end one) and their attributes, outside HTML comments; tags inside
 # script template strings count too, as apps build boxes that way (components.md, AI advice in tools).
 COMMENT = re.compile(r"<!--.*?-->", re.S)
@@ -322,6 +331,19 @@ def check(path, ref):
     cmd_rules = [body for sel, body in CSS_RULE.findall(text) if CMD_CODE.search(sel)]
     if cmd_rules and (not any(WRAPS.search(body) for body in cmd_rules) or any(NOWRAP.search(body) for body in cmd_rules)):
         notes.append("WARNING: a .cmd code rule without overflow-wrap: anywhere, or with white-space: nowrap: a long command scrolls the page (components.md, Commands)")
+    # components.md "Page and card" › "Narrow window and zoom" (new 2026-12-05, PromptPrism V4-1): a body with a
+    # min-width needs html { overflow-x: auto }, or below that width the page is cut off with no scrollbar. A warning
+    # first (ship-check rule 5). Only top-level rules count (one inside @media applies only sometimes). shortcut: only
+    # plain "body" and "html" / ":root" selectors are read.
+    split = lambda pairs: [([s.strip() for s in CSS_COMMENT.sub("", sel).split(",")], body) for sel, body in pairs]
+    top = split(top_rules(CSS_COMMENT.sub("", text)))
+    if any("body" in sels and MIN_WIDTH.search(body) for sels, body in top) and not any(("html" in sels or ":root" in sels) and OVERFLOW_X.search(body) for sels, body in top):
+        notes.append("WARNING: body has a min-width but html has no overflow-x: auto: below that width the page is cut off with no scrollbar (components.md, Page and card, Narrow window and zoom)")
+    # components.md "Toolbar" › "Segment buttons" (new 2026-12-05, PromptPrism VG-2, the user's choice C): a pressed
+    # segment button has the soft accent, never a solid --accent fill. A warning first (ship-check rule 5).
+    solid = sum(1 for sels, body in split(CSS_RULE.findall(text)) if any(SEG_PRESSED.search(s) for s in sels) and SOLID_ACCENT.search(body))
+    if solid:
+        notes.append(f"WARNING: a pressed segment button (.seg or .ca-ang [aria-pressed=true]) with a solid --accent fill ({solid}x): use --accent-soft, --accent text and an inset --accent-ring (components.md, Toolbar, Segment buttons)")
     # house-style.css "Windows contrast themes": an app that has taken over the shared contrast block carries it
     # unchanged (its own parts go in its own block). A warning, not a fault (new 2026-12-04, observe mode as above).
     # "Taken over" = at least half of the shared rules are there: an app with only its own forced-colors rules
