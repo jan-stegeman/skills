@@ -1168,6 +1168,25 @@ The user chose all four kinds and "every step picture" after live demos (`D:\AI\
 - **Tests**: for every step (reduced motion on), no console error, every text inside the viewBox, and no packet
   over a text; after Play and a tab change no timer is left running.
 
+## Packet list (a capture as Wireshark shows it; agreed 2026-12-05, GlyphGarage Wireshark W1, the user chose "A: Wireshark-kleuren" after pictures `D:\AI\tools\glyph-garage\design\gg58-pics\w1-*.png`)
+A table of captured packets on a page that teaches a real program. It follows Tables above, with these changes:
+- **Columns** as in the program: No., Time (when it matters), Source, Destination, Protocol, Length, Info, and a
+  last column "Colour rule" with the rule name in words (600 11px), so the meaning never depends on colour alone. A
+  "Capture" column (file name, 11.5px `--font`) only when rows from several captures stand in one list. Cells
+  `--mono` 12px, padding `4px 10px`, one line with "…" (`text-overflow: ellipsis`, the whole text in `title`);
+  numbers right-aligned. `table-layout: fixed` with fixed widths except Info, which takes the rest.
+- **Row colours are the program's own default colours** (background and text), the real-world colours the reader
+  will see in the program; the same in light and dark, as in the program. They are app-only tokens in all three token
+  blocks with a comment naming their source (Wireshark: the `colorfilters` file of the checked version, 16-bit
+  values divided by 257). Which rule colours a row is never guessed: the program says it per packet (TShark
+  `--color -T fields -e frame.coloring_rule.name`), and the page's data stores that name; a test checks it against
+  the saved capture output.
+- **The chosen row** (the one the details or a step box talks about): a 2px `--accent` inset outline around the
+  whole row, no other change; in an animation (Animations, kind 2) the row of the current step is the chosen row.
+- **Wrapper**: 1px `--line-2` border, radius 10px, `overflow: hidden`, header on `--panel` as in Tables.
+- Test: every row's rule name matches the capture data; every row is one line; no sideways scroll at 1100 px; the
+  rule name is present in every row.
+
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
   `--line-2` box, radius 10px, padding 16px, muted 13px centred text. Say what will be there and how to get it (with
