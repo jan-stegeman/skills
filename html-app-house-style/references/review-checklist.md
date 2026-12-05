@@ -29,5 +29,5 @@ screenshots in light and dark at 1600 px and 1100 px wide. Each point gets "OK" 
     `<output>`; a live element around it is checked here, by hand.
 12. Labels on a tinted item (added 2026-12-05, TensorTailor review): select a row (or open the current item) that
     holds status labels or chips, in light and dark. Each label there keeps a solid `--panel` under its `-soft` fill
-    (components.md "Status labels") and reaches 4.5:1; on the bare accent tint it falls to about 3.7-4.3:1. The script
+    (components.md "Status labels") and reaches 4.5:1; on the bare accent tint it falls to about 3.9-4.3:1. The script
     cannot see this: it does not know which labels sit inside a selected item.

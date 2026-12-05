@@ -455,7 +455,7 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   - fault (`--tight`): circle r 9 plus `m15 9-6 6M9 9l6 6`.
 - A label on a tinted item (agreed 2026-12-05, TensorTailor review): the `-soft` fill is see-through, so on a selected
   or current row with an accent tint (`--accent-soft`, or TensorTailor's 17%-to-6% row gradient) a status label or chip
-  falls to about 3.7-4.3:1, in light AND dark. Inside such an item the label keeps a solid `--panel` under its own
+  falls to about 3.9-4.3:1 on a white panel (TensorTailor: 3.9:1 light, 4.0:1 dark), in light AND dark. Inside such an item the label keeps a solid `--panel` under its own
   fill: `background: linear-gradient(var(--x-soft), var(--x-soft)), var(--panel)`, so it stays at 5.0:1 or more and
   looks the same as on a card. TensorTailor keeps each chip's fill in `--chip-fill` and has one rule
   `.row[aria-selected="true"] .chip:not(.lms)` for it, with the test `tools/test-row-chips.json`. A script cannot see
