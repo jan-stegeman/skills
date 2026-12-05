@@ -202,6 +202,17 @@ def diagram_faults(text):
             hexed += 1
     return unnamed, hexed
 
+
+# components.md "Diagrams" (owner's choice A, 2026-12-05, GlyphGarage N16): an outline in a picture (a CSS rule for an
+# svg.<class> picture) uses --field-line, never --line or --line-2: those are about 1.4:1, under WCAG 1.4.11's 3:1.
+SVG_SELECTOR = re.compile(r"\bsvg\.[\w-]")
+FAINT_STROKE = re.compile(r"(^|[;{\s])stroke\s*:\s*var\(\s*--line(-2)?\s*\)")
+
+
+def faint_diagram_outlines(css):
+    """How many CSS rules for a picture (selector with svg.<class>) set stroke to --line or --line-2."""
+    return sum(1 for sel, body in CSS_RULE.findall(css) if SVG_SELECTOR.search(sel) and FAINT_STROKE.search(body))
+
 # Sections 4 and 6 of SKILL.md: the rules a script can see in the text of a page.
 BUILT = re.compile(r'"built"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
 BUILD_MARKERS = ("__BUILD_INFO__", "/*BUILD_JSON*/")
@@ -279,6 +290,10 @@ def check(path, ref):
             notes.append(f"WARNING: a picture (svg role=\"img\") without aria-label or aria-labelledby ({unnamed}x): a screen reader cannot name it (components.md, Diagrams)")
         if hexed:
             notes.append(f"WARNING: an SVG part with a hex colour in fill, stroke or stop-color ({hexed}x): take the colour from a token through a class, so dark and forced colours work (components.md, Diagrams)")
+    faint = faint_diagram_outlines(text)
+    if faint:
+        # A warning first (ship-check rule 5), like the other Diagrams checks.
+        notes.append(f"WARNING: a picture outline (svg.<class> rule) with stroke --line or --line-2 ({faint}x): about 1.4:1, under 3:1; use --field-line (components.md, Diagrams)")
     if not HIDDEN_RULE.search(text):
         # A warning, not a fault: apps made before 2026-11-15 (TensorTailor) hide element by element.
         notes.append("WARNING: no general rule [hidden] { display: none !important; } (house-style.css base rules)")

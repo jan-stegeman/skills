@@ -103,6 +103,9 @@ WARNING_CASES = [
               '<!-- <svg role="img"><rect fill="#ff0000"/></svg> -->', 0, False),
     ("a picture built in a template string: no warning",
      page() + '<script>const f = (id, w) => `<svg class="nbg" width="${w}" role="img" aria-labelledby="${id}-t ${id}-d"><rect class="v${w}"/></svg>`;</script>', 0, False),
+    ("picture outlines in --field-line, faint lines outside pictures: no warning",
+     page(css=CSS + "\nsvg.nbg .node { stroke: var(--field-line); stroke-width: 1.5; }\n.tp-ring .bg { stroke: var(--line-2); }"
+                    "\nsvg.nbg .row { fill: var(--line-2); --stroke: var(--line); }"), 0, False),
 ]
 
 # (name, page, expected exit code, text the output must contain): the contrast rule itself, not only the token match.
@@ -144,6 +147,11 @@ OUTPUT_CASES = [
      'WARNING: a picture (svg role="img") without aria-label or aria-labelledby (2x)'),
     ("hex colours in SVG parts: warning", page() + "<svg role='img' aria-label='A'><rect fill='#e46f12'/><path STROKE=\"#FFF\"/><stop stop-color=\"#0f766e80\"/><text fill=\"red\"/></svg>", 0,
      "WARNING: an SVG part with a hex colour in fill, stroke or stop-color (3x)"),
+    # components.md "Diagrams" (owner's choice A, 2026-12-05): picture outlines use --field-line, not --line/--line-2
+    ("faint picture outlines: warning",
+     page(css=CSS + "\nsvg.nbg .node { fill: var(--panel-2); stroke: var(--line-2); }\nsvg.nbg .mtbl{stroke:var(--line)}"
+                    "\n@media (prefers-color-scheme: dark) { svg.nbg .hdr { stroke : var( --line-2 ) } }"), 0,
+     "WARNING: a picture outline (svg.<class> rule) with stroke --line or --line-2 (3x)"),
 ]
 
 

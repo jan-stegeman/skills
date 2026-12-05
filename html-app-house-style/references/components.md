@@ -931,7 +931,10 @@ SVG; no picture files, no drawing library. Source: GlyphGarage `nbgFig()` and th
   pictures never share one: a marker inside a hidden tab would hide the arrowheads of a picture on another tab. A
   test checks that no id is used twice on the page.
 - **Colours only from tokens**, through classes in the app's CSS (`svg.<prefix> .node { fill: var(--panel-2); ... }`);
-  no `fill="#..."` or `stroke="#..."` in the SVG. Boxes `--panel-2` with a `--line-2` stroke 1.5, radius 8; the box
+  no `fill="#..."` or `stroke="#..."` in the SVG. Boxes `--panel-2` with a `--field-line` stroke 1.5, radius 8. Every
+  outline in a picture (boxes, table cells, headers, plugs, dashed guide lines) uses `--field-line` (3.3:1 or more),
+  never `--line` or `--line-2` (about 1.4:1, under WCAG 1.4.11's 3:1; owner's choice A after a picture, 2026-12-05;
+  `check_house_style.py` warns on an `svg.<class>` rule with such a stroke). The box
   that matters `--accent-soft` with an `--accent` stroke 2; lines `--muted` 2px; the path that matters `--accent`
   2.5px with an arrowhead. Status colours keep their one meaning: red (`--tight`) only for a fault, amber for a
   warning, green for good. A blocked or unused path is dashed `--faint`, never red. Groups that are not a status
