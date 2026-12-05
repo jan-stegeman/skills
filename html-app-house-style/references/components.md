@@ -524,6 +524,52 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
 - Check: the newest row first, no horizontal scroll at 1600 and 1100 px, light and dark. Reference: LensLoom
   `web/app.html` (`.smp`, Train steps 4 and 5).
 
+## Picture library and side-by-side compare (agreed 2026-12-05, LensLoom Gallery and Compare; the user chose design "A" after two designs side by side, then approved pictures of the built views)
+- **Library** (every file an app made, to look back at; LensLoom Gallery): Photo tiles (above) with three changes:
+  the picture is a button (`zoom-in` cursor) on `--sunken` with `object-fit: contain` in the 4:5 box, so an 8:1
+  picture never becomes a stripe; the lines under it are facts, not fields (line 1: model and strength in 600 12.5px
+  `--text-2`, the time `--mono` `--faint` at the right; line 2: the start of the prompt, 12.5px, two lines with an
+  ellipsis and the whole text as `title`); a picture of another kind (an edit) has a neutral `.tag.plain` with its
+  line icon on the picture ("Edit"). Day headings (`h3`, "Today · 5 December", the count in `--muted`), newest first,
+  with a Newest first / Oldest first `select`, a search box and the Long lists chips ("All n" and one per kind). A
+  file without its settings still shows ("No settings file"). The tick box sits above the picture button
+  (`z-index: 2`), so a click on it ticks instead of opening.
+- **Tick bar with Compare**: the Photo tiles bottom bar (sticky) with the count ("3 pictures ticked"), up to 4 small
+  previews (30px, `object-fit: cover`), `.sbtn small` "Untick all", `.sbtn small danger` with the trash icon
+  "Delete…" / "Delete n…" (one `confirm`, then the Recycle Bin), and one `.pbtn small` "Compare n pictures" ("Compare"
+  with fewer than 2). Compare works for 2 to 4; outside that it is `disabled`. It is always `aria-describedby` the
+  hint line, which says why while it is grey ("Tick one more picture to compare." / "Compare shows up to 4 pictures:
+  untick 1.") and what Delete does.
+- **Compare view**: one grid `150px repeat(n, minmax(0, 1fr))`, gap `0 12px`; the first column is empty above the
+  table and holds the row labels in it. Each picture column (`min-width: 0`, `container-type: inline-size`):
+  - the picture as a button on `--sunken`, radius 10px, `object-fit: contain`, height `min(clamp(200px, 34vh,
+    360px), 125cqi)` (never taller than 4:5 of its column, so 4 columns at 1100 px have no empty bands);
+  - a caption line: the date and time short enough for 4 columns at 1100 px ("5 Dec 11:07", 11.5px `--mono`
+    `--muted`, the file name as `title`) and at its right a 30px icon-only × "Take out of Compare" (it unticks the
+    picture in the library too; the picture itself stays);
+  - under it its own action, alone on its row so it has the whole column ("Use these settings"); a picture that
+    cannot do it has no button (no grey one).
+  - The head line above: the count ("3 pictures · up to 4") with `.sbtn small` "+ Add from the Gallery" (the
+    library's own name) and "× Clear" at the right (Clear unticks only Compare's pictures); a `role="status"` note line
+    ("Add one more picture from the Gallery to compare." with 1 left); an `.empty-state` with "Go to the Gallery".
+- **Difference table**: a `dl` that spans all columns with `grid-template-columns: subgrid` (each row `display:
+  contents`), so every cell lines up with its picture. Cells padding `7px 10px` (the `dt` without left padding), 13px,
+  a 1px `--line` on top. The `dt` is the setting in `--muted`; a row that DIFFERS gets `--accent-soft` on its `dd`
+  cells (not the `dt`) and a neutral `.tag.plain` "Differs"
+  with the Lucide diff icon (`M12 3v14 M5 10h14 M5 21h14`) in its `dt` — never the status colours (different is not
+  wrong) and never colour alone. A setting that is the SAME for all is written once (`grid-column: 2 / -1`) with
+  "· the same for all" in `--faint`. A row no picture has is left out. A row that is no setting (the time it took) is
+  never marked. With one picture left there are no marks and no "the same for all": plain values. Compare on the real
+  value where the settings file has it, show the short one: two LoRA files with the same name in other folders differ,
+  and then the cells show the full paths (LensLoom's JSON file has a folder for the first LoRA only). Long text (a
+  prompt) wraps (`overflow-wrap: anywhere`).
+- The picture window opened from Compare steps (← →) through Compare's pictures only; opened from the library, through
+  the library as shown. When it closes, the focus goes to the picture seen last: Chrome itself puts the focus back
+  on the button that opened a modal `dialog`, so the app's close code must not take that as a choice of its own.
+- Check: the table cells line up with the picture columns (measure `left` of the `dd`s against the columns), no
+  clipped buttons or names with 4 columns at 1100 px, no horizontal scroll at 1600 and 1100 px, light and dark.
+  Reference: LensLoom `web/app.html` (`.gl-*`, `.cm-*`, `renderCompare()`; page checks `gallery.js`, `compare.js`).
+
 ## Long job progress (agreed 2026-11-29, LensLoom Train; the user: "I see nothing", layout chosen after pictures)
 - For a job of minutes to hours (a training): the `.prog` box (`--sunken`, radius 10px) with the bar and its Stop
   button, a text line with the step AND its percentage ("Step 210 of 1,500 (14%): training"), then a labelled list
