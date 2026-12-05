@@ -179,6 +179,29 @@ def live_busy_lines(text):
             found.append(name)
     return found
 
+
+# components.md "Diagrams": a picture (an <svg role="img">) has a name for a screen reader (aria-label or
+# aria-labelledby), and an SVG part takes its colour from a token through a class, never a hex colour in its own
+# fill, stroke or stop-color attribute. Script template strings count too, as apps build pictures that way.
+SVG_PART = {"svg", "g", "path", "rect", "circle", "ellipse", "line", "polyline", "polygon", "text", "tspan", "stop", "use", "marker", "pattern"}
+HEX_COLOUR = re.compile(r"^#[0-9a-fA-F]{3,8}$")
+
+
+def diagram_faults(text):
+    """(pictures without a name, SVG parts with a hex colour) in the page's tags.
+    shortcut: only the tag's own attributes; a style="fill:#..." or a colour set from script is not seen."""
+    unnamed, hexed = 0, 0
+    for name, rest in TAG.findall(COMMENT.sub("", text)):
+        tag = name.lower()
+        if tag not in SVG_PART:
+            continue
+        attrs = {k.lower(): v.strip("\"'").strip() for k, v in ATTR.findall(rest)}
+        if tag == "svg" and attrs.get("role", "").lower() == "img" and not (attrs.get("aria-label") or attrs.get("aria-labelledby")):
+            unnamed += 1
+        if any(HEX_COLOUR.match(attrs.get(a, "")) for a in ("fill", "stroke", "stop-color")):
+            hexed += 1
+    return unnamed, hexed
+
 # Sections 4 and 6 of SKILL.md: the rules a script can see in the text of a page.
 BUILT = re.compile(r'"built"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
 BUILD_MARKERS = ("__BUILD_INFO__", "/*BUILD_JSON*/")
@@ -250,6 +273,12 @@ def check(path, ref):
         busy = live_busy_lines(page_text)
         if busy:
             notes.append(f"WARNING: a waiting line (.ai-busy) is a live region ({len(busy)}x): drop aria-live / role and let the page's announcer say the start and the end once (components.md, AI advice in tools)")
+        # components.md "Diagrams" (new 2026-12-05, GlyphGarage Network basics): a warning first, as above.
+        unnamed, hexed = diagram_faults(page_text)
+        if unnamed:
+            notes.append(f"WARNING: a picture (svg role=\"img\") without aria-label or aria-labelledby ({unnamed}x): a screen reader cannot name it (components.md, Diagrams)")
+        if hexed:
+            notes.append(f"WARNING: an SVG part with a hex colour in fill, stroke or stop-color ({hexed}x): take the colour from a token through a class, so dark and forced colours work (components.md, Diagrams)")
     if not HIDDEN_RULE.search(text):
         # A warning, not a fault: apps made before 2026-11-15 (TensorTailor) hide element by element.
         notes.append("WARNING: no general rule [hidden] { display: none !important; } (house-style.css base rules)")

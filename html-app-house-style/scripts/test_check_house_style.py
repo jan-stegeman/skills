@@ -94,6 +94,15 @@ WARNING_CASES = [
      page() + '<p class="ai-busy" data-role="status"></p><p data-class="ai-busy" aria-live="polite"></p>'
               '<p class="ai-busy" title="role=status means live" aria-label="the aria-live=polite thing"></p>'
               '<!-- <p class="ai-busy" aria-live="polite"> -->', 0, False),
+    # components.md "Diagrams" (new 2026-12-05, GlyphGarage Network basics, a warning first): a picture has a name,
+    # and its parts take colours from tokens through classes
+    ("named pictures, token colours, icons: no warning",
+     page() + '<svg role="img" aria-labelledby="p1-t p1-d"><title id="p1-t">A</title><rect class="node" fill="none"/></svg>'
+              '<svg role="img" aria-label="Plug"><path stroke="currentColor" fill="var(--wire-o)"/></svg>'
+              '<svg aria-hidden="true"><path d="M0 0" stroke="currentColor"/></svg><div style="color:#123456" data-fill="#fff"></div>'
+              '<!-- <svg role="img"><rect fill="#ff0000"/></svg> -->', 0, False),
+    ("a picture built in a template string: no warning",
+     page() + '<script>const f = (id, w) => `<svg class="nbg" width="${w}" role="img" aria-labelledby="${id}-t ${id}-d"><rect class="v${w}"/></svg>`;</script>', 0, False),
 ]
 
 # (name, page, expected exit code, text the output must contain): the contrast rule itself, not only the token match.
@@ -130,6 +139,11 @@ OUTPUT_CASES = [
     ("waiting line with role=status: warning", page() + "<p role='status' class='hint ai-busy'></p>", 0, "WARNING: a waiting line (.ai-busy) is a live region"),
     ("upper case and a > in a value: warning", page() + '<p CLASS="ai-busy" title="a > b" ARIA-LIVE="Polite"></p>', 0, "is a live region (1x)"),
     ("a role list and an output element: warning", page() + '<p class="ai-busy" role="region status"></p><output class="ai-busy"></output>', 0, "is a live region (2x)"),
+    # components.md "Diagrams": a picture without a name, and hex colours in SVG parts
+    ("picture without a name: warning", page() + '<svg role="img" width="10"><rect class="node"/></svg><SVG ROLE="IMG" aria-label=""></SVG>', 0,
+     'WARNING: a picture (svg role="img") without aria-label or aria-labelledby (2x)'),
+    ("hex colours in SVG parts: warning", page() + "<svg role='img' aria-label='A'><rect fill='#e46f12'/><path STROKE=\"#FFF\"/><stop stop-color=\"#0f766e80\"/><text fill=\"red\"/></svg>", 0,
+     "WARNING: an SVG part with a hex colour in fill, stroke or stop-color (3x)"),
 ]
 
 

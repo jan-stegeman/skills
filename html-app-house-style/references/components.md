@@ -877,6 +877,38 @@ Picture: `D:\AI\tools\Ventoy2TB\design\proposals\2026-12-04\mock-winutils.html` 
   links only after a strict pattern check; buttons "Copy chat message" (filled), "Check again", "Open the release
   notes".
 
+## Diagrams (explaining pictures in SVG; agreed 2026-12-05, GlyphGarage Network basics, after the user's preview)
+Pictures that explain how something works (a network, a cable, a boot order), drawn by the app's own code as inline
+SVG; no picture files, no drawing library. Source: GlyphGarage `nbgFig()` and the CSS block `svg.nbg`.
+- **One builder per app** makes every picture: `<svg class="<prefix>" width="W" height="H" viewBox="0 0 W H"
+  role="img" aria-labelledby="<id>-t <id>-d">` with a `<title>` (what it shows, a few words) and a `<desc>` (the whole
+  picture in one or two sentences, for a screen reader). The viewBox size is the width and height, so 12px text stays
+  12px; CSS `max-width: 100%; height: auto` lets it shrink in a small window, never grow.
+- **Ids**: every id inside a picture (title, desc, arrowheads, patterns) starts with that picture's own id, so two
+  pictures never share one: a marker inside a hidden tab would hide the arrowheads of a picture on another tab. A
+  test checks that no id is used twice on the page.
+- **Colours only from tokens**, through classes in the app's CSS (`svg.<prefix> .node { fill: var(--panel-2); ... }`);
+  no `fill="#..."` or `stroke="#..."` in the SVG. Boxes `--panel-2` with a `--line-2` stroke 1.5, radius 8; the box
+  that matters `--accent-soft` with an `--accent` stroke 2; lines `--muted` 2px; the path that matters `--accent`
+  2.5px with an arrowhead. Status colours keep their one meaning: red (`--tight`) only for a fault, amber for a
+  warning, green for good. A blocked or unused path is dashed `--faint`, never red. Groups that are not a status
+  (VLANs) take the calm group colour slots (`--gN-tile` with `--gN-ink`), and say their name in words too.
+  Real-world colours that carry meaning (the wire colours of a network cable) are app-only tokens in all three token
+  blocks (light, dark from Windows, dark chosen), with a comment that says what they are; a white wire keeps a thin
+  outline so it shows on a light page.
+- **Text**: `--font` 12px for names (650 for the main name), 11px `--muted` for a second line, `--mono` 11.5px for
+  addresses, commands and numbers; at least 11px. All text stays inside the viewBox (a test measures every text box)
+  and never sits on a line or another text.
+- **Caption**: the picture sits in a `figure` with a 12.5px `--muted` `figcaption` (max 80ch) that says what to look
+  at; two pictures side by side are a two-column grid (one column below 1240px), each with a small `h3`.
+- **Clickable parts** (a device that opens its tab): the part gets `cursor: pointer` and an `--accent` stroke on hover,
+  and the same choices are real buttons in a row under the picture, so the keyboard and a screen reader can reach
+  them; the picture itself stays one `role="img"`.
+- **Dark and forced colours**: dark comes from the tokens by itself. In `@media (forced-colors: active)` boxes become
+  `Canvas` with a `CanvasText` stroke, all text and lines `CanvasText`, so nothing depends on a colour alone (dashes,
+  arrowheads and words carry the meaning).
+- **Facts**: a number or name drawn in a picture follows the same source rule as the text around it.
+
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
   `--line-2` box, radius 10px, padding 16px, muted 13px centred text. Say what will be there and how to get it (with
