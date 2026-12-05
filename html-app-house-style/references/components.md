@@ -533,6 +533,17 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
 - Before the first step: the `progress` has NO value (indeterminate, so no "0%" for a screen reader) and a block of
   `--accent` moves to and fro on the bar (`background` on the element, 1.8s, standing still under reduced motion),
   with **What happens** in one sentence and how long that usually takes.
+- Variant **Load time** (agreed 2026-12-05, LensLoom Create and Edit picture; the user chose it from two designs side
+  by side): when the app can know how long the same load took last time, the line under the bar adds it after the
+  seconds so far, in the same mono line: "12 s so far · last time 1 min 12 s". A load right after a restart of the PC
+  (cold: the files come from the disk, 3 to 4 times slower) keeps its own time and says so: "· after a PC restart:
+  last time 2 min 50 s". The bar keeps its moving block and has NO value (never a share made from last time's
+  number); the note is only text, so a screen reader hears no made-up percentage. No-break spaces inside the note,
+  so a narrow box wraps the line at " · " only. No time yet: no note, the fixed sentence ("from a few seconds to a
+  few minutes") stays. In a dialog footer state line, the seconds and the note go on a second line under the state
+  text while it loads (side by side, 1100 px broke the state in two); the footer keeps its height. Status rows that
+  say "Loading" use the same time. Reference: LensLoom `web/app.html` (`loadNote`, `loadHow`, `.pending.load-time`)
+  and `server/loadtimes.py`.
 - The list is not a live region (it changes every 2 s); the state tag above it is. The time left comes from the speed
   of the recent part of the job plus pauses still to come, never from the average since the start.
 - While it runs, the side bar's session list shows one more line in every view: `--accent` label "Training:" plus
