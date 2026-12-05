@@ -109,6 +109,13 @@ OUTPUT_CASES = [
     ("accent on accent-soft too low fails",
      page(light=LIGHT.replace("#0f766e", "#4d7c0f").replace("rgba(15, 118, 110, .09)", "rgba(77, 124, 15, .1)")), 1,
      "light: --accent on --accent-soft over --side = 4.24:1 (below 4.5)"),
+    # A status tag on its see-through -soft fill, over --panel, --panel-2 and --bg (2026-12-05, BootBay review): the
+    # shared values pass, the old light green and amber do not
+    ("status tag on its soft fill is measured over --bg", page(), 0, "light: --perfect on --perfect-soft over --bg = 4.64:1"),
+    ("old light green on its soft fill fails", page(css=CSS.replace("--perfect: #0f763a;", "--perfect: #0f7a3c;")), 1,
+     "light: --perfect on --perfect-soft over --bg = 4.40:1 (below 4.5)"),
+    ("old light amber on its soft fill fails", page(css=CSS.replace("--marginal: #9f5006;", "--marginal: #a65306;")), 1,
+     "light: --marginal on --marginal-soft over --panel-2 = 4.43:1 (below 4.5)"),
     # components.md "Commands": a warning (exit 0) that names the .cmd code rule
     ("command line that does not wrap: warning", page(css=CSS + "\n.cmd code { flex: 1; }"), 0, "WARNING: a .cmd code rule"),
     # house-style.css "Windows contrast themes": the shared forced-colors block, unchanged, when an app has one

@@ -10,7 +10,8 @@ For each file it compares the shared tokens with references/house-style.css in t
 A token that is missing or has another value is a fault. Extra tokens of the app are fine.
 It also checks the app's own accent tokens: present in all three blocks, the same in both dark blocks, and
 contrast 4.5:1 or more (WCAG AA) for --accent on --panel and --bg, --accent-text on --accent, and --accent on
---accent-soft laid over --side, --panel and --panel-2.
+--accent-soft laid over --side, --panel and --panel-2; the status tags (--perfect, --good, --marginal, --tight on their
+own -soft fill) laid over --panel, --panel-2 and --bg.
 For an .html file it also checks the rules a script can see in the page (SKILL.md sections 4 and 6): the version
 line under the name (class "brand-sub"), the "dev build" text, the "About and licences" item, and the build-info
 object of a built page: "built" YYYY-MM-DD, "commit" 7 characters of a git commit ("local" only outside a git repo),
@@ -311,6 +312,19 @@ def check(path, ref):
                 continue
             ratio = contrast(fg, soft)
             (faults if ratio < 4.5 else notes).append(f"{theme}: --accent on --accent-soft over {under} = {ratio:.2f}:1" + (" (below 4.5)" if ratio < 4.5 else ""))
+        # A status tag (.tag.ok / .info / .warn / .bad: --perfect, --good, --marginal, --tight on its own -soft fill)
+        # sits on a card (--panel-2), a panel or the page; the see-through fill is laid over each (agreed 2026-12-05,
+        # BootBay review: the old light green #0f7a3c and amber #a65306 came to 4.40:1 and 4.39:1 over --bg).
+        for status in ("--perfect", "--good", "--marginal", "--tight"):
+            for under in ("--panel", "--panel-2", "--bg"):
+                base = parse_colour(tokens.get(under, ""))
+                soft = parse_colour(tokens.get(status + "-soft", ""), base) if base else None
+                fg = parse_colour(tokens.get(status, ""), soft or (1, 1, 1))
+                if fg is None or soft is None:
+                    faults.append(f"{theme}: cannot read the colours for {status} on {status}-soft over {under}")
+                    continue
+                ratio = contrast(fg, soft)
+                (faults if ratio < 4.5 else notes).append(f"{theme}: {status} on {status}-soft over {under} = {ratio:.2f}:1" + (" (below 4.5)" if ratio < 4.5 else ""))
         # The border of an input field must stand out from the field and from what is around it: 3:1 (WCAG 1.4.11).
         field = parse_colour(tokens.get("--field-line", ""), panel or (1, 1, 1))
         for under in ("--panel", "--panel-2", "--raised", "--sunken", "--bg"):  # every surface a field sits on
