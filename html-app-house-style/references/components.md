@@ -980,6 +980,10 @@ after before/after pictures (`D:\AI\tools\Ventoy2TB\design\gui-review\2026-12-04
   `--logo-1/2/3` gradient (apps.md) with its white line icon, the name 650 15px `--display` with the version in
   12px `--mono` `--faint`, one 13px `--muted` sentence, and `.sbtn small` "Open". A missing app: `tag bad` "Missing".
   The one filled button of the page ("Open the AI Toolkit") sits at the right of the title.
+  - **Apps of others** (agreed 2026-12-05, BootBay Start "Quick start"; the user chose the place "at the top, under
+    the numbers" after pictures): the same card for a third-party app has no house gradient, so its 40 px logo square
+    is `--accent-soft` with the line icon in `--accent` (no white ring). A row of such cards on a start page has a
+    `h2.row-h` heading; a reason for the whole row (no helper) is one 12.5 px `--muted` line under that heading.
   - **App picture** (agreed 2026-12-05, BootBay AI Toolkit; the user chose "C" after a live example, then approved
     pictures of the real page): the card's first row is a button over the whole width (`grid-column: 1 / -1`),
     `aspect-ratio: 16 / 9`, radius 8px, `--sunken`, a 1px `--line` ring (`box-shadow`), `zoom-in` cursor, 8px under it.
