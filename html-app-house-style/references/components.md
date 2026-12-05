@@ -673,8 +673,14 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   the selected one has the group's selected colours, so the outline follows the text. The icon is
   `aria-hidden="true"`: the button's name stays "16:9"; its `title` still says what the shape is for.
 - Check: every outline has its button's real ratio (within 1 %), all buttons stay on one row at 1600 and 1100 px
-  (LensLoom: 10 shapes), light and dark. Reference: LensLoom `web/app.html` (`#ratios`, `shapeIcon()`). Not aligned
-  yet: PromptPrism's Crop ratios (text only); align them when that app is next changed, with the user's OK.
+  (LensLoom: 10 shapes), light and dark. Reference: LensLoom `web/app.html` (`#ratios`, `shapeIcon()`).
+- **In a narrow side panel** (agreed 2026-12-05, PromptPrism Crop; the user chose "A: beside the text" after pictures
+  of beside, above and a Shape menu at 1600 and 1100 px): when the ratios stand in a grid of 3 columns in an editor
+  panel (about 330 px), the outline stands BESIDE the ratio (`inline-flex`, `align-items: center`, gap 6px) and the
+  buttons keep the group's height, so the panel does not grow 80 px; the menu is not used there (the panel cut it off
+  at 1100 px). Choices without a fixed ratio get their own outline from the same helper: Free a dashed square,
+  Original the picture's own ratio, Custom a square with a plus. Reference: PromptPrism `web/app.html`
+  (`#roiAspects`, `shapeIcon()`).
 - **Shape menu** (agreed 2026-12-04, LensLoom Create; the user chose "A: menu" after a picture of a menu beside two
   rows of buttons, as Google Flow now does): with more than about 10 shapes, one button (36px, `--panel-2`, 1px
   `--line`, radius 10px, min-width 220px) shows the chosen shape: outline, ratio (600 13px), name (`--muted`) and a
