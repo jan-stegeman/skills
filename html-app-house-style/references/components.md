@@ -422,7 +422,11 @@ Added 2026-11-23 (PromptPrism reviews of 2026-11-22/23, the owner's OK):
 - Split waits for a change: with nothing changed, the split line, its grip and the Before/After labels stay hidden
   (two equal halves say nothing); they appear at the first change. Tools with one view (Crop, Rotate, Four corners)
   show only the result and hide Before / Split / After.
-- The checkerboard sits only behind the picture (where it is see-through), never over the whole stage.
+- The checkerboard sits only behind the picture (where it is see-through), never over the whole stage. The same holds
+  for every picture an app shows of the user's own file, also outside an editor (GlyphGarage's Base64 preview,
+  PromptPrism's Picture card since 2026-12-05, the user's OK): one checkerboard rule shared with the app's editor,
+  16px, the app's own `--panel` and `--line` (or `--panel-2`) tokens. A picture the app makes itself and that is never
+  see-through (LensLoom's results) needs none.
 - Sub-tabs inside a panel (Light & tone / Colour / Effects) fill their row (`flex: 1 0 auto`).
 - A number box keeps Apply ready while you type in it: a grey Apply under the mouse would lose the click; the
   typed number counts on Enter, on leaving the box, or when Apply is clicked.
