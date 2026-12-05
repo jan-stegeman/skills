@@ -916,6 +916,35 @@ SVG; no picture files, no drawing library. Source: GlyphGarage `nbgFig()` and th
   arrowheads and words carry the meaning).
 - **Facts**: a number or name drawn in a picture follows the same source rule as the text around it.
 
+## Animations (moving explaining pictures; agreed 2026-12-05, GlyphGarage GG 51/52, after working demos)
+The user chose all four kinds and "every step picture" after live demos (`D:\AI\temp\gg-multimeter\anim-demo.html`,
+`preview-netanim.html`, `preview-fibre.html`, `preview-poe.html`, `preview-179.html`). An animation is a Diagram
+(above) that can move: the same builder, tokens, ids, text and facts rules.
+- **Kinds**: (1) flow: current, light or power runs along a path (dashes or dots); (2) step by step: Previous / Next /
+  Play, a packet moves, a table row appears, one part is highlighted per step; (3) slider: a value changes the picture
+  live (Ohm's law, a PoE class, a distance); (4) click a part: a dial turns, the jacks in use light up.
+- **Only SVG + CSS + a little JS** in the page: no library, no video, GIF or photo. One small engine per app drives
+  every step picture (GlyphGarage: ~60 lines: packets along a polyline, cumulative show/hide, highlight, end
+  "gone" or "drop").
+- **The still picture is the start state** and is complete on its own; its `title` and `desc` stay. Nothing moves
+  before the user presses Play or Next (no autoplay). Every loop has a Pause (WCAG 2.2.2); Play stops after the last
+  step; an animation stops when its tab or page is hidden (cancel its frames and timers).
+- **Controls under the picture**: `.sbtn small` Previous, Next and Play (the same button then says Pause), then
+  "Step n of m" in 12px `--muted`. Under that a step box (`--sunken`, radius 8px, padding `8px 12px`,
+  `aria-live="polite"`) with the step name in bold `--accent-text` and one or two sentences. Previous and Next are
+  grey (`disabled`) at the first and last step. A slider is a real `input type=range` with an `aria-label`.
+- **A packet** is a chip: `--mono` 10px 600 on its fill, radius 3px, segments side by side (header, data, check).
+  It moves at about 220 px a second, at least 0.7 s, and stops beside a box (its path is cut by half its width), so
+  it never covers a name. Each step rebuilds its state from the start (Previous works the same as Next).
+- **Colours**: the main packet `--accent` with `--accent-text`; headers and other parts by app-only tokens with a
+  comment; red (`--tight`) only for a dropped or blocked packet (a fault). Real-world colours (fibre jackets, APC
+  green, UPC blue, wire colours) are app-only tokens in all three token blocks. In forced colours a packet is
+  `Highlight` with `HighlightText`.
+- **Reduced motion** (`prefers-reduced-motion: reduce`): nothing moves; a packet appears at once at its end place,
+  flows stand still; Previous / Next still tell the story.
+- **Tests**: for every step (reduced motion on), no console error, every text inside the viewBox, and no packet
+  over a text; after Play and a tab change no timer is left running.
+
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
   `--line-2` box, radius 10px, padding 16px, muted 13px centred text. Say what will be there and how to get it (with
