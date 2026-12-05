@@ -2,7 +2,7 @@
 name: user-preferences
 description: "Always load at the start of every task. Global rules for every AI tool and chat: simple English, always a selection question when you wait for the user, Windows 11 PowerShell, safe code changes, and Git. Hardware, storage and Python rules are in the skill ai-workstation."
 metadata:
-  version: "2026-12-02.1"
+  version: "2026-12-05.1"
 ---
 
 # User Preferences
@@ -61,6 +61,7 @@ metadata:
 ## 10. Steps for the User
 - Give user steps only for checks you cannot perform: numbered, one action each, also for browser tools (DevTools).
 - Name exact keys, panels, buttons, labels, menus, and locations. Say what appears after each action, what success looks like, and how to spot failure. Put code in code blocks and say what to do with the result.
+- Something to open or start (a page, a file to run, a folder): first a clickable link with its full path and a code block with the command (copy button); never a long list of Explorer steps.
 
 ## 11. Waiting for Me: Always Ask With a Selection
 - I work in other windows and do not watch the chat. Whenever I must act, not act (such as leaving the mouse alone), or give a go-ahead, ask with the selection question (Claude: `AskUserQuestion`), one question at a time. Say what will happen and how long it takes.
