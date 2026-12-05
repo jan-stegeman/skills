@@ -538,6 +538,23 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   with a Newest first / Oldest first `select`, a search box and the Long lists chips ("All n" and one per kind). A
   file without its settings still shows ("No settings file"). The tick box sits above the picture button
   (`z-index: 2`), so a click on it ticks instead of opening.
+- **Favourites in a library** (agreed 2026-12-05, LensLoom; built from "Favourites in a card grid"): one ☆ / ★
+  state per picture, kept in the picture's own settings file (LensLoom: `"favorite": true` in its JSON file, so the
+  star travels with the picture and a deleted picture loses it), shown in three places:
+  - on a tile: `.ph-star` 28px at the picture's top right (`right` / `top` 8px, `z-index: 2` like the tick box at the
+    top left, `--glass` with `--elev`, radius 7px; ☆ in `--muted`, ★ and hover in `--marginal`), `aria-pressed` and
+    its own label with the file name ("Make … a favourite" / "Remove … from your favourites");
+  - in the picture window head, before ← →: a 30px `.dlg-x` star (18px glyph, ★ in `--marginal`), only when the
+    window was opened from the library;
+  - on every Compare picture: the same `.ph-star` at the picture's top right (the column is `position: relative`).
+  - Above the library: an `.fchip` "★ Favourites n" before the kind chips. It combines with a kind chip and the
+    search. While no picture has a star it is `disabled` (`--sunken`, `--faint`), with a `title` that says how
+    ("Click ☆ on a picture to make it a favourite"). When the last star goes, every picture shows again.
+  - In the tick bar: `.sbtn small` "★ Add to favourites"; when every ticked picture has a star already, it says
+    "☆ Remove from favourites".
+  - A star set in one place shows in the others at once, and after a redraw the focus stays on the star used. A
+    star that could not be saved says why in the note line of the view where it was clicked ("The star was not
+    saved: …"). The next saved star clears that line in both views and leaves any other note.
 - **Tick bar with Compare**: the Photo tiles bottom bar (sticky) with the count ("3 pictures ticked"), up to 4 small
   previews (30px, `object-fit: cover`), `.sbtn small` "Untick all", `.sbtn small danger` with the trash icon
   "Delete…" / "Delete n…" (one `confirm`, then the Recycle Bin), and one `.pbtn small` "Compare n pictures" ("Compare"
@@ -571,8 +588,10 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   the library as shown. When it closes, the focus goes to the picture seen last: Chrome itself puts the focus back
   on the button that opened a modal `dialog`, so the app's close code must not take that as a choice of its own.
 - Check: the table cells line up with the picture columns (measure `left` of the `dd`s against the columns), no
-  clipped buttons or names with 4 columns at 1100 px, no horizontal scroll at 1600 and 1100 px, light and dark.
-  Reference: LensLoom `web/app.html` (`.gl-*`, `.cm-*`, `renderCompare()`; page checks `gallery.js`, `compare.js`).
+  clipped buttons or names with 4 columns at 1100 px, no horizontal scroll at 1600 and 1100 px, light and dark; the
+  star's `aria-pressed` and label follow in all three places, and the focus stays on it.
+  Reference: LensLoom `web/app.html` (`.gl-*`, `.cm-*`, `.ph-star`, `#vwStar`, `renderCompare()`; page checks
+  `gallery.js`, `compare.js`).
 
 ## Long job progress (agreed 2026-11-29, LensLoom Train; the user: "I see nothing", layout chosen after pictures)
 - For a job of minutes to hours (a training): the `.prog` box (`--sunken`, radius 10px) with the bar and its Stop
@@ -694,6 +713,7 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   settings and its actions; BootBay has a foot line (`--line` on top, 12.5px `--muted`) with the facts of the picture
   ("Picture of version v2026.12.05, made on 2026-12-05 in an empty browser") and at its right the same action as the
   card (`.sbtn small` "Open <App>", grey with the same reason as the card's button).
+- An app with favourites puts the star in the head before ← → (see Picture library: Favourites in a library).
 - Check: opens from the button and with Enter, ← → and the arrow keys step, Esc and × close, the focus comes back,
   no scroll bar in the stage at 1600 and 1100 px, light and dark. Reference: LensLoom `web/app.html` (`#dlgView`),
   BootBay `src/start.template.html` (`#dlgShot`).
