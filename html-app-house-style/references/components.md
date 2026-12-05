@@ -884,6 +884,31 @@ Picture: `D:\AI\tools\Ventoy2TB\design\proposals\2026-12-04\mock-winutils.html` 
   links only after a strict pattern check; buttons "Copy chat message" (filled), "Check again", "Open the release
   notes".
 
+## Two-level tabs, topic jump bar, Back/Next and word cards (agreed 2026-12-05, GlyphGarage Network basics; the user chose "A: twee niveaus" and "Alle drie" after pictures)
+Pictures: `D:\AI\tools\glyph-garage\design\pictures\gg53-tabbar-*.png` and `gg53-jump-*.png` (light and dark, 1600 and
+1100 px). For a learning page with more topics than one Toolbar row holds at 1100 px (more than about 7).
+- **Two levels**: the Toolbar tabs (`.seg`, `role="tablist"`, arrow keys, Home/End) hold the GROUPS in learning order,
+  each with its number in `--mono` 11.5px `--faint` ("1 Basics"); the last group "Words" has no number. Under them,
+  10px lower, the TOPICS of the chosen group as a second `role="tablist"` of text tabs: 600 13px, `--muted`, padding
+  `4px 0`, gap `4px 18px`, a wrapping row; the chosen topic `--text` with a 2px `--accent` line under it. Both rows
+  keep their choice (`sessionStorage`); a link to a topic opens its group first. Never more than about 7 topics in a
+  group; a group with one topic shows no second row.
+- **Jump bar** (a topic with three or more sections): under the topic row, between two 1px `--line` rules, the text
+  "On this topic:" (12px `--faint`) and one 30px chip per section (`--panel-2`, 1px `--line-2`, radius 8px, 600
+  12.5px), a wrapping row in a `nav` with `aria-label="On this topic"`. A chip scrolls to its `h2` (smooth unless
+  reduced motion) and moves focus to it (`tabindex="-1"`).
+- **Back / Next** at the end of every topic, over a 1px `--line` rule: `.sbtn` "← Back: <topic>" left and the filled
+  "Next: <topic> →" right (across groups too); the first topic has no Back, the last no Next. It opens that topic at
+  its top.
+- **Word card**: a word link in the text (`--accent`, 600, dotted underline, `cursor: help`) is a `button` with
+  `aria-expanded` and `aria-controls`; a click or Enter opens a small card next to it (`--panel`, `--pop`, radius
+  10px, padding `12px 14px`, width 320px, never past the content edge): the word 650 14px `--display`, its one
+  sentence 13px, and "All words →" (opens the Words topic at that word). A × button (`aria-label="Close"`), Esc,
+  a click outside or another word closes it; focus goes back to the word. One card at a time; the reader keeps their
+  place.
+- Test: at 1100 px every group and topic is visible without sideways scroll; Next and Back follow the learning order;
+  a word card stays inside the content and Esc returns focus.
+
 ## Diagrams (explaining pictures in SVG; agreed 2026-12-05, GlyphGarage Network basics, after the user's preview)
 Pictures that explain how something works (a network, a cable, a boot order), drawn by the app's own code as inline
 SVG; no picture files, no drawing library. Source: GlyphGarage `nbgFig()` and the CSS block `svg.nbg`.
