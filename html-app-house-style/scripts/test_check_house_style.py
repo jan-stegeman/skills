@@ -106,6 +106,11 @@ WARNING_CASES = [
     ("picture outlines in --field-line, faint lines outside pictures: no warning",
      page(css=CSS + "\nsvg.nbg .node { stroke: var(--field-line); stroke-width: 1.5; }\n.tp-ring .bg { stroke: var(--line-2); }"
                     "\nsvg.nbg .row { fill: var(--line-2); --stroke: var(--line); }"), 0, False),
+    # components.md "Two-level tabs …" (new 2026-12-05, GG 56, a warning first): the two jump bar labels
+    ("jump bars 'On this tab:' and 'On this topic:', a template string, other navs: no warning",
+     page() + '<nav class="nbg-jump" aria-label="On this tab"><span class="t">On this tab:</span><button>A</button></nav>'
+              '<script>const j = `<nav class="nbg-jump" aria-label="On this topic"><span class="t">On this topic:</span>${x}</nav>`;</script>'
+              '<nav aria-label="Main"><span>Menu</span></nav><!-- <nav aria-label="On this page"><span>On this page:</span></nav> -->', 0, False),
 ]
 
 # (name, page, expected exit code, text the output must contain): the contrast rule itself, not only the token match.
@@ -152,6 +157,12 @@ OUTPUT_CASES = [
      page(css=CSS + "\nsvg.nbg .node { fill: var(--panel-2); stroke: var(--line-2); }\nsvg.nbg .mtbl{stroke:var(--line)}"
                     "\n@media (prefers-color-scheme: dark) { svg.nbg .hdr { stroke : var( --line-2 ) } }"), 0,
      "WARNING: a picture outline (svg.<class> rule) with stroke --line or --line-2 (3x)"),
+    # components.md "Two-level tabs …" (GG 56): another name, or a visible label that differs from the name
+    ("jump bar with another name or label: warning",
+     page() + '<nav class="j" aria-label="On this page"><span class="t">On this page:</span></nav>'
+              "<NAV ARIA-LABEL='On this topic'><span class='t'>On this tab:</span></NAV>"
+              '<nav aria-label="On this tab"> <span class="t">On this tab</span></nav>', 0,
+     'WARNING: a jump bar label (3x)'),
 ]
 
 

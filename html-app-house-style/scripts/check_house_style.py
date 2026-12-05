@@ -213,6 +213,22 @@ def faint_diagram_outlines(css):
     """How many CSS rules for a picture (selector with svg.<class>) set stroke to --line or --line-2."""
     return sum(1 for sel, body in CSS_RULE.findall(css) if SVG_SELECTOR.search(sel) and FAINT_STROKE.search(body))
 
+# components.md "Two-level tabs …" (owner's choice, 2026-12-05, GlyphGarage GG 56): a jump bar is a nav named "On this
+# tab" (one row of tabs) or "On this topic" (groups with topics), and its visible label says the same with a colon.
+JUMP_NAV = re.compile(r"<nav\b([^>]*)>\s*<span\b[^>]*>([^<]*)</span>", re.I)
+JUMP_LABEL = re.compile(r"""\baria-label\s*=\s*["'](On this [^"']*)["']""", re.I)
+
+
+def jump_label_faults(text):
+    """How many jump bars (nav named "On this …") use another name than "On this tab" / "On this topic", or show a
+    label that is not that name plus a colon. shortcut: only a label span right after the nav's start tag is read."""
+    bad = 0
+    for attrs, shown in JUMP_NAV.findall(COMMENT.sub("", text)):
+        m = JUMP_LABEL.search(attrs)
+        if m and (m.group(1) not in ("On this tab", "On this topic") or shown.strip() != m.group(1) + ":"):
+            bad += 1
+    return bad
+
 # Sections 4 and 6 of SKILL.md: the rules a script can see in the text of a page.
 BUILT = re.compile(r'"built"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
 BUILD_MARKERS = ("__BUILD_INFO__", "/*BUILD_JSON*/")
@@ -290,6 +306,10 @@ def check(path, ref):
             notes.append(f"WARNING: a picture (svg role=\"img\") without aria-label or aria-labelledby ({unnamed}x): a screen reader cannot name it (components.md, Diagrams)")
         if hexed:
             notes.append(f"WARNING: an SVG part with a hex colour in fill, stroke or stop-color ({hexed}x): take the colour from a token through a class, so dark and forced colours work (components.md, Diagrams)")
+        # components.md "Two-level tabs …" (new 2026-12-05, GG 56): a warning first (ship-check rule 5).
+        jumps = jump_label_faults(page_text)
+        if jumps:
+            notes.append(f"WARNING: a jump bar label ({jumps}x) that is not \"On this tab:\" (one row of tabs) or \"On this topic:\" (groups with topics), or whose visible label differs from its aria-label (components.md, Two-level tabs)")
     faint = faint_diagram_outlines(text)
     if faint:
         # A warning first (ship-check rule 5), like the other Diagrams checks.

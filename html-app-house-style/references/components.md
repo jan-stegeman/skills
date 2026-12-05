@@ -1022,10 +1022,22 @@ Pictures: `D:\AI\tools\glyph-garage\design\pictures\gg53-tabbar-*.png` and `gg53
   `4px 0`, gap `4px 18px`, a wrapping row; the chosen topic `--text` with a 2px `--accent` line under it. Both rows
   keep their choice (`sessionStorage`); a link to a topic opens its group first. Never more than about 7 topics in a
   group; a group with one topic shows no second row.
-- **Jump bar** (a topic with three or more sections): under the topic row, between two 1px `--line` rules, the text
-  "On this topic:" (12px `--faint`) and one 30px chip per section (`--panel-2`, 1px `--line-2`, radius 8px, 600
-  12.5px), a wrapping row in a `nav` with `aria-label="On this topic"`. A chip scrolls to its `h2` (smooth unless
-  reduced motion) and moves focus to it (`tabindex="-1"`).
+- **ARIA of the two levels** (agreed 2026-12-05, GlyphGarage GG 56, the user's choice after pictures; no visual
+  change): each group is one `role="tabpanel"` (`aria-labelledby` its group tab) that holds the group's topic row and
+  its topic panes, and the group tab's `aria-controls` points to it; each topic pane is a `role="tabpanel"` of its
+  topic tab. A group with one topic: the group panel is the only panel (its pane has no role). A control shared by
+  topics of two groups (a filter box) moves into the chosen group's panel, after its topic row. Every tab's
+  `aria-controls` names a tabpanel labelled by that tab (page test).
+- **Jump bar** (a topic with three or more sections): under the topic row, between two 1px `--line` rules, the label
+  (12px `--faint`) and one 30px chip per section (`--panel-2`, 1px `--line-2`, radius 8px, 600 12.5px), a wrapping
+  row in a `nav` whose `aria-label` is the label without the colon. The label (agreed 2026-12-05, GG 56, after
+  pictures `D:\AI\tools\glyph-garage\design\gg56-pics\label-*.png`): "On this topic:" on a page with groups and
+  topics, "On this tab:" on a page with one row of tabs (GlyphGarage Multimeter). A chip scrolls to its `h2` (smooth
+  unless reduced motion) and moves focus to it (`tabindex="-1"`). `check_house_style.py` warns on another label.
+- **Fault cards** (a symptom index of folding cards, GlyphGarage Common problems): while closed, the "what you see"
+  preview under the name wraps to at most two lines, then "…" (13px `--muted`, `display: -webkit-box;
+  -webkit-line-clamp: 2; overflow: hidden`), hidden while open (agreed 2026-12-05, GG 56, after pictures
+  `design\gg56-pics\c-*.png`). The one-line summary of "Folding blocks" in a form stays one line.
 - **Back / Next** at the end of every topic, over a 1px `--line` rule: `.sbtn` "← Back: <topic>" left and the filled
   "Next: <topic> →" right (across groups too); the first topic has no Back, the last no Next. It opens that topic at
   its top.
@@ -1036,7 +1048,8 @@ Pictures: `D:\AI\tools\glyph-garage\design\pictures\gg53-tabbar-*.png` and `gg53
   a click outside or another word closes it; focus goes back to the word. One card at a time; the reader keeps their
   place.
 - Test: at 1100 px every group and topic is visible without sideways scroll; Next and Back follow the learning order;
-  a word card stays inside the content and Esc returns focus.
+  a word card stays inside the content and Esc returns focus; every tab controls a tabpanel labelled by it; a long
+  fault preview shows two lines and hides the rest.
 
 ## Diagrams (explaining pictures in SVG; agreed 2026-12-05, GlyphGarage Network basics, after the user's preview)
 Pictures that explain how something works (a network, a cable, a boot order), drawn by the app's own code as inline
