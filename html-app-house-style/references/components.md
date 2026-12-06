@@ -1224,19 +1224,57 @@ A table of captured packets on a page that teaches a real program. It follows Ta
   in one sentence instead of an empty box. Every output is exactly what the command printed on the test computer
   (a script runs the list and a test compares it); only progress lines may be dropped, and the README says which.
 
-## Page grid, page heading and the drive link (agreed 2026-12-06, BootBay redesign "2+ · Quiet + depth")
+## Page grid, opening page note and the drive link (agreed 2026-12-06, BootBay redesign "2+ · Quiet + depth"; page note style A agreed 2026-12-06, BootBay 16)
 The user chose look 2+ after a mock with three looks and two independent reviews, and said yes to these rules for
-every app (`D:\AI\tools\Ventoy2TB\design\redesign-2026-12-06\claude\proposal.md`, mock `mock2.html?c=4`).
+every app (`D:\AI\tools\Ventoy2TB\design\redesign-2026-12-06\claude\proposal.md`, mock `mock2.html?c=4`). Later the
+same day the user replaced the visible page heading with one opening page note, style A "icon + accent words", after
+three styles side by side on one page ("precies goed"; build plan
+`D:\AI\tools\Ventoy2TB\design\redesign-2026-12-06\build-plan-nohead.md`).
 - **12-column page grid**: the content column is a CSS container (`main { container-type: inline-size }`); cards sit
   in `.g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px }` with spans 12, 8 + 4,
   6 + 6 or 4 + 4 + 4. Column changes use container queries on the content width (not the window): 8 + 4 becomes
   7 + 5 at 1000 px and 12 at 780 px; 6 + 6 becomes 12 at 780 px. Gap 16 px also between stacked cards.
-- **Page heading**: `h1` 22/28 px 650 `--display` with its count badge, one 13 px `--muted` hint line under it, and
-  an optional right slot (`margin-left: auto`) for ONE page action (`.sbtn` 32 px, "Check for app updates") or ONE
-  status label ("QEMU ready"). Never a second filled button there; the heading has the same height on every page.
+- **No visible page heading** (apps with a side bar that marks the current page with `aria-current="page"`): the page
+  does not repeat the side-bar name. Its content starts at the height of the first side-bar item, on every page.
+  Each view keeps its `h1` as its first element, visually hidden (`clip-path: inset(50%)`, 1 px, `overflow: hidden`),
+  so screen readers keep the page name; after a side-bar click the keyboard focus goes to that `h1`
+  (`tabindex="-1"`). A count badge next to the hidden `h1` has `aria-hidden="true"`. No hint line, no right slot.
+  Single-card tool pages keep their card `h1` ("Page and card").
+  - **Search mode**: while a search shows results of several pages (`body.searching`), each page's `h1` shows
+    again (24/28 px 700 `--display`, margin 20 px 0 10 px) and its count is read out; the page notes and the amber
+    reason boxes under them hide. After the search the `h1` is hidden again and the count gets `aria-hidden` back.
+- **Opening page note** (`.view > .tip.page-note`): every page opens with ONE full-width note bar, never two stacked.
+  A second note further down a page (`.foot-note`, such as "Preview in QEMU") has the same look, 16 px under what is
+  above it.
+  - **Surface and edge**: radius `--radius`, padding 14px 20px, margin 0 0 16px, the `.tip` shadow `--elev`;
+    `--panel` in light (white, so it stands out from the page), `--panel-2` in dark. A straight 3 px full-height
+    left bar (`::before`, never a curved `border-left` on a rounded corner): `--accent` = information, `--marginal`
+    (`.warn`, background `linear-gradient(var(--marginal-soft), var(--marginal-soft)), var(--panel)`) = this page
+    changes the PC. Never red (red = fault).
+  - **Icon tile** (`.note-ic`, `aria-hidden="true"`): 36 × 36 px, radius 10 px, 18 px line icon (info circle or
+    warning triangle), the size and look of `.card-icon`. Info: `--accent` on `--accent-soft` with an inset 1 px
+    `--accent-ring`; warning: `--marginal` on the amber tint over `--panel` with an inset 1 px marginal ring.
+  - **Text** (`.note-text`, `flex: 1 1 520px; min-width: 0`): one to three short lines, each its own `<p>`, 13.5/1.55
+    px. Line 1 in `--text`, the others in `--muted`, all weight 400. A line of more than one sentence puts each
+    sentence in `<span class="s">` (`display: inline-block`, separated by one normal space), so a line wraps only
+    between sentences, also at a zoom of 125-150 %. 1-3 key words (`.k`: button or section names) in `--accent`
+    (`--marginal` in a warning), weight 500; never bold white words. Links weight 500; in a warning `--text` with a
+    `--marginal` underline (never accent on amber). Professional English, no marketing text.
+  - **Right part** (`.note-end`, optional, `margin-left: auto`): ONE status label ("QEMU ready") or small `.sbtn`
+    page actions; it takes no room while it holds nothing visible (`:empty` and `:has()`). A reason why buttons are
+    grey never hides inside it: it stands in an amber `.warn-box` straight under the note.
+  - **Forced colours**: `border: 1px solid CanvasText; border-left-width: 3px` on the note (the `::before` bar
+    hides) and `border: 1px solid CanvasText` on `.note-ic`.
+- **Drive line in the top bar** (`.top-meta`, only in apps that run from a drive): "Drive M: · updated 6 Dec, 01:19"
+  (12.5 px `--muted`, `white-space: nowrap`, `:empty { display: none }`) straight left of the status pill, filled
+  only from live data (empty until both the drive and the date are known); a Help row explains it. The search box
+  has no maximum width (it fills the content column).
 - **Drive link in the side bar**: at the bottom of the side bar one 32 px quiet link with a disk line icon and
   "Drive M: · 1.34 TB free" (12.5 px), radius 9px, inset `--line-2`; it opens the start page's disk card. Only in
   apps that run from a drive (BootBay); never a chart in the side bar.
+- **Two-column rows in a card** (`.rows2`, BootBay Last update and Stick check): an icon or dot column of 36 px, the
+  label with at least 9em (`minmax(9em, 1fr)`, a long name breaks inside it) and the value at most half the row
+  (`fit-content(50%)`, mono 12 px, breaks anywhere), so a long value wraps and never runs over its label; at 920 px of content and below the value stands under its label.
 
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
