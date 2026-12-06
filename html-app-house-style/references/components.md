@@ -1187,6 +1187,23 @@ A table of captured packets on a page that teaches a real program. It follows Ta
 - Test: every row's rule name matches the capture data; every row is one line; no sideways scroll at 1100 px; the
   rule name is present in every row.
 
+## Stream text and bar chart over time (agreed 2026-12-06, GlyphGarage Wireshark W3b; the user chose "Zo bouwen" after pictures `D:\AI\tools\glyph-garage\design\gg60-pics\w3b-*.png`)
+- **Stream text** (a conversation as the program's "Follow" window shows it): a box like the Packet list wrapper
+  (1px `--line-2`, radius 10px) with a top bar (the window name and its filter, 600 12px `--text-2` on `--sunken`),
+  one block per chunk in the order it travelled, and a foot bar (the total, 400 weight). Body padding `8px 12px`, a
+  6px gap; each block radius 6px, padding `4px 10px 6px`; a word label on top (who sent it and how many bytes, 600
+  11px `--font`), then the text in `--mono` 12px/1.5, `white-space: pre-wrap`. Client and server get the program's own colours (Wireshark: client red, server
+  blue) as app-only tokens `--<app>-cli-bg/-fg` and `--<app>-srv-bg/-fg` in all three token blocks, readable in
+  light and dark (4.5:1); the word label carries the meaning, never the colour alone. Forced colours: a 1px
+  `CanvasText` border per block.
+- **Bar chart over time** (packets per interval, the program's "I/O graph"): an SVG Diagram (rules above) with one
+  bar per interval, `--accent-soft` fill and a 1px `--accent` stroke; the part of a bar that is trouble drawn over it
+  in `--marginal` (amber), with a legend of small squares and words under the chart; axis marks in seconds. A step
+  picture (Animations, kind 2) walks it: the whole, the gap or peak explained with a dashed line and a short label,
+  then the trouble. Values only from the program's own output (TShark `-z io,stat`), never drawn by hand.
+- Severity tables (the program's "Expert Information") use plain Tables with Status labels (info, warn, bad) in the
+  first column; Help draws its label rows from the same icon map as the page.
+
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
   `--line-2` box, radius 10px, padding 16px, muted 13px centred text. Say what will be there and how to get it (with
