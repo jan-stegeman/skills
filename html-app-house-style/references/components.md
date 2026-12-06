@@ -1207,6 +1207,14 @@ A table of captured packets on a page that teaches a real program. It follows Ta
   then the trouble. Values only from the program's own output (TShark `-z io,stat`), never drawn by hand.
 - Severity tables (the program's "Expert Information") use plain Tables with Status labels (info, warn, bad) in the
   first column; Help draws its label rows from the same icon map as the page.
+- **Command output** (what a command printed; GlyphGarage Wireshark W4, 2026-12-06, the same box as Stream text): the
+  command first as a self-copying `button.kb` chip, then the box with the top bar "What it printed on our test
+  computer" and a body (`display: block; overflow-x: auto`) with `<pre>` in `--mono` 12px/1.5, `white-space: pre`
+  (columns stay as the program wrote them; a wide output scrolls inside the box, never the page). The program's
+  messages (stderr) follow in a second `pre.msg` in `--text-2`, 6px apart. A command that shows the result (`capinfos`,
+  `ls`, `cat`) gets its own chip and box under it ("Then … shows the result:"). A command that prints nothing says so
+  in one sentence instead of an empty box. Every output is exactly what the command printed on the test computer
+  (a script runs the list and a test compares it); only progress lines may be dropped, and the README says which.
 
 ## Page grid, page heading and the drive link (agreed 2026-12-06, BootBay redesign "2+ · Quiet + depth")
 The user chose look 2+ after a mock with three looks and two independent reviews, and said yes to these rules for
