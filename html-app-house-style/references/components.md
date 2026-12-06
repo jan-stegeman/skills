@@ -23,7 +23,8 @@ Reference: GlyphGarage `web/app.html` (Alt codes and ASCII table). Use these in 
   chats.
 
 ## Steps ("how to")
-- Equal boxes in one row: `display: grid; grid-template-columns: repeat(N, minmax(0, 1fr)); gap: 10px`.
+- Equal boxes in one row: `display: grid; grid-template-columns: repeat(N, minmax(0, 1fr)); gap: 16px` (16 px since
+  2026-12-06, the same gap as the page grid; BootBay redesign, the user's OK).
 - Each box `--panel-2` + `--elev`, radius 10px, padding `10px 12px 10px 42px`; the number in a 20px accent circle,
   `position: absolute; left: 12px; top: 10px`. Never a wrapping flex row (uneven steps look homemade).
 - A sub line under the step name gets at most 2 lines (`-webkit-line-clamp: 2`, `text-wrap: balance`, no single word
@@ -974,7 +975,10 @@ after before/after pictures (`D:\AI\tools\Ventoy2TB\design\gui-review\2026-12-04
     (variant B, the user's choice). A disabled button stays grey in every state. A secondary action that is clear
     from its icon (Show in folder) is a 30 px icon-only button with `aria-label` and `title`.
   - A long technical line (a file path) stays on one line with an ellipsis and the full text as `title`.
-  - Narrow windows (below 1240 px): the buttons move under the text (`grid-column: 2; justify-content: flex-start`).
+  - The buttons stay at the right of the row while the description can wrap beside them (13/18 px, never cut off).
+    Only when the content column itself is 640 px or less (a container query on `main`, not the window width) they
+    move under the text (`grid-column: 2; justify-content: flex-start`). Changed 2026-12-06 (BootBay redesign, the
+    user's OK): the old "below 1240 px window" rule made every row twice as tall at 1100 px with room to spare.
   - A reason that holds for the whole page (a missing helper, a missing program) is said once at the top; the
     disabled buttons point to it with `aria-describedby`. A row's own why line is only for that row's own reason.
 - **Numbers at the top of a start page** (stat boxes): a grid `repeat(4, minmax(0, 1fr))`, gap 12px; each box
@@ -1048,8 +1052,8 @@ Picture: `D:\AI\tools\Ventoy2TB\design\proposals\2026-12-04\mock-winutils.html` 
 ## Cards in columns and text tabs in a card (agreed 2026-12-05, BootBay Bookmarks; the user approved the picture)
 Pictures: `D:\AI\tools\Ventoy2TB\design\proposals\2026-12-05\bm-dark-1600.png` and `bm-light-1100.png`.
 - **Cards in columns** (many cards of very different heights, such as link lists; never for cards that should line
-  up in rows, which stay a grid like App cards): CSS columns `columns: 4 300px; column-gap: 12px` (4 at 1600 px, fewer
-  as the window narrows; 2 at 1100 px), each card `break-inside: avoid`, `margin: 0 0 12px`, `--panel-2`, `--elev`,
+  up in rows, which stay a grid like App cards): CSS columns `columns: 4 300px; column-gap: 16px` (4 at 1600 px, fewer
+  as the window narrows; 2 at 1100 px; 16 px since 2026-12-06), each card `break-inside: avoid`, `margin: 0 0 16px`, `--panel-2`, `--elev`,
   radius 12px, padding `14px 16px 12px`, its name as an `h2` 650 15px `--display` (`overflow-wrap: anywhere`). The
   cards read down the first column, then the next: only for cards that do not depend on each other's order. A card
   shows its first 10 items, then a `.sbtn small` "Show N more"; after it the focus goes to the first new item.
@@ -1203,6 +1207,20 @@ A table of captured packets on a page that teaches a real program. It follows Ta
   then the trouble. Values only from the program's own output (TShark `-z io,stat`), never drawn by hand.
 - Severity tables (the program's "Expert Information") use plain Tables with Status labels (info, warn, bad) in the
   first column; Help draws its label rows from the same icon map as the page.
+
+## Page grid, page heading and the drive link (agreed 2026-12-06, BootBay redesign "2+ · Quiet + depth")
+The user chose look 2+ after a mock with three looks and two independent reviews, and said yes to these rules for
+every app (`D:\AI\tools\Ventoy2TB\design\redesign-2026-12-06\claude\proposal.md`, mock `mock2.html?c=4`).
+- **12-column page grid**: the content column is a CSS container (`main { container-type: inline-size }`); cards sit
+  in `.g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px }` with spans 12, 8 + 4,
+  6 + 6 or 4 + 4 + 4. Column changes use container queries on the content width (not the window): 8 + 4 becomes
+  7 + 5 at 1000 px and 12 at 780 px; 6 + 6 becomes 12 at 780 px. Gap 16 px also between stacked cards.
+- **Page heading**: `h1` 22/28 px 650 `--display` with its count badge, one 13 px `--muted` hint line under it, and
+  an optional right slot (`margin-left: auto`) for ONE page action (`.sbtn` 32 px, "Check for app updates") or ONE
+  status label ("QEMU ready"). Never a second filled button there; the heading has the same height on every page.
+- **Drive link in the side bar**: at the bottom of the side bar one 32 px quiet link with a disk line icon and
+  "Drive M: · 1.34 TB free" (12.5 px), radius 9px, inset `--line-2`; it opens the start page's disk card. Only in
+  apps that run from a drive (BootBay); never a chart in the side bar.
 
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
