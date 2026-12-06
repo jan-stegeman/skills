@@ -502,6 +502,9 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   looks the same as on a card. TensorTailor keeps each chip's fill in `--chip-fill` and has one rule
   `.row[aria-selected="true"] .chip:not(.lms)` for it, with the test `tools/test-row-chips.json`. A script cannot see
   whether a label sits inside a tinted item, so this is point 12 of `review-checklist.md`, not a check.
+  Small grey glyphs on such a row (a favourite star, a ↗ link) have no fill of their own: `--faint` falls to about
+  4.0:1 there in light and dark, so inside the tinted item they use `--muted` (TensorTailor: 4.8:1 light, 5.4:1
+  dark; test `tools/test-contrast-row.json`, measured 2026-12-06).
   - neutral fact (`.tag.plain`, agreed 2026-12-04, BootBay GUI review): a fact that is neither good nor bad, such as
     "Read-only" or "No administrator rights". `--text-2` on `--sunken` with a 1px inset `--line-2` ring (no status
     colour: "read-only" is not a success). Icon: eye `M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z` plus circle
