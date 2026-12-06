@@ -1081,6 +1081,11 @@ Pictures: `D:\AI\tools\glyph-garage\design\pictures\gg53-tabbar-*.png` and `gg53
   `4px 0`, gap `4px 18px`, a wrapping row; the chosen topic `--text` with a 2px `--accent` line under it. Both rows
   keep their choice (`sessionStorage`); a link to a topic opens its group first. Never more than about 7 topics in a
   group; a group with one topic shows no second row.
+- **A group row that does not fit** (agreed 2026-12-06, GlyphGarage GG 61, the user chose "A · two lines,
+  left-aligned" after a live comparison `D:\AI\tools\glyph-garage\design\gg61-groups\index.html`): the group row
+  wraps to a second line inside its Toolbar frame, left-aligned, never a sideways scroll:
+  `.nbg-grps { flex-wrap: wrap; overflow-x: visible; width: fit-content; }`. At 1600 px it stays one line; the page
+  test checks at 1100 px that every group tab is fully visible.
 - **ARIA of the two levels** (agreed 2026-12-05, GlyphGarage GG 56, the user's choice after pictures; no visual
   change): each group is one `role="tabpanel"` (`aria-labelledby` its group tab) that holds the group's topic row and
   its topic panes, and the group tab's `aria-controls` points to it; each topic pane is a `role="tabpanel"` of its

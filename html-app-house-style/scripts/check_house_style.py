@@ -226,6 +226,9 @@ def faint_diagram_outlines(css):
 # tab" (one row of tabs) or "On this topic" (groups with topics), and its visible label says the same with a colon.
 JUMP_NAV = re.compile(r"<nav\b([^>]*)>\s*<span\b[^>]*>([^<]*)</span>", re.I)
 JUMP_LABEL = re.compile(r"""\baria-label\s*=\s*["'](On this [^"']*)["']""", re.I)
+# A group row of two-level tabs (class nbg-grps in the markup) and the wrap rule it needs (GG 61).
+GROUP_ROW = re.compile(r"""class\s*=\s*["'][^"']*\bnbg-grps\b""", re.I)
+GROUP_WRAP = re.compile(r"flex-wrap\s*:\s*wrap\b", re.I)
 
 
 def jump_label_faults(text):
@@ -319,6 +322,11 @@ def check(path, ref):
         jumps = jump_label_faults(page_text)
         if jumps:
             notes.append(f"WARNING: a jump bar label ({jumps}x) that is not \"On this tab:\" (one row of tabs) or \"On this topic:\" (groups with topics), or whose visible label differs from its aria-label (components.md, Two-level tabs)")
+        # components.md "A group row that does not fit" (new 2026-12-06, GlyphGarage GG 61): a group row wraps, never
+        # scrolls sideways. A warning first (ship-check rule 5).
+        if GROUP_ROW.search(COMMENT.sub("", page_text)) and not any(
+                re.search(r"\.nbg-grps\b", sel) and GROUP_WRAP.search(body) for sel, body in CSS_RULE.findall(text)):
+            notes.append("WARNING: a group row (.nbg-grps) without a CSS rule .nbg-grps { flex-wrap: wrap }: a row that does not fit must wrap to a second line, not scroll sideways (components.md, Two-level tabs)")
     faint = faint_diagram_outlines(text)
     if faint:
         # A warning first (ship-check rule 5), like the other Diagrams checks.

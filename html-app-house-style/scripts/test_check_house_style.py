@@ -123,6 +123,10 @@ WARNING_CASES = [
      page() + '<nav class="nbg-jump" aria-label="On this tab"><span class="t">On this tab:</span><button>A</button></nav>'
               '<script>const j = `<nav class="nbg-jump" aria-label="On this topic"><span class="t">On this topic:</span>${x}</nav>`;</script>'
               '<nav aria-label="Main"><span>Menu</span></nav><!-- <nav aria-label="On this page"><span>On this page:</span></nav> -->', 0, False),
+    # components.md "A group row that does not fit" (new 2026-12-06, GG 61, a warning first): the row wraps
+    ("group row with its wrap rule: no warning",
+     page(css=CSS + "\n.nbg-grps { flex-wrap: wrap; overflow-x: visible; width: fit-content; }")
+     + '<div class="seg nbg-tabs nbg-grps" role="tablist"><button role="tab">1 Start</button></div>', 0, False),
 ]
 
 # (name, page, expected exit code, text the output must contain): the contrast rule itself, not only the token match.
@@ -175,6 +179,11 @@ OUTPUT_CASES = [
               "<NAV ARIA-LABEL='On this topic'><span class='t'>On this tab:</span></NAV>"
               '<nav aria-label="On this tab"> <span class="t">On this tab</span></nav>', 0,
      'WARNING: a jump bar label (3x)'),
+    # components.md "A group row that does not fit" (GG 61): a group row whose CSS does not let it wrap
+    ("group row without a wrap rule: warning",
+     page(css=CSS + "\n.nbg-tabs { flex-wrap: nowrap; overflow-x: auto; }")
+     + '<div class="seg nbg-tabs nbg-grps" role="tablist"><button role="tab">1 Start</button></div>', 0,
+     "WARNING: a group row (.nbg-grps) without a CSS rule .nbg-grps { flex-wrap: wrap }"),
     # components.md "Narrow window and zoom" (PromptPrism V4-1): a body min-width without a scrollbar on html
     ("body min-width without html overflow-x: warning", page(css=CSS + "\nbody { display: flex; overflow: hidden; min-width: 960px; }"), 0,
      "WARNING: body has a min-width but html has no overflow-x: auto"),
