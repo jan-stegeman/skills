@@ -1274,9 +1274,20 @@ three styles side by side on one page ("precies goed"; build plan
 - **Drive link in the side bar**: at the bottom of the side bar one 32 px quiet link with a disk line icon and
   "Drive M: · 1.34 TB free" (12.5 px), radius 9px, inset `--line-2`; it opens the start page's disk card. Only in
   apps that run from a drive (BootBay); never a chart in the side bar.
-- **Two-column rows in a card** (`.rows2`, BootBay Last update and Stick check): an icon or dot column of 36 px, the
+- **Two-column rows in a card** (`.rows2`, BootBay USB stick check): an icon or dot column of 36 px, the
   label with at least 9em (`minmax(9em, 1fr)`, a long name breaks inside it) and the value at most half the row
   (`fit-content(50%)`, mono 12 px, breaks anywhere), so a long value wraps and never runs over its label; at 920 px of content and below the value stands under its label.
+- **Card parts** (agreed 2026-12-06, BootBay 20 "USB stick check"; the user chose one card after three variants and
+  approved the pictures `D:\AI\tools\Ventoy2TB\design\updates-2026-12-06\tile\usb-dark-1600.png` and
+  `usb-light-1100.png`): ONE full-width card (span 12) for one subject that has 2-3 sides (BootBay: files intact, new
+  versions online, last copy), instead of separate small cards that look like different subjects. The card head says
+  the subject as a question or short line; each part is a `role="group"` with `aria-labelledby` its own `h3`
+  (650 14px `--display`), a 12.5 px `--muted` line under it, and at most ONE `.sbtn` on the right of its head
+  (`.part-head`: flex, padding `14px 20px 4px`, min-height 58 px); under it the part's `.rows2`. Parts stand side by
+  side (`.parts`: grid `repeat(3, minmax(0, 1fr))`) with a 1 px `--line` between them, and under each other with a
+  1 px `--line` above each next part when the content column is 1180 px or less (container query; narrower parts squeeze the label and value of `.rows2`). Never for parts
+  that are not about the same subject; never a part without a heading. Reference: BootBay `src/start.template.html`
+  (`.parts`, `.part`, `renderCheck()`, `renderNew()`, `renderUpdate()`); UI check `tests/ui-checks.js` (`home`).
 
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
