@@ -1241,8 +1241,9 @@ three styles side by side on one page ("precies goed"; build plan
   (`tabindex="-1"`). A count badge next to the hidden `h1` has `aria-hidden="true"`. No hint line, no right slot.
   Single-card tool pages keep their card `h1` ("Page and card").
   - **Search mode**: while a search shows results of several pages (`body.searching`), each page's `h1` shows
-    again (24/28 px 700 `--display`, margin 20 px 0 10 px) and its count is read out; the page notes and the amber
-    reason boxes under them hide. After the search the `h1` is hidden again and the count gets `aria-hidden` back.
+    again (24/28 px 700 `--display`, margin 20 px 0 10 px) and its count is read out; the page notes and their own
+    reason boxes (`.note-why`) hide. A box that says why buttons in the results are grey (needs the helper, a missing
+    program) stays, so the grey buttons keep their reason. After the search the `h1` is hidden again and the count gets `aria-hidden` back.
 - **Opening page note** (`.view > .tip.page-note`): every page opens with ONE full-width note bar, never two stacked.
   A second note further down a page (`.foot-note`, such as "Preview in QEMU") has the same look, 16 px under what is
   above it.
@@ -1257,7 +1258,8 @@ three styles side by side on one page ("precies goed"; build plan
   - **Text** (`.note-text`, `flex: 1 1 520px; min-width: 0`): one to three short lines, each its own `<p>`, 13.5/1.55
     px. Line 1 in `--text`, the others in `--muted`, all weight 400. A line of more than one sentence puts each
     sentence in `<span class="s">` (`display: inline-block`, separated by one normal space), so a line wraps only
-    between sentences, also at a zoom of 125-150 %. 1-3 key words (`.k`: button or section names) in `--accent`
+    between sentences, also at a zoom of 125-150 %. A short question and its answer may share one group ("Frozen at
+    a logo? Use Slow test instead."), but a line of more sentences is never one single group. 1-3 key words (`.k`: button or section names) in `--accent`
     (`--marginal` in a warning), weight 500; never bold white words. Links weight 500; in a warning `--text` with a
     `--marginal` underline (never accent on amber). Professional English, no marketing text.
   - **Right part** (`.note-end`, optional, `margin-left: auto`): ONE status label ("QEMU ready") or small `.sbtn`
