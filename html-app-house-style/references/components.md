@@ -1115,6 +1115,32 @@ Pictures: `D:\AI\tools\glyph-garage\design\pictures\gg53-tabbar-*.png` and `gg53
   a word card stays inside the content and Esc returns focus; every tab controls a tabpanel labelled by it; a long
   fault preview shows two lines and hides the rest.
 
+## Words list (a glossary on a page; agreed 2026-12-08, GlyphGarage GG 76-77; the user chose "C2 + C3" and the glow "B" after pictures)
+
+- One list like a table in a scroll box (`.wl-box`: `max-height: 520px`, `overflow-y: auto`, own thin scrollbar,
+  `--panel`, radius 10px, a 1px `--line` ring, `tabindex="0"`, `role="region"` with an `aria-label` that names the
+  arrow keys). A sticky head row (11px, 600, capitals, `--faint`): Word | What it means | Topic (right-aligned).
+  Columns `230px 1fr 150px` (180px / 130px at 1240 px or less); without topics two columns.
+- A row: the word 650, an abbreviation's full name under it (`.wl-full`, 12.5px, 500, `--muted`), as its source
+  writes it; a word that holds an abbreviation shows "MAC: Media Access Control". The sentence never repeats the full
+  name. The topic link at the right. Rows A to Z (`localeCompare`), a 1px `--line` between rows.
+- A letter bar above the box (`.wl-abc`, buttons 30px high, radius 8px, `--panel-2`): A to Z (plus "#" for a word
+  that starts with a digit); a letter without a shown word is off (no border, `--faint`). A letter scrolls the box so
+  its first word sits right under the head, and selects it. The page's filter hides rows; the letters follow it.
+- The selected row glows: 8px of room at both sides (`margin: 0 -8px; padding: 9px 8px`), radius 8px only on the
+  selected row, `background: var(--accent-soft)` and `box-shadow: inset 0 0 0 1px var(--accent-ring), inset 0 0 16px
+  var(--accent-soft)`, no outline; the lines above and below it hidden. Hover: `--panel-2`. Forced colours: a 2px
+  `Highlight` outline at -2px. A search jump to a word gets the same look.
+- Keys: `↑` / `↓` move the selection to the shown row above or below (rows the filter hid are skipped; at either end
+  it stays), `Home` / `End` to the first / last; from the box itself `↓` selects the first row in view. The box
+  scrolls only as far as needed (set `scrollTop`; never `scrollIntoView`, it also scrolls the window). Modifier keys,
+  PageUp / PageDown and Tab keep their own work.
+- **More** after a sentence (`.wl-more`, 22px, `--panel-2`, accent text; pressed: `--accent-soft` with the ring) opens
+  one small card of extra values in the word card's look; ×, Esc, a click outside or scrolling the box closes it and
+  focus goes back.
+- Test: the letter jump lands under the head; every arrow key case (Down from the box, both ends, Home / End, with a
+  filter); the glow's colours, radius and side room; forced colours; More opens and Esc closes.
+
 ## Diagrams (explaining pictures in SVG; agreed 2026-12-05, GlyphGarage Network basics, after the user's preview)
 Pictures that explain how something works (a network, a cable, a boot order), drawn by the app's own code as inline
 SVG; no picture files, no drawing library. Source: GlyphGarage `nbgFig()` and the CSS block `svg.nbg`.
