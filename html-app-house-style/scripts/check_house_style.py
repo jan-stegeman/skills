@@ -249,6 +249,8 @@ PAGE_RULES = [
     (re.compile(r'class="[^"]*\bbrand-sub\b'), 'no version line under the name (class "brand-sub"; section 4)'),
     (re.compile(r"dev build"), 'no "dev build" text: without a release version the page shows "dev build <commit>" (section 6)'),
     (re.compile(r"About and licences"), 'no "About and licences" item in the Tools menu (section 4)'),
+    (re.compile(r"""<html\b[^>]*\bdata-theme=["']dark["']""", re.I),
+     'the page does not open dark: <html> needs data-theme="dark" in the markup (section 4, owner 2026-12-08)'),
 ]
 README_HEADING = re.compile(r"^#{1,6}[ \t]+.*(which version do i have|how to check your version)", re.I | re.M)
 

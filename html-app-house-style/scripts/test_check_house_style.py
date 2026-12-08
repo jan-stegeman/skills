@@ -22,15 +22,22 @@ BAR = ('<div class="brand-name">App</div><div class="brand-sub" id="ver"></div>'
        "<script>const BUILD = /*INFO*/;ver.textContent = BUILD.version || ('dev build ' + BUILD.commit);</script>")
 
 
-def page(css=CSS, light=LIGHT, dark=DARK, chosen=DARK, media=True, bar=BAR, info=INFO):
+# Every app opens dark until the user chooses light (owner, 2026-12-08): data-theme="dark" on <html> in the markup.
+HTML = '<!doctype html><html lang="en-GB" data-theme="dark">'
+
+
+def page(css=CSS, light=LIGHT, dark=DARK, chosen=DARK, media=True, bar=BAR, info=INFO, html=HTML):
     auto = f':root:not([data-theme="light"]) {{ {dark} }}'
     auto = f"@media (prefers-color-scheme: dark) {{ {auto} }}" if media else auto
     style = f'<style>{css}\n:root {{ {light} }}\n{auto}\n:root[data-theme="dark"] {{ {chosen} }}</style>'
-    return style + bar.replace("/*INFO*/", info)
+    return html + style + bar.replace("/*INFO*/", info)
 
 
 CASES = [
     ("teal page follows the house style", page(), 0),
+    ("page that follows Windows instead of opening dark", page(html='<!doctype html><html lang="en-GB">'), 1),
+    ("page that opens light", page(html="<!doctype html><html data-theme='light' lang='en'>"), 1),
+    ("data-theme dark in single quotes, other attributes first", page(html="<html lang='en-GB' class='x' data-theme='dark'>"), 0),
     ("3-digit hex, 0.09 and .090 are the same", page(css=CSS.replace("--panel: #ffffff;", "--panel: #FFF;")
                                                      .replace("rgba(16, 24, 40, .09)", "rgba(16, 24, 40, 0.090)")), 0),
     ("last value without a semicolon", page(css=CSS.replace("--data: #6b7789;\n}\n}", "--data: #6b7789\n}\n}")), 0),

@@ -45,9 +45,8 @@ icon differ. TensorTailor (`D:\AI\tools\llmfit-studio`) is the reference (user, 
   that menu. Contrast themes: components.md.
 - App text is natural British English (owner, 2026-11-21): colour, analyse, the noun "licence"; "license" only as a
   verb or in a name such as "MIT License". Code names never change.
-- Theme: follows Windows (`prefers-color-scheme`) until the user chooses "Light or dark"; the choice goes in
-  `localStorage` under `<prefix>-theme` (see apps.md) as `data-theme` on `<html>`. Wrap storage in try/catch
-  (`safeGet`/`safeSet`).
+- Theme: opens dark (owner, 2026-12-08): `<html data-theme="dark">` in the markup; a saved "Light or dark" choice
+  (`localStorage` `<prefix>-theme`, apps.md) replaces it. Storage in try/catch (`safeGet`/`safeSet`).
 
 ## 5. Accent Colour per App
 - Each app has its own accent (`--accent`, `--accent-2`, `--accent-soft`, `--accent-text`, `--accent-ring`) in all three
