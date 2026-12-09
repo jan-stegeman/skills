@@ -1141,6 +1141,26 @@ Pictures: `D:\AI\tools\glyph-garage\design\pictures\gg53-tabbar-*.png` and `gg53
 - Test: the letter jump lands under the head; every arrow key case (Down from the box, both ends, Home / End, with a
   filter); the glow's colours, radius and side room; forced colours; More opens and Esc closes.
 
+## Cards in a scroll box (a long card page kept short; agreed 2026-12-09, GlyphGarage Run commands, the user chose "D" after pictures `D:\AI\tools\glyph-garage\design\gg87\a12-*.png`)
+
+- Every card shows its longer explanation always (no "More"), under the short line: `.dsc2`, 13px, line height
+  1.45, `--muted`, 6px above it. The table view shows the same line in its description cell.
+- All cards of the view sit in ONE scroll box (`.cmd-box`: `max-height: 600px`, `overflow-y: auto`, `--panel`, radius
+  10px, a 1px `--line` ring as an inset shadow, `padding: 0 14px 14px`, thin scrollbar, `tabindex="0"`,
+  `role="region"` with an `aria-label` that names the arrow keys and Page Up / Page Down; focus ring 2px accent at
+  2px). The table view gets its own box. The group heading sticks at the top of the box (`position: sticky; top: 0`,
+  `--panel` behind it); a table head row sticks the same way. "Good to know" stays under the box.
+- The group chips above the box JUMP instead of filtering (`data-jump`, the filter code skips them): a chip scrolls the
+  shown box so that group's heading sits at the top (set `scrollTop`; never `scrollIntoView`, it also scrolls the
+  window). The chip of the group at the top of the box is marked (`aria-current="true"`: `--accent` background,
+  `--accent-text`), also while you scroll. The page's filter word still hides cards; a chip whose group has no shown
+  card is off (`disabled`, opacity .45), and a new filter word puts the box back at the top. The menu entry opens the
+  page with the box at the top; a link to one card (`#tool:key`) shows it inside the box.
+- Forced colours: a 1px `CanvasText` border on the box, a 2px `Highlight` outline on the marked chip.
+- Test: every card has the longer line and it differs from the short one; the box height; each chip lands its group
+  at the top and is marked while the page itself does not scroll; no card is filtered by a chip; filter → top and the
+  right chips off; a card link and the menu entry.
+
 ## Diagrams (explaining pictures in SVG; agreed 2026-12-05, GlyphGarage Network basics, after the user's preview)
 Pictures that explain how something works (a network, a cable, a boot order), drawn by the app's own code as inline
 SVG; no picture files, no drawing library. Source: GlyphGarage `nbgFig()` and the CSS block `svg.nbg`.
