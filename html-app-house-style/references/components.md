@@ -888,6 +888,17 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   the narrow width every box is open and the toggle is inert (no ▸, not a button in the tab order); crossing the
   width (a `matchMedia` change) redraws. Contrast themes: the toggle gets the normal focus outline. Reference:
   PromptPrism `web/app.html` (`ttFold`, `ttFoldNow()`).
+- Folding cards (agreed 2026-12-10, BootBay 24, Start page "USB stick check" and "Sync with Umbrel"; the user gave
+  the OK after seeing it): a big card on a busy page that the user may fold away at any width. Its `h2` holds one
+  toggle button `.fold-btn` (no frame, `font: inherit`, the card title's look) with a mark `.fold-mark` before the
+  name (`--muted`, 15px, 18px wide; ▾ open, ▸ folded, drawn by CSS from `aria-expanded`), plus `aria-expanded` and
+  `aria-controls` (the card's body). NOT a `details`: the card head keeps its icon, its small line and its end
+  slot (buttons such as "Check now" stay clickable while folded). Folded = a class `folded` on the card that hides
+  every `.fold-body` and drops the head's bottom line; never `hidden`. Every card starts open; the user's own
+  clicks are remembered per card (`data-fold="usb"`, …) in one localStorage key (`<prefix>-card-folds`, a list of
+  folded keys, try/catch). Focus ring: 2px `--accent`, offset 3px. Use it only for a card a user returns to now and
+  then, never for the main content of a view. Reference: BootBay `src/start.template.html` (`.fold-btn`,
+  `[data-fold]`, `setFold()`, `bb-card-folds`).
 
 ## Name parts (agreed 2026-12-02, TensorTailor Help "Reading a model file name"; the user chose it after pictures)
 - Explains a code or name made of parts (a file name, a version string): one panel `.nameparts` (`--panel-2` +
