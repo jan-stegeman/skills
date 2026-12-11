@@ -12,6 +12,8 @@ Checks:
      are not no-reply. UTF-8 and UTF-16 text is read; other files with zero bytes count as binary (not scanned).
      The private list is a text file on this PC only, never in git: one word or text per line, # for a comment.
      Place: --private-list, else $PUBLIC_READY_PRIVATE_LIST, else ~/.config/public-ready/private.txt.
+     A word of 5 characters or less counts only on its own, never inside a longer run of letters and digits: a
+     short word fell inside base64 text by chance (BootBay Start.html, 2026-12-11). A longer word counts anywhere.
   3. Work notes (PROGRESS.md, research/, design/) are ignored by git and never were in git.
   4. The public files are there (README with a "no warranty" line, LICENSE, SECURITY, CONTRIBUTING, ACCESSIBILITY,
      THIRD-PARTY-NOTICES, CHANGELOG, .gitattributes, the pull request template and the issue form settings), and
@@ -107,7 +109,9 @@ def load_private(path_arg: str | None) -> tuple[list[str], str]:
 
 class Scanner:
     def __init__(self, private: list[str], allow: list[re.Pattern]):
-        self.private = [re.compile(re.escape(w), re.I) for w in private]
+        # a short word (5 characters or less) only on its own: inside base64 or a long code it is chance
+        self.private = [re.compile(re.escape(w) if len(w) > 5 else r"(?<![A-Za-z0-9])" + re.escape(w) + r"(?![A-Za-z0-9])", re.I)
+                        for w in private]
         self.allow = allow
         self.problems: set[str] = set()
 

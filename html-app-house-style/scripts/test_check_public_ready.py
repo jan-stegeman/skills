@@ -268,6 +268,14 @@ def main() -> int:
             passed += 1
         else:
             failed.append(f"a 4-character private word is printed in full or not found: exit {code}\n{out}")
+        # 2026-12-11 (BootBay): a short word inside base64 is chance, not private text; on its own it still fails
+        r = new_repo(tmp, "fourchar-base64")
+        write(r, {"p.html": "<img src=\"data:image/png;base64,iVBORw0KGgoAAQZXYAAAANSUhEUg\">\n"})
+        commit(r)
+        case("a short private word inside base64 is not a hit", r, True, "", private=four)
+        write(r, {"p.html": "<p>by QZXY.</p>\n"})
+        commit(r)
+        case("a short private word on its own still fails (also in history)", r, False, "private text in p.html", private=four)
 
         built = tmp / "page.html"
         built.write_text(f"<p>mail {BAD_MAIL}</p>", encoding="utf-8")
