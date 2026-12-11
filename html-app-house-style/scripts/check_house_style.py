@@ -22,7 +22,8 @@ Warnings (exit code stays 0): no general [hidden] rule; a .cmd code rule that do
 contrast block (@media (forced-colors: active)) that misses or changes a shared rule (only for an app that has taken
 the block over: at least half of its rules); a waiting line (.ai-busy) that is a live region (aria-live polite or
 assertive, role status, alert or log, or an <output>); a body with a min-width while html has no overflow-x: auto;
-a pressed segment button (.seg [aria-pressed=true]) with a solid --accent fill.
+a pressed segment button (.seg [aria-pressed=true]) with a solid --accent fill; a hidden page heading (h1 with
+tabindex -1) next to a .page-note without a focus ring on that note (h1:focus-visible ... .page-note { outline }).
 Exit code 0 = follows the house style, 1 = faults found (listed), 2 = cannot read a file.
 Only the Python standard library is used.
 """
@@ -166,6 +167,54 @@ OVERFLOW_X = re.compile(r"(^|[;\s{])(overflow-x\s*:\s*|overflow\s*:\s*)(auto|scr
 # A segment group: .seg, and GlyphGarage's Deg / Rad / Grad (.ca-ang). shortcut: other group classes are not known.
 SEG_PRESSED = re.compile(r"\.(seg|ca-ang)(?![\w-])[^,]*?(?<!:not\()\[\s*aria-pressed\s*=\s*[\"']?true")
 SOLID_ACCENT = re.compile(r"(^|[;\s{])background(-color)?\s*:\s*var\(\s*--accent\s*[,)]")
+# components.md "Focus ring on the page note". A hidden page heading that takes the focus: an h1 in the markup with
+# tabindex="-1" and a visually-hidden class (sr-only, visually-hidden), or an h1 that script finds and gives
+# tabindex -1 on the same line (BootBay: $('[data-view="x"] h1'); if (h) { h.tabIndex = -1; ...).
+# shortcut: a heading hidden by another class, or found on an earlier line than its tabindex, is not seen; a visible
+# h1 with tabindex -1 (BootBay's search title) does not count.
+H1_HIDDEN_CLASS = re.compile(r"""(^|\s)class\s*=\s*["'][^"']*\b(sr-only|visually-hidden)\b""")
+H1_TABINDEX_ATTR = re.compile(r"""(^|\s)tabindex\s*=\s*["']?-1(?!\d)""")
+H1_FOCUS_SCRIPT = re.compile(r"""[\s'"(\]]h1['")\]][^\n]{0,80}(\.tabIndex\s*=\s*-1(?!\d)|setAttribute\(\s*["']tabindex["']\s*,\s*["']?-1(?!\d))""")
+# The ring rule: h1:focus-visible inside the selector, and the selector ends at the page note itself.
+RING_SELECTOR = re.compile(r"h1:focus-visible.*\.page-note(?![\w-])[^\s>+~,]*$")
+PAGE_NOTE = re.compile(r"\.page-note(?![\w-])")
+
+
+def split_selectors(sel):
+    """A selector list split at its top-level commas (a comma inside :has() or :is() does not split)."""
+    out, depth, start = [], 0, 0
+    for i, ch in enumerate(sel):
+        depth += ch == "("
+        depth -= ch == ")"
+        if ch == "," and depth == 0:
+            out.append(sel[start:i].strip())
+            start = i + 1
+    return out + [sel[start:].strip()]
+
+
+def draws_ring(body):
+    """True when the declarations draw a visible outline: the outline shorthand, or outline-style plus outline-width,
+    with no none / hidden / transparent and no zero width."""
+    decl = {k.strip().lower(): v.strip().lower() for k, v in (d.split(":", 1) for d in body.split(";") if ":" in d)}
+    value = decl.get("outline") or " ".join(decl.get(k, "") for k in ("outline-style", "outline-width", "outline-color"))
+    if not value.strip() or re.search(r"\b(none|hidden|transparent)\b", value):
+        return False
+    if "outline" not in decl and not decl.get("outline-style"):
+        return False
+    return not re.search(r"(^|\s)0(\.0*)?(px|em|rem)?(\s|$)", value)
+
+
+def page_note_ring_missing(css, page):
+    """components.md "Focus ring on the page note": a page with a hidden focusable h1 and a .page-note needs a
+    top-level rule that gives the page note an outline while the h1 has :focus-visible."""
+    markup = COMMENT.sub("", page)
+    hidden_h1 = any(name.lower() == "h1" and H1_TABINDEX_ATTR.search(attrs) and H1_HIDDEN_CLASS.search(attrs)
+                    for name, attrs in TAG.findall(markup)) or bool(H1_FOCUS_SCRIPT.search(markup))
+    css = CSS_COMMENT.sub("", css)
+    if not hidden_h1 or not any(PAGE_NOTE.search(sel) for sel, _ in CSS_RULE.findall(css)):
+        return False
+    return not any(RING_SELECTOR.search(s) and draws_ring(body)
+                   for sel, body in top_rules(css) for s in split_selectors(sel))
 # Start tags (a ">" inside a quoted value does not end one) and their attributes, outside HTML comments; tags inside
 # script template strings count too, as apps build boxes that way (components.md, AI advice in tools).
 COMMENT = re.compile(r"<!--.*?-->", re.S)
@@ -306,6 +355,7 @@ def check(path, ref):
     text = css_text(path)
     app = blocks(text)
     faults, notes = [], []
+    page_text = ""  # the whole page (markup and script); text holds only its CSS
     if path.suffix.lower() in (".html", ".htm"):
         page_text = path.read_text(encoding="utf-8")
         faults, notes = check_page(path, page_text)
@@ -354,6 +404,11 @@ def check(path, ref):
     solid = sum(1 for sels, body in split(CSS_RULE.findall(text)) if any(SEG_PRESSED.search(s) for s in sels) and SOLID_ACCENT.search(body))
     if solid:
         notes.append(f"WARNING: a pressed segment button (.seg or .ca-ang [aria-pressed=true]) with a solid --accent fill ({solid}x): use --accent-soft, --accent text and an inset --accent-ring (components.md, Toolbar, Segment buttons)")
+    # components.md "No visible page heading" › "Focus ring on the page note" (new 2026-12-11, LensLoom 29, the user's
+    # choice B): a hidden h1 that takes the focus cannot show a ring, so the page note does while it has the focus.
+    # A warning first (ship-check rule 5).
+    if page_note_ring_missing(text, page_text):
+        notes.append("WARNING: a hidden page heading takes the focus, but no rule gives the page note a focus ring while it has it: add .view:has(> h1:focus-visible) > .page-note { outline: 2px solid var(--accent); outline-offset: 2px } (components.md, No visible page heading, Focus ring on the page note)")
     # house-style.css "Windows contrast themes": an app that has taken over the shared contrast block carries it
     # unchanged (its own parts go in its own block). A warning, not a fault (new 2026-12-04, observe mode as above).
     # "Taken over" = at least half of the shared rules are there: an app with only its own forced-colors rules

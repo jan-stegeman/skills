@@ -1309,6 +1309,14 @@ three styles side by side on one page ("precies goed"; build plan
   so screen readers keep the page name; after a side-bar click the keyboard focus goes to that `h1`
   (`tabindex="-1"`). A count badge next to the hidden `h1` has `aria-hidden="true"`. No hint line, no right slot.
   Single-card tool pages keep their card `h1` ("Page and card").
+  - **Focus ring on the page note** (agreed 2026-12-11, LensLoom 29; the user chose "B" after A/B/C live on one page
+    `D:\AI\tools\lens-loom\design\focus-ring\index.html`; WCAG 2.4.7): the hidden `h1` cannot show its own ring, so
+    while it has the keyboard focus the page's opening note shows it:
+    `.view:has(> h1:focus-visible) > .page-note { outline: 2px solid var(--accent); outline-offset: 2px; }` (use the
+    app's own view class). The next Tab moves into the page and the ring goes away; a mouse click shows nothing
+    (`:focus-visible`). Not chosen: no ring at all (A), or the focus staying on the side-bar link with a live
+    announcement (C). `check_house_style.py` warns when a page with a hidden focusable `h1` and a `.page-note` has no
+    such rule.
   - **Search mode**: while a search shows results of several pages (`body.searching`), each page's `h1` shows
     again (24/28 px 700 `--display`, margin 20 px 0 10 px) and its count is read out; the page notes and their own
     reason boxes (`.note-why`) hide. A box that says why buttons in the results are grey (needs the helper, a missing

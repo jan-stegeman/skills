@@ -94,6 +94,22 @@ WARNING_CASES = [
     ("segment look-alikes: no warning",
      page(css=CSS + '\n.seg-w[aria-pressed=true]{background:var(--accent)}\n.seg button:not([aria-pressed="true"]){background:var(--accent)}'
                     '\n.seg button[aria-pressed="true"]{--seg-background:var(--accent)}'), 0, False),
+    # components.md "Focus ring on the page note" (new 2026-12-11, LensLoom 29, the user's choice B)
+    ("hidden h1 and page note with the focus ring: no warning",
+     page(css=CSS + "\n.page-note { padding: 14px 20px; }\n.view:has(> h1:focus-visible) > .page-note { outline: 2px solid var(--accent); outline-offset: 2px; }")
+     + '<section class="view"><h1 class="sr-only" tabindex="-1">Start</h1><div class="page-note"></div></section>', 0, False),
+    ("page note without a focusable h1: no warning",
+     page(css=CSS + "\n.page-note { padding: 14px 20px; }") + '<section class="view"><h1>Start</h1><div class="page-note"></div></section>', 0, False),
+    ("focusable h1 without a page note: no warning",
+     page() + '<section class="view"><h1 class="sr-only" tabindex="-1">Start</h1></section>', 0, False),
+    ("h1 focused from script with a good ring (longhands, comma inside :has): no warning",
+     page(css=CSS + "\n.page-note { padding: 14px 20px; }\n.pg:has(> h1:focus-visible, > h2:focus-visible) > .page-note { outline-style: solid; outline-width: 2px; outline-color: var(--accent); }")
+     + "<script>const h = $('[data-view=\"isos\"] h1'); if (h) { h.tabIndex = -1; h.focus(); }</script>", 0, False),
+    ("a visible h1 with tabindex -1 (search title) next to a page note: no warning",
+     page(css=CSS + "\n.page-note { padding: 14px 20px; }") + '<div class="page-note"></div><h1 id="searchTitle" tabindex="-1"></h1>', 0, False),
+    ("only .page-note-why, a .card-h1 and tabindex -10: no warning",
+     page(css=CSS + "\n.page-note-why { padding: 4px; }") + '<h1 class="sr-only" tabindex="-10">X</h1>'
+     + "<script>t = card.querySelector('.card-h1'); btn.tabIndex = -1;</script>", 0, False),
     ("pressed segment button with the soft accent: no warning",
      page(css=CSS + '\n.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }\n.menu .x[aria-pressed="true"] { background: var(--accent); }'), 0, False),
     # house-style.css "Windows contrast themes" (new 2026-12-04, a warning first): the app's own rules in a second
@@ -205,6 +221,22 @@ OUTPUT_CASES = [
      page(css=CSS + '\n.ca-ang button[aria-pressed="true"] { background: var(--accent); }\n.seg b[aria-pressed=true]{background:var(--accent, teal)}'), 0,
      "with a solid --accent fill (2x)"),
     ("min-width from a token: warning", page(css=CSS + "\nbody { min-width: var(--page-min); }"), 0, "WARNING: body has a min-width"),
+    ("hidden h1 in the markup, page note without a focus ring: warning",
+     page(css=CSS + "\n.page-note { padding: 14px 20px; }")
+     + '<section class="view"><h1 class="sr-only" tabindex="-1">Start</h1><div class="page-note"></div></section>', 0,
+     "WARNING: a hidden page heading takes the focus, but no rule gives the page note a focus ring"),
+    ("h1 focused from script (BootBay), the ring rule says outline none: warning",
+     page(css=CSS + '\n.page-note { padding: 14px 20px; }\nh1[tabindex="-1"]:focus { outline: none; }\n.view:has(> h1:focus-visible) > .page-note { outline: none; }')
+     + "<script>const h = $('[data-view=\"isos\"] h1'); if (h) { h.tabIndex = -1; h.focus(); }</script>", 0,
+     "WARNING: a hidden page heading takes the focus"),
+    ("tabindex set with setAttribute, ring of 0px or transparent: warning",
+     page(css=CSS + "\n.page-note { padding: 14px 20px; }\n.view:has(> h1:focus-visible) > .page-note { outline: 0px solid var(--accent); }\n.v:has(> h1:focus-visible) > .page-note { outline: 2px solid transparent; }")
+     + "<script>const h = v.querySelector(\"h1\"); h.setAttribute('tabindex', '-1'); h.focus();</script>", 0,
+     "WARNING: a hidden page heading takes the focus"),
+    ("ring on the h1 inside the note, or only inside @media: warning",
+     page(css=CSS + "\n.page-note h1:focus-visible { outline: 2px solid var(--accent); }\n@media print { .view:has(> h1:focus-visible) > .page-note { outline: 2px solid; } }")
+     + '<section class="view"><h1 class="visually-hidden" tabindex="-1">Start</h1><div class="page-note"></div></section>', 0,
+     "WARNING: a hidden page heading takes the focus"),
     ("the scrollbar rule only inside @media: warning",
      page(css=CSS + "\n@media (max-width: 1px) { html { overflow-x: auto } }\nbody { min-width: 960px }"), 0, "WARNING: body has a min-width"),
 ]
