@@ -770,6 +770,25 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   no scroll bar in the stage at 1600 and 1100 px, light and dark. Reference: LensLoom `web/app.html` (`#dlgView`),
   BootBay `src/start.template.html` (`#dlgShot`).
 
+## Row picture (a picture at the start of a list row; agreed 2026-12-11, BootBay ISO rows, the user chose "A" after pictures, then approved the built 2 TB page)
+- For a list where each row is one thing that has a screen (BootBay: what an ISO shows after the start): a
+  `button.iso-shot` as the row's lead, 136px wide, `aspect-ratio: 16 / 10`, `border-radius: 6px`, the picture as
+  `background: var(--sunken) center / cover`, a 1px `--line` ring (`box-shadow`), `cursor: zoom-in`; hover adds a 3px
+  `--accent-soft` ring, `:focus-visible` the 2px `--accent` outline. Its `title` and `aria-label` say what opens
+  ("Show the screen of <title> large").
+- The whole group gets the wide lead (`.item.wide-lead`, `--lead: 136px`) only when at least one row in it has a
+  picture; a row without one then shows its normal icon centred in the same 136px 16:10 tile, so the texts line up.
+  A group with no pictures keeps the normal small icon.
+- A row without a picture says why in its text (`p.why`, "No picture: <reason>"), never an empty tile alone.
+- A click (or Enter) opens the Picture window (above), stepping with ← → through the pictures of the same group in
+  page order; the foot line gives the facts ("Picture of version 26.7, made on 2026-12-11 in a test VM (QEMU, UEFI
+  start, no network)"; no version: "Picture made on ...") and at its right the row's own action (Test), grey for the
+  same reason.
+- Pictures are built into the page as WebP (16:10, never cropped: black bars), at most 150 kB each.
+- Check: thumbnails in dark and light at 1600 and 1100 px, a group with and without pictures, the window, ← → and Esc
+  (focus back on the picture seen last). Reference: BootBay `src/start.template.html` (`.iso-shot`, `wide-lead`,
+  `#dlgShot`).
+
 ## Status button in the top bar (agreed 2026-12-01, LensLoom; extends GlyphGarage's Offline / Online pill)
 - A state that matters all the time, with more facts behind it (LensLoom: the engine; the facts were a whole card): a
   `button.pill` at the start of `.top-actions` with a 14px icon and the state in words ("Engine on · model loaded"),
