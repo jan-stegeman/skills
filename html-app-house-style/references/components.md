@@ -1026,6 +1026,18 @@ after before/after pictures (`D:\AI\tools\Ventoy2TB\design\gui-review\2026-12-04
   in 120 ms (`cubic-bezier(.2, 0, 0, 1)`); a pressed button moves 1px down (`:active`); dialogs and menus fade in over
   160 ms. The house rule `prefers-reduced-motion: reduce` turns all of it off. A busy button shows a 14 px turning
   ring in place of its icon and has `aria-busy="true"`.
+- **Compare list** (versions of one item in several places; agreed 2026-12-11, BootBay Sync with Umbrel, the user
+  chose "C" after pictures of three layouts `D:\AI\tools\Ventoy2TB\design\sync-layout\2026-12-11\`): one row per
+  item, never two rows for one thing (a program and its installer are one row, the file name in a 12px `--muted`
+  line under the name). The Long-lists groups (heading with count, one panel per group, a 12.5px `--muted` sentence
+  under a heading that needs one), with the group that needs the user first. Fixed grid columns (one value per
+  column, `--mono` 12px, an empty side is "–" in `--faint`, the newer side `--marginal` 600) that line up across the
+  groups under ONE column head in the Tables style; never "Label value · Label value" text in a row. The status is
+  the last column, right-aligned; the common "nothing to do" state is `.tag.plain.faint`, so the rows that matter
+  stand out. A short kind label (`Auto`: `--accent-soft`; `Check only`: `.tag.plain` look) has its own column. The
+  head line is the time plus tags, never one long `·` sentence. At 1120px of content or less the column head goes
+  and the values go under the name, each with a small label (the labels are visually hidden in the wide layout, so a
+  screen reader always reads them). Test: every row's first value has the same left as its column head.
 - Reference: BootBay `src/start.template.html` (as each part is built). Sister apps take these over when they are
   next changed, with the user's OK (the checker does not ask for them).
 
