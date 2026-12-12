@@ -745,7 +745,7 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   with the same subject and seed, so only the style differs; the build fails when a card has no picture or a picture
   made from older words. Their maker and licence go into THIRD-PARTY-NOTICES.md.
 - Check: 1600 and 1100 px, light and dark, a search with no match, a group, the chosen card after a redraw. Reference:
-  PromptPrism `web/app.html` (`#cmp-gallery`, `renderStyles()`).
+  PromptPrism `web/app.html` (`#cmp-gallery`, `cmpRenderStyles()`).
 
 ## Type-or-pick row (agreed 2026-12-12, PromptPrism Compose Fine-tune; the user saw it marked in both designs and chose "A")
 - For a value the user may type freely OR take from a list of good examples (a lens, a light, a mood). One row:
@@ -763,7 +763,7 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   weight or pin leaves that column out.
 - Check: Tab through filled rows keeps every value, Esc and Backspace as above, the list opens with every option, a
   weight of 5 becomes 2, light and dark at 1600 and 1100 px. Reference: PromptPrism `web/app.html` (`.cmp-row`,
-  `listBox()`), GlyphGarage `web/app.html` (`tz.listBox()`).
+  `cmpListBox()`), GlyphGarage `web/app.html` (`tz.listBox()`).
 
 ## Large picture with small pictures (agreed 2026-12-01, LensLoom Create Pictures card)
 - For pictures made one after another (a session's results): ONE picture large, the newest, or the one chosen below
