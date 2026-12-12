@@ -739,10 +739,15 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   radius 8px, `alt=""` because the name follows), then the name (600 13px) and a "good for" line (12px `--muted`).
   Card: `--panel`, radius 10px, padding 6px, `--elev`; hover a 3px `--accent-soft` ring; pressed = `--accent-soft`
   background with an inset 2px `--accent-ring` ring and the name in `--accent`; `:focus-visible` the 2px accent outline.
+  In a contrast theme (forced colours) the cards get `border: 1px solid ButtonText` and the scroll box `1px solid
+  CanvasText`, as their edge is a shadow or a fill there.
+- Make the cards once and only show, hide and mark them afterwards (`hidden`, `aria-pressed`): rebuilding 25 cards
+  with built-in pictures on every click parses and decodes them again.
 - A click on the chosen card again chooses none. The label above the gallery says what is chosen ("Style · Watercolour"
   or "none chosen"). No match: one line in the box, "No style matches that search.", never an empty box.
 - Pictures are built into the page (WebP, 320 × 240, at most 40 kB each) from a script in git that makes them all
-  with the same subject and seed, so only the style differs; the build fails when a card has no picture or a picture
+  with the same subject and a shared seed (a style may get its own seed when the shared one gives a poor picture), so
+  only the style differs; the build fails when a card has no picture or a picture
   made from older words. Their maker and licence go into THIRD-PARTY-NOTICES.md.
 - Check: 1600 and 1100 px, light and dark, a search with no match, a group, the chosen card after a redraw. Reference:
   PromptPrism `web/app.html` (`#cmp-gallery`, `cmpRenderStyles()`).
@@ -759,8 +764,10 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   (the row is then empty when the focus leaves). Emptying from code fires no input event, so the result stays.
 - The weight is a `number` box (min 0.4, max 2, step 0.1, placeholder "1.0", `aria-label` "Weight of <row>",
   `title` naming the engines that use it); a typed value outside the range is clamped when the box is left. The pin is
-  a 32px icon button with `aria-pressed` ("Keep <row> on Surprise me"); pressed = accent colours. An app that needs no
-  weight or pin leaves that column out.
+  a 32px icon button with `aria-pressed` ("Keep <row> on Surprise me"); pressed = accent colours, and in a contrast
+  theme `border: 1px solid ButtonText`. An app that needs no weight or pin leaves that column out.
+- A result built from these rows (a prompt) is changed in place, not rebuilt: leaving a box renders again, and a
+  button rebuilt under the mouse loses the click that left the box.
 - Check: Tab through filled rows keeps every value, Esc and Backspace as above, the list opens with every option, a
   weight of 5 becomes 2, light and dark at 1600 and 1100 px. Reference: PromptPrism `web/app.html` (`.cmp-row`,
   `cmpListBox()`), GlyphGarage `web/app.html` (`tz.listBox()`).
