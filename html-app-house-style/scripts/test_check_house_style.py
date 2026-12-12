@@ -74,6 +74,12 @@ def run(path):
     return run_full(path)[0]
 
 
+# components.md "Score bars": the CSS and markup of PromptPrism's Optimise score, in short.
+BARS_CSS = ("\n.sc .bar { height: 8px; background: var(--sunken); }\n.sc .bar i { display: block; background: var(--accent); }"
+            "\n@media (forced-colors: active) { .sc .bar { border: 1px solid CanvasText; } .sc .bar i { forced-color-adjust: none; background: Highlight; } }")
+BARS_HTML = ('<ul class="sc"><li><span class="bar" role="img" aria-label="64 of 100"><i style="width:64%"></i></span></li></ul>'
+             '<script>const b = (n) => `<span class="bar" role="img" aria-label="${n} of 100"><i></i></span>`;</script>')
+
 # (name, page, expected exit code, WARNING expected in the output)
 WARNING_CASES = [
     ("page with the [hidden] rule: no warning", page(), 0, False),
@@ -150,6 +156,11 @@ WARNING_CASES = [
     ("group row with its wrap rule: no warning",
      page(css=CSS + "\n.nbg-grps { flex-wrap: wrap; overflow-x: visible; width: fit-content; }")
      + '<div class="seg nbg-tabs nbg-grps" role="tablist"><button role="tab">1 Start</button></div>', 0, False),
+    # components.md "Score bars" (new 2026-12-12, PromptPrism Optimise, a warning first)
+    ("score bars with the accent fill, contrast rules and names (also in a template string): no warning",
+     page(css=CSS + BARS_CSS) + BARS_HTML, 0, False),
+    ("class bar without a fill rule (other apps' bars), .progress-bar i: no warning",
+     page(css=CSS + "\n.progress-bar i { background: var(--tight); }") + '<div class="bar"></div><span class="tag bar">x</span>', 0, False),
 ]
 
 # (name, page, expected exit code, text the output must contain): the contrast rule itself, not only the token match.
@@ -239,6 +250,16 @@ OUTPUT_CASES = [
      "WARNING: a hidden page heading takes the focus"),
     ("the scrollbar rule only inside @media: warning",
      page(css=CSS + "\n@media (max-width: 1px) { html { overflow-x: auto } }\nbody { min-width: 960px }"), 0, "WARNING: body has a min-width"),
+    # components.md "Score bars": a status colour on the fill, no contrast-theme rules, a bar without a name
+    ("score bar fill in a status colour: warning",
+     page(css=CSS + BARS_CSS + "\n.sc .bar.low > i { background-color: var(--tight); }\n.x, .sc .bar i{background:var( --perfect )}") + BARS_HTML, 0,
+     "WARNING: a score bar fill (.bar i) with a status colour (2x)"),
+    ("score bars without contrast-theme rules: warning",
+     page(css=CSS + "\n.sc .bar i { background: var(--accent); }\n@media (forced-colors: active) { .sc .bar i { background: Highlight; } }") + BARS_HTML, 0,
+     "WARNING: score bars (.bar i) without their contrast-theme rules"),
+    ("score bars without role img or a name: warning",
+     page(css=CSS + BARS_CSS) + '<span class="bar"><i></i></span><span class="bar" role="img" aria-label=""></span><span class="x bar" role="img" aria-label="5 of 100"></span>', 0,
+     'WARNING: a score bar (class="bar") without role="img" and an aria-label (2x)'),
 ]
 
 

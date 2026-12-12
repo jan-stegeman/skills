@@ -215,6 +215,34 @@ def page_note_ring_missing(css, page):
         return False
     return not any(RING_SELECTOR.search(s) and draws_ring(body)
                    for sel, body in top_rules(css) for s in split_selectors(sel))
+
+
+# components.md "Score bars" (agreed 2026-12-12, PromptPrism Optimise). A page has score bars when a CSS rule styles a
+# bar's fill as ".bar i" or ".bar > i". shortcut: a bar drawn another way (a ::before, a <meter>) is not seen.
+BAR_FILL = re.compile(r"\.bar(?![\w-])[^\s>+~]*\s*>?\s*i(?![\w-])")
+BAR_ONLY = re.compile(r"\.bar(?![\w-])[^\s>+~]*$")
+STATUS_FILL = re.compile(r"(^|[;\s{])background(-color)?\s*:\s*var\(\s*--(perfect|good|marginal|tight)\s*[,)]")
+BAR_BORDER = re.compile(r"(^|[;\s{])border\s*:[^;]*\bsolid\b", re.I)
+HIGHLIGHT_FILL = re.compile(r"(^|[;\s{])background(-color)?\s*:\s*highlight\b", re.I)
+CLASS_BAR = re.compile(r"""(^|\s)class\s*=\s*(["'])(?:[^"']*\s)?bar(?:\s[^"']*)?\2""")
+ROLE_IMG = re.compile(r"""(^|\s)role\s*=\s*["']?img\b""", re.I)
+ARIA_NAME = re.compile(r"""(^|\s)aria-label(ledby)?\s*=\s*["'][^"'\s]""", re.I)
+
+
+def score_bar_faults(css, page):
+    """components.md "Score bars": (fills with a status colour, contrast-theme rules missing, bars without
+    role="img" and a name). All zero / False for a page without score bars."""
+    css = CSS_COMMENT.sub("", css)
+    rules = [(s, body) for sel, body in CSS_RULE.findall(css) for s in split_selectors(sel)]
+    if not any(BAR_FILL.search(s) for s, _ in rules):
+        return 0, False, 0
+    status = sum(1 for s, body in rules if BAR_FILL.search(s) and STATUS_FILL.search(body))
+    forced = [(s, body) for b in dark_media_bodies(css, FORCED_MEDIA) for sel, body in top_rules(b) for s in split_selectors(sel)]
+    forced_missing = not (any(BAR_ONLY.search(s) and BAR_BORDER.search(body) for s, body in forced)
+                          and any(BAR_FILL.search(s) and HIGHLIGHT_FILL.search(body) for s, body in forced))
+    unnamed = sum(1 for _, attrs in TAG.findall(COMMENT.sub("", page))
+                  if CLASS_BAR.search(attrs) and not (ROLE_IMG.search(attrs) and ARIA_NAME.search(attrs)))
+    return status, forced_missing, unnamed
 # Start tags (a ">" inside a quoted value does not end one) and their attributes, outside HTML comments; tags inside
 # script template strings count too, as apps build boxes that way (components.md, AI advice in tools).
 COMMENT = re.compile(r"<!--.*?-->", re.S)
@@ -409,6 +437,16 @@ def check(path, ref):
     # A warning first (ship-check rule 5).
     if page_note_ring_missing(text, page_text):
         notes.append("WARNING: a hidden page heading takes the focus, but no rule gives the page note a focus ring while it has it: add .view:has(> h1:focus-visible) > .page-note { outline: 2px solid var(--accent); outline-offset: 2px } (components.md, No visible page heading, Focus ring on the page note)")
+    # components.md "Score bars" (new 2026-12-12, PromptPrism Optimise, the user's choice A): the fill is --accent,
+    # never a status colour; a contrast theme gives the bar a border and its fill Highlight; each bar is a named
+    # picture. A warning first (ship-check rule 5).
+    bar_status, bar_forced, bar_unnamed = score_bar_faults(text, page_text)
+    if bar_status:
+        notes.append(f"WARNING: a score bar fill (.bar i) with a status colour ({bar_status}x): the fill is always --accent; a low score is no fault of the app (components.md, Score bars)")
+    if bar_forced:
+        notes.append("WARNING: score bars (.bar i) without their contrast-theme rules: in @media (forced-colors: active) give .bar border: 1px solid CanvasText and its fill background: Highlight (components.md, Score bars)")
+    if bar_unnamed:
+        notes.append(f"WARNING: a score bar (class=\"bar\") without role=\"img\" and an aria-label ({bar_unnamed}x): its number must never be told by length alone (components.md, Score bars)")
     # house-style.css "Windows contrast themes": an app that has taken over the shared contrast block carries it
     # unchanged (its own parts go in its own block). A warning, not a fault (new 2026-12-04, observe mode as above).
     # "Taken over" = at least half of the shared rules are there: an app with only its own forced-colors rules

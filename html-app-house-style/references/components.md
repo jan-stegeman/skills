@@ -789,6 +789,9 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   (`forced-color-adjust: none` on the fill only).
 - Check: light and dark at 1600 and 1100 px, a score of 0 and of 100, a missing part. Reference: PromptPrism
   `web/app.html` (`.op-bars`), design `design\optimise-2026-12-12\`.
+- `check_house_style.py` warns (since 2026-12-12, observe mode) on a fill `.bar i` in a status colour, missing contrast-theme
+  rules for the bar and its fill, and a `class="bar"` without `role="img"` and an `aria-label`. The look itself (sizes, grid) is
+  checked by the app's own page test.
 
 ## Large picture with small pictures (agreed 2026-12-01, LensLoom Create Pictures card)
 - For pictures made one after another (a session's results): ONE picture large, the newest, or the one chosen below
