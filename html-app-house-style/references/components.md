@@ -729,6 +729,42 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   Reference: LensLoom `web/app.html` (`.cr-split`, `details.fold`, `renderFolds()`, `#runDock`); page check
   `tools/page-checks/create-layout.js`.
 
+## Style gallery (agreed 2026-12-12, PromptPrism Compose; the user chose "A: Stijl eerst" after two live designs with this pattern marked)
+- For choosing ONE look from a set of about 15-40 that a picture shows better than a name (PromptPrism: picture
+  styles). Above the cards a search box (`type="search"`, `.fld`, placeholder with examples) and a row of group chips
+  (`.chips` with `.chip` buttons, `aria-pressed`, the first "All"); search and group work together.
+- The cards in a scroll box (`max-height` about 420px, `overflow: auto`, `--sunken` behind them, radius 10px, padding
+  8px; "Cards in a scroll box"): `display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap:
+  8px`. Each card is a `button` with `aria-pressed`: the picture on top (`aspect-ratio: 4 / 3`, `object-fit: cover`,
+  radius 8px, `alt=""` because the name follows), then the name (600 13px) and a "good for" line (12px `--muted`).
+  Card: `--panel`, radius 10px, padding 6px, `--elev`; hover a 3px `--accent-soft` ring; pressed = `--accent-soft`
+  background with an inset 2px `--accent-ring` ring and the name in `--accent`; `:focus-visible` the 2px accent outline.
+- A click on the chosen card again chooses none. The label above the gallery says what is chosen ("Style · Watercolour"
+  or "none chosen"). No match: one line in the box, "No style matches that search.", never an empty box.
+- Pictures are built into the page (WebP, 320 × 240, at most 40 kB each) from a script in git that makes them all
+  with the same subject and seed, so only the style differs; the build fails when a card has no picture or a picture
+  made from older words. Their maker and licence go into THIRD-PARTY-NOTICES.md.
+- Check: 1600 and 1100 px, light and dark, a search with no match, a group, the chosen card after a redraw. Reference:
+  PromptPrism `web/app.html` (`#cmp-gallery`, `renderStyles()`).
+
+## Type-or-pick row (agreed 2026-12-12, PromptPrism Compose Fine-tune; the user saw it marked in both designs and chose "A")
+- For a value the user may type freely OR take from a list of good examples (a lens, a light, a mood). One row:
+  `label | input | weight | pin` in a grid `minmax(96px, 9rem) minmax(0, 1fr) 64px 32px`, gap 8px, rows 6px apart;
+  a group of rows may get a small heading (600 12px `--faint`, upper case, 0.04em spacing).
+- The input is a `.fld` with `list=` and its own `datalist` of options (GlyphGarage's city box is the precedent),
+  `autocomplete="off"`, placeholder "Type, or pick from the list". Chrome shows only the options that match the text,
+  so on focus the box keeps its text aside, shows it greyed as the placeholder and empties itself: a click or Down then
+  shows every option. Leaving the box without a choice puts the text back (Tab through the rows never wipes them); Esc
+  puts it back and keeps the focus, so the user can edit it; Backspace or Delete in the emptied box drops the kept text
+  (the row is then empty when the focus leaves). Emptying from code fires no input event, so the result stays.
+- The weight is a `number` box (min 0.4, max 2, step 0.1, placeholder "1.0", `aria-label` "Weight of <row>",
+  `title` naming the engines that use it); a typed value outside the range is clamped when the box is left. The pin is
+  a 32px icon button with `aria-pressed` ("Keep <row> on Surprise me"); pressed = accent colours. An app that needs no
+  weight or pin leaves that column out.
+- Check: Tab through filled rows keeps every value, Esc and Backspace as above, the list opens with every option, a
+  weight of 5 becomes 2, light and dark at 1600 and 1100 px. Reference: PromptPrism `web/app.html` (`.cmp-row`,
+  `listBox()`), GlyphGarage `web/app.html` (`tz.listBox()`).
+
 ## Large picture with small pictures (agreed 2026-12-01, LensLoom Create Pictures card)
 - For pictures made one after another (a session's results): ONE picture large, the newest, or the one chosen below
   it, as a button (`zoom-in` cursor, `--sunken`, radius 10px, `object-fit: contain`, about 60vh tall, at least 220px)
