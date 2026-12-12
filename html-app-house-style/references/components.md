@@ -797,7 +797,9 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
 - For an app that asks an online chat (Gemini, ChatGPT, Claude in the browser) WITHOUT an API key: the app copies
   the whole question, the user sends it there and pastes the chat's answer back. The online way is one more engine in
   Settings ("Online chat"), never a second Run button; with it chosen, Run reads "Copy the question" and the run waits.
-- The box goes in the result card under its heading (in place of the empty state, which is hidden, not removed):
+- The box goes in the result card: under its heading while the card is empty (the empty state is hidden, not
+  removed), at the card's top, full width and 16px above the result when a result is there (never inside a head row
+  beside its buttons). It is
   a `div` with `role="group"` and `aria-labelledby` its `h3` "Waiting for the chat's answer" (15px), one hint line
   that names the subject and "Engine: Online chat (change it in Settings)", then two numbered steps.
 - The steps are the "Steps" boxes (`--panel-2`, `--elev`, radius 10px, padding `10px 12px 10px 42px`, the number in
@@ -809,7 +811,12 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   same and never starts a new run.
 - A refused paste keeps the box and the text and shows the reason under it (`role="alert"`, `aria-invalid` and
   `aria-describedby` on the box): empty, too long (a set limit), the app's own question pasted back (the question
-  carries a fixed mark line), or no JSON object in it. Never a silent nothing.
+  carries a fixed mark line), or no JSON object in it. Never a silent nothing. A copy the browser refuses (a page
+  that lost the focus) is said in the box too (`role="alert"`), with "Copy the question again" as the way out; the box
+  first, then the copy, so a fallback copy puts the focus back in the answer box.
+- Ctrl + Enter anywhere in the box (the answer box or one of its buttons) reads the answer; it never reaches the
+  page's own Ctrl + Enter run. A redraw of the card while the answer box has the keyboard keeps the keyboard and the
+  cursor there (read that BEFORE the redraw); after the answer is read the focus goes to the result's heading.
 - The wait works like a local run: the busy state stays on, Stop ends it, a newer question replaces the older one,
   and the answer goes through the same reading and repair as a local model's. The result names its source
   ("Online chat (pasted)"). A tool that cannot wait for a paste (a quick one-off ask) refuses this engine with a
