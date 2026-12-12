@@ -772,6 +772,24 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   weight of 5 becomes 2, light and dark at 1600 and 1100 px. Reference: PromptPrism `web/app.html` (`.cmp-row`,
   `cmpListBox()`), GlyphGarage `web/app.html` (`tz.listBox()`).
 
+## Score bars (agreed 2026-12-12, PromptPrism Optimise; the user chose "A: Tabs" with this pattern marked in all three designs)
+- For one score made of a few named parts (PromptPrism: a prompt scored on six parts), each with a short reason. A
+  grid `118px minmax(0, 1fr)`, gap 18px: on the left the total in a box (`--sunken`, inset 1px `--line`, radius 12px,
+  centred: the number 700 34px `--display`, under it "of 100" 12px `--mono` `--faint`, then one word 600 12.5px
+  `--text-2`); on the right a `ul` of parts.
+- One part per `li`: a grid `136px minmax(0, 1fr) 40px` (name 600 13px | bar | number 12.5px `--mono`, right-aligned),
+  then the reason on its own line across all columns (12.5px `--muted`); a 1px `--line` between parts. The bar is 8px
+  high, radius 99px, `--sunken` with an inset 1px `--line`; its fill is `--accent` with the part's share as its width.
+- The fill is ALWAYS `--accent`, never a status colour: a low score is not a fault of the app. The bar has
+  `role="img"` and `aria-label="64 of 100"`, so the number is never told by colour or length alone. The word beside
+  the total is made by the page from the number (fixed bands, written in Help), never taken from an AI.
+- A part with no score (an AI that gave none) shows no bar and no number, but the app's "no answer" block in its place;
+  never an invented or default number.
+- In a contrast theme (forced colours) the bar gets `border: 1px solid CanvasText` and its fill `background: Highlight`
+  (`forced-color-adjust: none` on the fill only).
+- Check: light and dark at 1600 and 1100 px, a score of 0 and of 100, a missing part. Reference: PromptPrism
+  `web/app.html` (`.op-bars`), design `design\optimise-2026-12-12\`.
+
 ## Large picture with small pictures (agreed 2026-12-01, LensLoom Create Pictures card)
 - For pictures made one after another (a session's results): ONE picture large, the newest, or the one chosen below
   it, as a button (`zoom-in` cursor, `--sunken`, radius 10px, `object-fit: contain`, about 60vh tall, at least 220px)
