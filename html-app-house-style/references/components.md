@@ -549,6 +549,17 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   stay). Hidden while no photos are shown. The focus stays on it, and its label follows ticks made by hand.
 - Check: equal photo heights within a row (measure the `img` boxes), no horizontal scroll at 1600 and 1100 px, light
   and dark.
+- Small tiles with a role list (agreed 2026-12-12, PromptPrism Refine "Reference pictures", the user chose design A
+  with them marked): for a few pictures (at most 4) that each tell the AI one thing. Grid
+  `repeat(auto-fill, minmax(132px, 1fr))`, gap 10px; the photo `aspect-ratio: 4 / 3`; no file name line (its name is
+  the photo's `title`). In place of the caption one small `select` (28px, 12px, full width, padding `6px 8px 8px`)
+  with what the picture shows ("General", "Light and mood", "Framing", …) and an `aria-label` "Picture N: what it
+  shows the AI". Removing is a 28px icon button at the top right on the photo (`--panel`, `--elev`, radius 7px, an ✕
+  icon) with an `aria-label` that names the number and the file; after it the focus goes to the next tile's button,
+  or to "Add pictures…". Under the grid a row of small buttons ("Add pictures…", "Use <other stage>'s picture"); an
+  empty grid takes no room. A model that cannot read pictures: a red hint line under the row says so before anything
+  is sent. In a contrast theme each tile gets `border: 1px solid CanvasText`. Reference: PromptPrism `.rf-refs`,
+  `rfRenderRefs()`, test `tools/make-test-refine.mjs`.
 
 ## Sample grid (agreed 2026-11-29, LensLoom Train; the user chose the order after pictures of a long grid)
 - For pictures made at several moments with the same prompts (a training's checkpoints): one ROW per moment, one
@@ -806,7 +817,9 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   a 20px accent circle), but in ONE column (`grid-template-columns: minmax(0, 1fr)`, gap 10px), as step 2 holds a
   text box. Step 1 "Ask the chat": a sentence and small buttons "Copy the question again" and, when a picture goes
   with it, "Copy the picture" (PNG on the clipboard) and "Save the picture" (the picture the app sent, not the
-  original). Step 2 "Paste its answer here": a `textarea.fld` (min 110px high, 12.5px `--mono`, `resize: vertical`,
+  original). With several pictures (agreed 2026-12-12, PromptPrism Refine), one "Copy picture 1", "Copy picture 2", …
+  per picture and one "Save the pictures" (one file each, numbered); the sentence says "add the N pictures in order,
+  picture 1 first" and the question itself says the pictures are attached in order. Step 2 "Paste its answer here": a `textarea.fld` (min 110px high, 12.5px `--mono`, `resize: vertical`,
   a `sr-only` label, `spellcheck="false"`), then one main button "Read the answer"; Ctrl + Enter in the box does the
   same and never starts a new run.
 - A refused paste keeps the box and the text and shows the reason under it (`role="alert"`, `aria-invalid` and
@@ -829,6 +842,30 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
 - `check_house_style.py` warns (since 2026-12-12, observe mode) on a box with class `chat-wait` without `role="group"`
   and `aria-labelledby`, and on a page with such a box but no contrast-theme border for `.chat-steps` boxes. The text
   box's label and the refusals are checked by the app's own page test.
+
+## Version tabs row (agreed 2026-12-12, PromptPrism Refine; the user chose "A: Form + version tabs" on a page with three labelled designs)
+- For results made one after another from the same thing, where every one stays (PromptPrism: each refinement round
+  is a version). It sits at the top of the result card of "Form and result side by side".
+- One row (flex, gap 8px, `align-items: center`): the house-style `.tabs` row (`role="tablist"` with
+  `aria-label="Versions"`, `flex: 1; min-width: 0`), then a small secondary button "Copy as new version" (no AI: the
+  same result as a new tab, to go on from it another way) and a 32px icon button with the bin icon whose
+  `aria-label` and `title` name the version ("Delete version 3"). The two buttons never shrink (`flex: none`).
+- Tabs read "Version 1", "Version 2", …; a number is never used twice, also after a delete. The newest tab is chosen
+  after a run, and the keyboard focus goes to it when the run was started from the run button or Stop. The arrow keys
+  move between tabs (as every tab row); with more tabs than fit, the row scrolls sideways inside the card (the
+  house-style tab row), never the page.
+- Delete has no question: a note bar "Deleted version 3." with an "Undo" button takes its place at the top of the card
+  and gets the focus; Undo puts the version back at its place and focuses its tab. Starting again (Reset) with
+  versions that are not saved asks first with a question bar ("Keep the versions" / "Start again"; Esc keeps).
+- Under the row: the version's own title (16px `--display`), one source line (engine, model, time, where it came
+  from: "from your prompt" or "from version 2"), the input it was made from in a `--sunken` box, the result block
+  with its buttons, then a second, small tab row ("About this version" / "Changes word by word") with its own name.
+- Save keeps the whole set as ONE History entry; a test answer is never saved.
+- Check: 12 versions at 1100 px dark (no sideways page scroll, the buttons stay inside the card), delete + Undo,
+  the focus after a run, a contrast theme. Reference: PromptPrism `.rf-vhead`, `rfRenderResultCard()`, test
+  `tools/make-test-refine.mjs`, design `design\refine-2026-12-12\` (gitignored).
+- `check_house_style.py` warns (since 2026-12-12, observe mode) on a `role="tablist"` without `aria-label` or
+  `aria-labelledby` (every tab row, not only this one).
 
 ## Large picture with small pictures (agreed 2026-12-01, LensLoom Create Pictures card)
 - For pictures made one after another (a session's results): ONE picture large, the newest, or the one chosen below

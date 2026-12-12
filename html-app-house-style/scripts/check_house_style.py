@@ -264,6 +264,17 @@ def paste_back_faults(css, page):
     css = CSS_COMMENT.sub("", css)
     forced = [(s, body) for b in dark_media_bodies(css, FORCED_MEDIA) for sel, body in top_rules(b) for s in split_selectors(sel)]
     return unnamed, not any(CHAT_STEPS.search(s) and BAR_BORDER.search(body) for s, body in forced)
+
+
+# components.md "Version tabs row" (agreed 2026-12-12, PromptPrism Refine), and every other row of tabs: a
+# role="tablist" has a name (aria-label or aria-labelledby), so a screen reader says which tabs these are ("Versions",
+# "About version 3"). shortcut: only the tablist's own tag is read, also in a script template string.
+ROLE_TABLIST = re.compile(r"""(^|\s)role\s*=\s*["']?tablist\b""", re.I)
+
+
+def unnamed_tablists(page):
+    """components.md "Version tabs row": the number of role="tablist" tags without aria-label or aria-labelledby."""
+    return sum(1 for _, attrs in TAG.findall(COMMENT.sub("", page)) if ROLE_TABLIST.search(attrs) and not ARIA_NAME.search(attrs))
 # Start tags (a ">" inside a quoted value does not end one) and their attributes, outside HTML comments; tags inside
 # script template strings count too, as apps build boxes that way (components.md, AI advice in tools).
 COMMENT = re.compile(r"<!--.*?-->", re.S)
@@ -475,6 +486,11 @@ def check(path, ref):
         notes.append(f"WARNING: a paste-back box (class=\"chat-wait\") without role=\"group\" and aria-labelledby ({chat_unnamed}x): name it by its heading (components.md, Paste-back box)")
     if chat_forced:
         notes.append("WARNING: a paste-back box without its contrast-theme rule: in @media (forced-colors: active) give the step boxes (.chat-steps > li) border: 1px solid CanvasText (components.md, Paste-back box)")
+    # components.md "Version tabs row" (new 2026-12-12, PromptPrism Refine): every row of tabs has a name. A warning
+    # first (ship-check rule 5).
+    tablists = unnamed_tablists(page_text)
+    if tablists:
+        notes.append(f"WARNING: a row of tabs (role=\"tablist\") without aria-label or aria-labelledby ({tablists}x): a screen reader cannot say which tabs these are (components.md, Version tabs row)")
     # house-style.css "Windows contrast themes": an app that has taken over the shared contrast block carries it
     # unchanged (its own parts go in its own block). A warning, not a fault (new 2026-12-04, observe mode as above).
     # "Taken over" = at least half of the shared rules are there: an app with only its own forced-colors rules

@@ -160,13 +160,16 @@ WARNING_CASES = [
     # components.md "A group row that does not fit" (new 2026-12-06, GG 61, a warning first): the row wraps
     ("group row with its wrap rule: no warning",
      page(css=CSS + "\n.nbg-grps { flex-wrap: wrap; overflow-x: visible; width: fit-content; }")
-     + '<div class="seg nbg-tabs nbg-grps" role="tablist"><button role="tab">1 Start</button></div>', 0, False),
+     + '<div class="seg nbg-tabs nbg-grps" role="tablist" aria-label="Topics"><button role="tab">1 Start</button></div>', 0, False),
     # components.md "Score bars" (new 2026-12-12, PromptPrism Optimise, a warning first)
     ("score bars with the accent fill, contrast rules and names (also in a template string): no warning",
      page(css=CSS + BARS_CSS) + BARS_HTML, 0, False),
     # components.md "Paste-back box" (new 2026-12-12, PromptPrism Online chat, a warning first)
     ("paste-back box named by its heading, steps with a contrast-theme border (in a template string): no warning",
      page(css=CSS + CHAT_CSS) + CHAT_HTML, 0, False),
+    # components.md "Version tabs row" (new 2026-12-12, PromptPrism Refine, a warning first)
+    ("rows of tabs named by aria-label, aria-labelledby or a template value: no warning",
+     page() + '<div role="tablist" aria-label="Versions"></div><div role="tablist" aria-labelledby="h1"></div><script>const t = `<div class="tabs" role="tablist" aria-label="About version ${n}">`;</script>', 0, False),
     ("no paste-back box (a .chat-wait-x class, no contrast rule): no warning",
      page(css=CSS) + '<div class="chat-wait-x"></div>', 0, False),
     ("class bar without a fill rule (other apps' bars), .progress-bar i: no warning",
@@ -277,6 +280,10 @@ OUTPUT_CASES = [
     ("paste-back box without the contrast-theme border: warning",
      page(css=CSS + "\n.chat-steps > li { border-radius: 10px; }\n@media (forced-colors: active) { .chat-steps > li { color: CanvasText; } }") + CHAT_HTML, 0,
      "WARNING: a paste-back box without its contrast-theme rule"),
+    # components.md "Version tabs row": a row of tabs without a name
+    ("rows of tabs without a name (none, an empty one, one in a comment does not count): warning",
+     page() + '<div role="tablist"></div><div class="tabs" role=tablist aria-label=""></div><!-- <div role="tablist"></div> --><div role="tablist" aria-label="Fine"></div>', 0,
+     'WARNING: a row of tabs (role="tablist") without aria-label or aria-labelledby (2x)'),
 ]
 
 
