@@ -74,6 +74,11 @@ def run(path):
     return run_full(path)[0]
 
 
+# components.md "Paste-back box": the CSS and markup of PromptPrism's Online chat box, in short.
+CHAT_CSS = ("\n.chat-steps > li { background: var(--panel-2); border-radius: 10px; }"
+            "\n@media (forced-colors: active) { .chat-steps > li { border: 1px solid CanvasText; } }")
+CHAT_HTML = ('<script>const b = `<div class="chat-wait" role="group" aria-labelledby="chat-h"><h3 id="chat-h">Waiting</h3>'
+             '<ol class="chat-steps"><li data-n="1">Ask</li></ol></div>`;</script>')
 # components.md "Score bars": the CSS and markup of PromptPrism's Optimise score, in short.
 BARS_CSS = ("\n.sc .bar { height: 8px; background: var(--sunken); }\n.sc .bar i { display: block; background: var(--accent); }"
             "\n@media (forced-colors: active) { .sc .bar { border: 1px solid CanvasText; } .sc .bar i { forced-color-adjust: none; background: Highlight; } }")
@@ -159,6 +164,11 @@ WARNING_CASES = [
     # components.md "Score bars" (new 2026-12-12, PromptPrism Optimise, a warning first)
     ("score bars with the accent fill, contrast rules and names (also in a template string): no warning",
      page(css=CSS + BARS_CSS) + BARS_HTML, 0, False),
+    # components.md "Paste-back box" (new 2026-12-12, PromptPrism Online chat, a warning first)
+    ("paste-back box named by its heading, steps with a contrast-theme border (in a template string): no warning",
+     page(css=CSS + CHAT_CSS) + CHAT_HTML, 0, False),
+    ("no paste-back box (a .chat-wait-x class, no contrast rule): no warning",
+     page(css=CSS) + '<div class="chat-wait-x"></div>', 0, False),
     ("class bar without a fill rule (other apps' bars), .progress-bar i: no warning",
      page(css=CSS + "\n.progress-bar i { background: var(--tight); }") + '<div class="bar"></div><span class="tag bar">x</span>', 0, False),
 ]
@@ -260,6 +270,13 @@ OUTPUT_CASES = [
     ("score bars without role img or a name: warning",
      page(css=CSS + BARS_CSS) + '<span class="bar"><i></i></span><span class="bar" role="img" aria-label=""></span><span class="x bar" role="img" aria-label="5 of 100"></span>', 0,
      'WARNING: a score bar (class="bar") without role="img" and an aria-label (2x)'),
+    # components.md "Paste-back box": a box without a name, steps without a contrast-theme border
+    ("paste-back box without role group or aria-labelledby: warning",
+     page(css=CSS + CHAT_CSS) + '<div class="chat-wait"></div><div class="x chat-wait" role="group" aria-labelledby=""></div>' + CHAT_HTML, 0,
+     'WARNING: a paste-back box (class="chat-wait") without role="group" and aria-labelledby (2x)'),
+    ("paste-back box without the contrast-theme border: warning",
+     page(css=CSS + "\n.chat-steps > li { border-radius: 10px; }\n@media (forced-colors: active) { .chat-steps > li { color: CanvasText; } }") + CHAT_HTML, 0,
+     "WARNING: a paste-back box without its contrast-theme rule"),
 ]
 
 

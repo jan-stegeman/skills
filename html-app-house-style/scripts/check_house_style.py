@@ -243,6 +243,27 @@ def score_bar_faults(css, page):
     unnamed = sum(1 for _, attrs in TAG.findall(COMMENT.sub("", page))
                   if CLASS_BAR.search(attrs) and not (ROLE_IMG.search(attrs) and ARIA_NAME.search(attrs)))
     return status, forced_missing, unnamed
+
+
+# components.md "Paste-back box" (agreed 2026-12-12, PromptPrism Online chat). A page has one when a tag (also in a
+# script template string) has the class chat-wait. shortcut: only the box's own tag and the step rule are read; the
+# label of its text box and the refusal line are checked by the app's own page test.
+CLASS_CHAT_WAIT = re.compile(r"""(^|\s)class\s*=\s*(["'])(?:[^"']*\s)?chat-wait(?:\s[^"']*)?\2""")
+ROLE_GROUP = re.compile(r"""(^|\s)role\s*=\s*["']?group\b""", re.I)
+LABELLEDBY = re.compile(r"""(^|\s)aria-labelledby\s*=\s*["'][^"'\s]""", re.I)
+CHAT_STEPS = re.compile(r"\.chat-steps(?![\w-])")
+
+
+def paste_back_faults(css, page):
+    """components.md "Paste-back box": (boxes without role="group" and aria-labelledby, contrast-theme border of the
+    steps missing). (0, False) for a page without one."""
+    boxes = [attrs for _, attrs in TAG.findall(COMMENT.sub("", page)) if CLASS_CHAT_WAIT.search(attrs)]
+    if not boxes:
+        return 0, False
+    unnamed = sum(1 for a in boxes if not (ROLE_GROUP.search(a) and LABELLEDBY.search(a)))
+    css = CSS_COMMENT.sub("", css)
+    forced = [(s, body) for b in dark_media_bodies(css, FORCED_MEDIA) for sel, body in top_rules(b) for s in split_selectors(sel)]
+    return unnamed, not any(CHAT_STEPS.search(s) and BAR_BORDER.search(body) for s, body in forced)
 # Start tags (a ">" inside a quoted value does not end one) and their attributes, outside HTML comments; tags inside
 # script template strings count too, as apps build boxes that way (components.md, AI advice in tools).
 COMMENT = re.compile(r"<!--.*?-->", re.S)
@@ -447,6 +468,13 @@ def check(path, ref):
         notes.append("WARNING: score bars (.bar i) without their contrast-theme rules: in @media (forced-colors: active) give .bar border: 1px solid CanvasText and its fill background: Highlight (components.md, Score bars)")
     if bar_unnamed:
         notes.append(f"WARNING: a score bar (class=\"bar\") without role=\"img\" and an aria-label ({bar_unnamed}x): its number must never be told by length alone (components.md, Score bars)")
+    # components.md "Paste-back box" (new 2026-12-12, PromptPrism Online chat, the user's choice B): the box is a named
+    # group and its step boxes get a border in a contrast theme. A warning first (ship-check rule 5).
+    chat_unnamed, chat_forced = paste_back_faults(text, page_text)
+    if chat_unnamed:
+        notes.append(f"WARNING: a paste-back box (class=\"chat-wait\") without role=\"group\" and aria-labelledby ({chat_unnamed}x): name it by its heading (components.md, Paste-back box)")
+    if chat_forced:
+        notes.append("WARNING: a paste-back box without its contrast-theme rule: in @media (forced-colors: active) give the step boxes (.chat-steps > li) border: 1px solid CanvasText (components.md, Paste-back box)")
     # house-style.css "Windows contrast themes": an app that has taken over the shared contrast block carries it
     # unchanged (its own parts go in its own block). A warning, not a fault (new 2026-12-04, observe mode as above).
     # "Taken over" = at least half of the shared rules are there: an app with only its own forced-colors rules

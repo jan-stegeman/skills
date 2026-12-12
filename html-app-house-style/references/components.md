@@ -793,6 +793,36 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
   rules for the bar and its fill, and a `class="bar"` without `role="img"` and an `aria-label`. The look itself (sizes, grid) is
   checked by the app's own page test.
 
+## Paste-back box (agreed 2026-12-12, PromptPrism "Online chat"; the user chose "B: Engine in Settings" on a page with three labelled designs)
+- For an app that asks an online chat (Gemini, ChatGPT, Claude in the browser) WITHOUT an API key: the app copies
+  the whole question, the user sends it there and pastes the chat's answer back. The online way is one more engine in
+  Settings ("Online chat"), never a second Run button; with it chosen, Run reads "Copy the question" and the run waits.
+- The box goes in the result card under its heading (in place of the empty state, which is hidden, not removed):
+  a `div` with `role="group"` and `aria-labelledby` its `h3` "Waiting for the chat's answer" (15px), one hint line
+  that names the subject and "Engine: Online chat (change it in Settings)", then two numbered steps.
+- The steps are the "Steps" boxes (`--panel-2`, `--elev`, radius 10px, padding `10px 12px 10px 42px`, the number in
+  a 20px accent circle), but in ONE column (`grid-template-columns: minmax(0, 1fr)`, gap 10px), as step 2 holds a
+  text box. Step 1 "Ask the chat": a sentence and small buttons "Copy the question again" and, when a picture goes
+  with it, "Copy the picture" (PNG on the clipboard) and "Save the picture" (the picture the app sent, not the
+  original). Step 2 "Paste its answer here": a `textarea.fld` (min 110px high, 12.5px `--mono`, `resize: vertical`,
+  a `sr-only` label, `spellcheck="false"`), then one main button "Read the answer"; Ctrl + Enter in the box does the
+  same and never starts a new run.
+- A refused paste keeps the box and the text and shows the reason under it (`role="alert"`, `aria-invalid` and
+  `aria-describedby` on the box): empty, too long (a set limit), the app's own question pasted back (the question
+  carries a fixed mark line), or no JSON object in it. Never a silent nothing.
+- The wait works like a local run: the busy state stays on, Stop ends it, a newer question replaces the older one,
+  and the answer goes through the same reading and repair as a local model's. The result names its source
+  ("Online chat (pasted)"). A tool that cannot wait for a paste (a quick one-off ask) refuses this engine with a
+  clear sentence. The box and the text survive a redraw of the card; the keyboard focus stays in the box.
+- In a contrast theme (forced colours) each step box gets `border: 1px solid CanvasText`.
+- Help gets a row for the engine and one per button. README names what leaves the PC: only what the user pastes.
+- Check: light and dark at 1600 and 1100 px, every refusal reason, Stop while waiting, a redraw while waiting, the
+  picture buttons. Reference: PromptPrism `web/app.html` (`.chat-wait`, `chatAsk()`, `chatRead()`), test
+  `tools/make-test-chat.mjs`, design `design\chat-2026-12-12\` (gitignored).
+- `check_house_style.py` warns (since 2026-12-12, observe mode) on a box with class `chat-wait` without `role="group"`
+  and `aria-labelledby`, and on a page with such a box but no contrast-theme border for `.chat-steps` boxes. The text
+  box's label and the refusals are checked by the app's own page test.
+
 ## Large picture with small pictures (agreed 2026-12-01, LensLoom Create Pictures card)
 - For pictures made one after another (a session's results): ONE picture large, the newest, or the one chosen below
   it, as a button (`zoom-in` cursor, `--sunken`, radius 10px, `object-fit: contain`, about 60vh tall, at least 220px)
