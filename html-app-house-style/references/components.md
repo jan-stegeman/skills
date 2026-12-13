@@ -867,6 +867,44 @@ rail" after a picture, then "B2: grey plate" over "B1: faded grey"):
 - `check_house_style.py` warns (since 2026-12-12, observe mode) on a `role="tablist"` without `aria-label` or
   `aria-labelledby` (every tab row, not only this one).
 
+## Rolled choices and a Make list (agreed 2026-12-13, PromptPrism Compose I7; the user chose "I7 A" on a page with three labelled designs)
+- For a text with choices in it (`a {red|blue|gold} dress`): the result shows ONE rolled text, and a list makes many.
+  The form keeps the text as typed; everything that leaves the page (Copy, Send, Save, counts, checks) gets the rolled
+  text, never the braces. Only a group with a `|` counts; other brace syntaxes pass unchanged.
+- In the shown result each rolled word is a `<mark class="cmp-pick">` (`--accent-soft` background, `--accent` text,
+  weight 600, radius 4px, padding 0 3px; a 1px `CanvasText` border in a contrast theme). The marks are made only for
+  the screen copy; the copied text has none, and the shown text reads exactly as the copied one (same capitals, spaces
+  and dots: test it on every tab).
+- Under the result's buttons a "Roll again" secondary button (hidden without groups; it always changes at least one
+  word) and an info note "Choices: 2 groups in your text · 6 combinations. …". Under the note a small secondary button
+  "List all 6 prompts" (at most 12) or "Make 12 prompts" (more; 12 different ones at random, hint "12 of 48, picked at
+  random; click again for others").
+- The list: an `<ol class="cmp-make">` in a 1px `--line` box (radius 10px, `--panel`), rows of a grid `24px minmax(0,
+  1fr) auto` (number in `--muted` 12px tabular, the text 13px clamped to two lines with the whole text as `title`, a
+  Copy button), then "Copy all N" (one item per line). The list follows the tab or mode on screen, leaves out items
+  that would be empty, and goes when the choices change or on Reset; its Copy buttons check that it still fits.
+- A seam for tests: the random source is one object (`CMP_RAND.next`) a test can replace.
+- Reference: PromptPrism `cmpChoiceSpans`, `cmpRollText`, `cmpRenderChoices`, test `tools/make-test-compose.mjs` (I7
+  steps), design `research\design\2026-12-13-I7-I9-design.html` (gitignored).
+
+## Opinion marks and shorter versions (agreed 2026-12-13, PromptPrism Optimise I9; the user chose "I9 A" on the same page)
+- For an AI's judgement on words of the user's own text (weak or filler words): a tab of its own in the report's tab
+  row ("Shorter"), never mixed into another tab.
+- "Your prompt, marked": the text as the user wrote it, each named word in a `<mark class="op-weak">` with no
+  background and a wavy underline (`text-decoration: underline wavy var(--marginal)`, 1.5px, offset 3px; `CanvasText`
+  in a contrast theme) plus a hidden " (weak)" for screen readers, so colour is never the only sign. A count "7 marks"
+  in the block head. Only words the text holds as written are marked (whole words, any capitals, a space matches any
+  run of spaces, a CJK neighbour never blocks a mark, accents stay with their letter, overlapping marks merge into
+  one); the others are listed under it ("Named, but not in your prompt as
+  written: …").
+- The hint under it always says WHOSE opinion it is ("in the opinion of the model in LM Studio / the online chat's AI /
+  the Test answer (no AI); not a fixed rule"), and says so plainly when nothing could be marked or nothing was named.
+- Then one result block per shorter version ("About 75%", "About 50%"): the house-style block head with "23 of 29
+  words" (tags and CJK characters count one by one) and Copy, the text, the length note, and "Use as my prompt" (puts
+  it in the form's box and focuses it). A missing part shows the house-style missing block with "Ask for this part
+  again"; an empty list of words is an answer, not a missing part.
+- Reference: PromptPrism `opShorterHtml`, `opWeakMarks`, test `tools/make-test-optimise.mjs` (I9 steps).
+
 ## Large picture with small pictures (agreed 2026-12-01, LensLoom Create Pictures card)
 - For pictures made one after another (a session's results): ONE picture large, the newest, or the one chosen below
   it, as a button (`zoom-in` cursor, `--sunken`, radius 10px, `object-fit: contain`, about 60vh tall, at least 220px)
