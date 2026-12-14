@@ -17,6 +17,7 @@ icon differ. TensorTailor (`D:\AI\tools\llmfit-studio`) is the reference (user, 
   rules. Copy the three token blocks into the app's own `<style>` unchanged; the app adds only its accent tokens and
   app-only tokens (for example TensorTailor's `--seg-*`).
 - `references/apps.md`: every app with its folder, repo, theme key, accent tokens and logo colours.
+- `references/app-logs.md`: the apps' day logs.
 - To change the house style: change these files first (with the user's OK), then update and rebuild every app, then
   run the check (rule 10) on each. Never change shared tokens inside one app only.
 
