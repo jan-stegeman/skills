@@ -2,7 +2,7 @@
 
 Every app that runs from the BootBay stick (BootBay, GlyphGarage, PromptPrism, TensorTailor, VoiceVane, LensLoom)
 writes a day log, so that Claude can check itself when the owner says "check de log files" in the BootBay chat.
-BootBay has it since commit a64ded0; the reference code is `D:\AI\tools\bootbay\stick\_Start\scripts\bootbay-log.ps1`.
+BootBay has it since commit 3f85063; the reference code is `D:\AI\tools\bootbay\stick\_Start\scripts\bootbay-log.ps1`.
 
 ## Place and size
 - `<stick>\Documents\Logs\<App>\<yyyy-MM-dd>.log`; the same app run on the PC writes `D:\AI\Logs\<App>\`.
@@ -31,7 +31,7 @@ fake secrets.
 A page cannot write a file itself. It keeps its lines in a queue in localStorage (`gg-daylog`, `tt-daylog`,
 `pp-daylog`: items `{d:"yyyy-MM-dd", t:"HH:mm:ss", k:KIND, p:Part, x:text}`, already cleaned, 7 days) and sends them
 to the BootBay helper, which cleans them again and writes them. The owner chose the **log door** (choice B,
-2026-12-14, chat "BootBay 43"; BootBay commit e9c22a1):
+2026-12-14, chat "BootBay 43"; BootBay commit d367635):
 - While the helper runs it writes `<stick>\_Start\log-door.js`: `window.BB_LOG = {"port":47321,"key":"<64 hex>"};`
   and deletes it when it stops (a stale one after a closed window is harmless: the call fails, the queue waits).
 - The app loads it **dynamically**, never with a static tag (on the PC the file is missing, and a static tag gives a
