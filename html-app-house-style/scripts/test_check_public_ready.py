@@ -283,6 +283,17 @@ def main() -> int:
         built.write_text(f"<p>mail {OK_MAIL} or git@github.com</p>", encoding="utf-8")
         case("no-reply e-mail in the built page is OK", clean, True, "1 built file(s)", "--built", str(built))
 
+        # 2026-12-14 (PromptPrism I12): a file over 20 MB cannot be scanned; --known-big accepts exactly the
+        # version (git blob id) a person checked by hand, and no other version of it.
+        r = new_repo(tmp, "big")
+        (r / "w.bin").write_bytes(bytes(range(256)) * (21 * 4096))
+        commit(r)
+        big_id = subprocess.run(["git", "hash-object", "w.bin"], cwd=r, capture_output=True, text=True, check=True).stdout.strip()
+        case("a file over 20 MB fails without --known-big", r, False, "w.bin is bigger than 20 MB")
+        case("a file over 20 MB checked by hand is OK", r, True, "OK public ready", "--known-big", big_id)
+        (r / "w.bin").write_bytes(bytes(range(255, -1, -1)) * (21 * 4096))
+        case("another version of that file fails again", r, False, "w.bin is bigger than 20 MB", "--known-big", big_id)
+
         short = tmp / "short.txt"
         short.write_text("abc\n", encoding="utf-8")
         case("too short private word is refused", clean, False, "shorter than 4 characters", private=short)

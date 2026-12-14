@@ -27,10 +27,13 @@ Usage:
   python -I -X utf8 check_public_ready.py <repo> [--built FILE ...] [--allow REGEX ...] [--private-list FILE]
          [--notes PATH ...] [--require FILE ...]
 --allow REGEX: a hit that matches it is accepted (for example a third-party e-mail that a license requires).
+--known-big ID ...: git blob ids (git hash-object <file>) of files over 20 MB that a person checked by hand, such as
+  model weights; only that exact version is accepted, any other version of the file is reported again.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
 import re
 import subprocess
@@ -156,7 +159,12 @@ def decode(data: bytes) -> str | None:
     return None
 
 
-def scan_blobs(repo: Path, blobs: dict[str, str], sc: Scanner) -> int:
+def blob_id(data: bytes) -> str:
+    """The git blob id of a file's bytes (what git hash-object prints)."""
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def scan_blobs(repo: Path, blobs: dict[str, str], sc: Scanner, known_big: frozenset[str] = frozenset()) -> int:
     """Read each blob (sha -> label) with one git cat-file process and scan it."""
     if not blobs:
         return 0
@@ -175,6 +183,8 @@ def scan_blobs(repo: Path, blobs: dict[str, str], sc: Scanner) -> int:
             if head[1] != b"blob":
                 continue
             if size > MAX_BYTES:
+                if sha in known_big:
+                    continue
                 sc.problems.add(f"FAIL {label} is bigger than {MAX_BYTES // 1048576} MB: check it by hand")
                 continue
             text = decode(data)
@@ -257,6 +267,7 @@ def main() -> int:
     ap.add_argument("--private-list")
     ap.add_argument("--notes", nargs="*", default=DEFAULT_NOTES)
     ap.add_argument("--require", nargs="*", default=[], help="extra files that must be in git")
+    ap.add_argument("--known-big", nargs="*", default=[], help="git blob ids of files over 20 MB checked by hand")
     a = ap.parse_args()
     repo = Path(a.repo).resolve()
     try:
@@ -267,6 +278,7 @@ def main() -> int:
 
     private, private_note = load_private(a.private_list)
     sc = Scanner(private, [re.compile(x) for x in a.allow])
+    known_big = frozenset(x.lower() for x in a.known_big)
     problems = sc.problems
     refs = REFS if has_commits(repo) else ["--branches", "--tags", "--remotes"]
 
@@ -291,6 +303,8 @@ def main() -> int:
         if not f.is_file():
             continue
         if f.stat().st_size > MAX_BYTES:
+            if blob_id(f.read_bytes()) in known_big:
+                continue
             problems.add(f"FAIL {p} is bigger than {MAX_BYTES // 1048576} MB: check it by hand")
             continue
         text = decode(f.read_bytes())
@@ -315,7 +329,7 @@ def main() -> int:
                 sc.scan(f"commit message {h}", body)
     for path in ever:
         sc.scan("file name (history)", path, lines=False)
-    versions = scan_blobs(repo, blobs, sc)
+    versions = scan_blobs(repo, blobs, sc, known_big)
     for b in a.built:
         f = Path(b)
         if not f.is_file():
