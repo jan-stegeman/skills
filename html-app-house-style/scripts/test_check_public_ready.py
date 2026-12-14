@@ -294,6 +294,21 @@ def main() -> int:
         (r / "w.bin").write_bytes(bytes(range(255, -1, -1)) * (21 * 4096))
         case("another version of that file fails again", r, False, "w.bin is bigger than 20 MB", "--known-big", big_id)
 
+        # 2026-12-14 (GlyphGarage 96, the owner's choice A): an old, already pushed version with made-up example paths
+        # can be skipped by its blob id with --checked-history; the file on disk and any other version still fail.
+        r = new_repo(tmp, "checked")
+        fake = "C:" + "\\Users\\Ann Example\\secret.txt"
+        write(r, {"t.json": f"[\"{fake}\"]\n"})
+        commit(r)
+        old_id = subprocess.run(["git", "rev-parse", "HEAD:t.json"], cwd=r, capture_output=True, text=True, check=True).stdout.strip()
+        write(r, {"t.json": "[\"C:\" + \"\\\\Users\"]\n"})
+        commit(r)
+        case("an old version with a made-up user folder fails without --checked-history", r, False, "t.json (history")
+        case("that old version checked by hand is OK", r, True, "OK public ready", "--checked-history", old_id)
+        write(r, {"t.json": f"[\"{fake}\"]\n", "u.json": f"[\"{fake}\"]\n"})
+        case("the same text on disk (and in another file) still fails", r, False, "Windows user folder in t.json:1", "--checked-history", old_id)
+        case("a short id is refused", r, False, "full 40-character git blob ids", "--checked-history", old_id[:7])
+
         short = tmp / "short.txt"
         short.write_text("abc\n", encoding="utf-8")
         case("too short private word is refused", clean, False, "shorter than 4 characters", private=short)

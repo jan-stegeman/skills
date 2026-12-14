@@ -29,6 +29,10 @@ Usage:
 --allow REGEX: a hit that matches it is accepted (for example a third-party e-mail that a license requires).
 --known-big ID ...: git blob ids (git hash-object <file>) of files over 20 MB that a person checked by hand, such as
   model weights; only that exact version is accepted, any other version of the file is reported again.
+--checked-history ID ...: git blob ids of OLD versions of a file (staged or in the history) whose hits a person
+  checked by hand, such as made-up example paths in a test that are already pushed (GlyphGarage 96, the owner's
+  choice A, 2026-12-14); only those exact versions are skipped. The file on disk and every other version are still
+  scanned, so a real leak in any later version is reported.
 """
 from __future__ import annotations
 
@@ -164,8 +168,10 @@ def blob_id(data: bytes) -> str:
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
-def scan_blobs(repo: Path, blobs: dict[str, str], sc: Scanner, known_big: frozenset[str] = frozenset()) -> int:
-    """Read each blob (sha -> label) with one git cat-file process and scan it."""
+def scan_blobs(repo: Path, blobs: dict[str, str], sc: Scanner, known_big: frozenset[str] = frozenset(),
+               checked: frozenset[str] = frozenset()) -> int:
+    """Read each blob (sha -> label) with one git cat-file process and scan it (not the versions checked by hand)."""
+    blobs = {sha: label for sha, label in blobs.items() if sha not in checked}
     if not blobs:
         return 0
     proc = subprocess.Popen(["git", "-C", str(repo), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
@@ -268,6 +274,8 @@ def main() -> int:
     ap.add_argument("--notes", nargs="*", default=DEFAULT_NOTES)
     ap.add_argument("--require", nargs="*", default=[], help="extra files that must be in git")
     ap.add_argument("--known-big", nargs="*", default=[], help="git blob ids of files over 20 MB checked by hand")
+    ap.add_argument("--checked-history", nargs="*", default=[],
+                    help="git blob ids of old file versions whose hits were checked by hand (the file on disk is always scanned)")
     a = ap.parse_args()
     repo = Path(a.repo).resolve()
     try:
@@ -329,7 +337,10 @@ def main() -> int:
                 sc.scan(f"commit message {h}", body)
     for path in ever:
         sc.scan("file name (history)", path, lines=False)
-    versions = scan_blobs(repo, blobs, sc, known_big)
+    checked = frozenset(x.lower() for x in a.checked_history)
+    if any(not re.fullmatch(r"[0-9a-f]{40}", x) for x in checked):
+        problems.add("FAIL --checked-history takes full 40-character git blob ids")
+    versions = scan_blobs(repo, blobs, sc, known_big, checked)
     for b in a.built:
         f = Path(b)
         if not f.is_file():
