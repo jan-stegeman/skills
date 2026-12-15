@@ -123,7 +123,9 @@ Reference: GlyphGarage `web/app.html` (Alt codes and ASCII table). Use these in 
   paint (no flash): `new URLSearchParams(location.search).get('theme')`, only `light` or `dark` (any other value is
   ignored). Order: the query, then the page's own saved choice, then Windows (`prefers-color-scheme`).
 - The query wins for that visit only: the page does not save it as the user's own choice, so the app opened on its
-  own (a bookmark) keeps the choice made inside the app. Pressing "Light or dark" in the app saves as usual.
+  own (a bookmark) keeps the choice made inside the app. Pressing "Light or dark" in the app saves as usual and
+  removes `?theme=` from the address (`history.replaceState`, keeping the `#link`), so a reload keeps that choice
+  (as LensLoom 02d8be3). Without Chrome, Windows opens the file without the query: the page then uses its own choice.
 - Test per app: open it with `?theme=dark` and with `?theme=light` while the saved choice and Windows say the other;
   the page must paint in the query's theme, and a bad value (`?theme=blue`) changes nothing.
 
