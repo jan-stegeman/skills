@@ -113,6 +113,20 @@ Reference: GlyphGarage `web/app.html` (Alt codes and ASCII table). Use these in 
   (`Math.max(2200, 60 * text.length)`); a failure message ("Not saved…", "Could not…") stays until the next click or
   key; TensorTailor 3.2 s and GlyphGarage 1.8 s fixed times move to this rule in their own chats.
 
+## Follow the theme of the page that opened you (agreed 2026-12-15, BootBay W4, the user chose "A: ?theme= in links")
+- Why: BootBay's Start runs on `http://127.0.0.1:<port>` and the apps and their What's new / How to install pages on
+  the stick run on `file://`, so they cannot read each other's saved light or dark. Without help, a page that Start
+  opens follows Windows or its own old choice, and the user sees light after dark.
+- Start (through its helper) opens every page and app with `?theme=dark` or `?theme=light` in the link: a query, never
+  in the `#`, so an app's own `#link` (such as `#cmd-network`) keeps working: `app.html?theme=dark#cmd-network`.
+- Every app and every generated page reads it first, in the `<head>` script that sets `data-theme` before the first
+  paint (no flash): `new URLSearchParams(location.search).get('theme')`, only `light` or `dark` (any other value is
+  ignored). Order: the query, then the page's own saved choice, then Windows (`prefers-color-scheme`).
+- The query wins for that visit only: the page does not save it as the user's own choice, so the app opened on its
+  own (a bookmark) keeps the choice made inside the app. Pressing "Light or dark" in the app saves as usual.
+- Test per app: open it with `?theme=dark` and with `?theme=light` while the saved choice and Windows say the other;
+  the page must paint in the query's theme, and a bad value (`?theme=blue`) changes nothing.
+
 ## Single-key shortcuts and contrast themes (agreed 2026-12-02, PromptPrism; the user chose "Tools menu" after pictures)
 - Why: WCAG 2.1.4 asks that a shortcut of one letter, digit or punctuation key that works on the whole page can be
   turned off, because speech input that types single letters can trigger it. Windows contrast themes (forced colours)
