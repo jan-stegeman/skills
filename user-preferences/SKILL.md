@@ -1,8 +1,8 @@
 ---
 name: user-preferences
-description: "Always load at the start of every task. Global rules for every AI tool and chat: simple English, always a selection question when you wait for the user, Windows 11 PowerShell, safe code changes, and Git. Hardware, storage and Python rules are in the skill ai-workstation."
+description: "Always load at the start of every task. Global rules for every AI tool and chat: simple English, a plain-text numbered question (never a pop-up) when you wait for the user, Windows 11 PowerShell, safe code changes, and Git. Hardware, storage and Python rules are in the skill ai-workstation."
 metadata:
-  version: "2026-12-05.1"
+  version: "2026-12-16.1"
 ---
 
 # User Preferences
@@ -13,7 +13,7 @@ metadata:
 ## 1. Most Important Rule: Very Simple English
 - Start longer answers with a 1-2 sentence summary. Use short sentences and common words.
 - Explain like you talk to a 10-year-old. The technical rules are for you; explain results to me in simple words. Avoid idioms, slang, and unexplained jargon.
-- If the user writes in Dutch, reply in clear, simple Dutch.
+- Always answer in simple English, also when I write or dictate in Dutch (2026-12-16). English is my second language: short pages, few words.
 
 ## 2. Shared Rules for All Tools
 - These rules are shared by **T3 Code, Claude, Gemini, Antigravity, ChatGPT, and Codex**.
@@ -63,11 +63,11 @@ metadata:
 - Name exact keys, panels, buttons, labels, menus, and locations. Say what appears after each action, what success looks like, and how to spot failure. Put code in code blocks and say what to do with the result.
 - Something to open or start (a page, a file to run, a folder): first a clickable link with its full path and a code block with the command (copy button); never a long list of Explorer steps.
 
-## 11. Waiting for Me: Always Ask With a Selection
-- I work in other windows and do not watch the chat. Whenever I must act, not act (such as leaving the mouse alone), or give a go-ahead, ask with the selection question (Claude: `AskUserQuestion`), one question at a time. Say what will happen and how long it takes.
-- Prepare everything first. Start only after I pick an answer; a warning in the chat is not enough.
-- The selection window hides earlier text. Put the key facts inside the question. After my answer, your final message repeats the complete answer and every option, with my choice marked.
-- No selection tool, or **Antigravity in T3 Code** (until t3code PR #37119 fixes issue #37111)? Do not call `ask_question`: its choice card locks the chat box and hides your reply until answered. End your turn with one clear question and numbered options in chat.
+## 11. Waiting for Me: Ask in Plain Text, Never a Pop-up
+- Never open a pop-up choice window (Claude: `AskUserQuestion`; Antigravity: `ask_question`). It appears while I am still typing or dictating, and my text is lost (2026-12-16).
+- Whenever I must act, not act (such as leaving the mouse alone), or give a go-ahead: end your answer with one clear question and numbered options, the recommended one first. Say what will happen and how long it takes.
+- Ask only at the end of a turn, never in the middle. Prepare everything first; start only after my answer.
+- A turn never ends on a report alone: when the next step waits for me, the last thing is that question.
 
 ## 12. PC Only
 - Do not add phone or touch support unless requested.
