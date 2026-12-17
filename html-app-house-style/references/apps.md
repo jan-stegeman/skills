@@ -10,6 +10,7 @@ Each app has its own accent, so the user sees at once which app is open. Everyth
 | PromptPrism | `D:\AI\tools\prompt-prism` | jan-stegeman/promptprism (planned, private) | `pp-theme` | fuchsia | prism: triangle, one ray in, two out |
 | LensLoom | `D:\AI\tools\lens-loom` | jan-stegeman/lensloom (private) | `ll-theme` | violet | lens aperture (Lucide "aperture", ISC) |
 | BootBay | `D:\AI\tools\bootbay` | jan-stegeman/bootbay (private) | `bb-theme` | lime | USB stick |
+| OmniKit | `D:\AI\tools\omnikit` | jan-stegeman/omnikit (planned, private) | engine setting `look` | lime (same as BootBay) | USB stick |
 
 ## Accent tokens
 
@@ -85,6 +86,10 @@ its build-info version comes from `BB_VERSION`. Its boot menu (below) is not an 
 | `--accent-ring` | `rgba(67, 107, 13, .35)` | `rgba(163, 230, 53, .4)` |
 | logo 1 / 2 / 3 / glow | `#d9f99d` / `#84cc16` / `#3f6212` / `rgba(132, 204, 22, .35)` (dark `.3`) | same |
 
+OmniKit (the 2 TB stick rebuilt as one program, from 2026-12-16) uses the same lime tokens on purpose: it replaces
+BootBay, and the boot menu is lime too, so the whole stick keeps one colour (the user chose lime 2026-12-17 after
+seeing lime, graphite and bronze). Its theme is kept in the engine's settings, not in localStorage.
+
 Light accent darker since 2026-12-04 (was `#4d7c0f`): on its own `--accent-soft` fill it came to 4.12-4.39:1 (side
 bar, hovered buttons), below 4.5. `#436b0d` gives about 5.1-5.4:1 there and keeps `--accent-2` a different, darker
 green. Contrast (check_house_style.py): accent on panel 6.27:1 light / 12.13:1 dark, button text 6.27:1 / 9.69:1.
@@ -110,7 +115,7 @@ the PNGs. Change all of them together.
 
 Contrast (computed): accent on panel 12.1:1, on bg 13.1:1. Lime lies between green `--perfect` and amber
 `--marginal`; the boot screen shows no green status and its warnings are amber text in a fixed place, so they stay
-apart there. Lime is taken by BootBay (above); a new HTML app should not take it.
+apart there. Lime is taken by BootBay and its successor OmniKit (above); any other new HTML app should not take it.
 
 ## Picking a colour for a new app
 
