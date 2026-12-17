@@ -52,7 +52,7 @@ icon differ. TensorTailor (`D:\AI\tools\llmfit-studio`) is the reference (user, 
 ## 5. Accent Colour per App
 - Each app has its own accent (`--accent`, `--accent-2`, `--accent-soft`, `--accent-text`, `--accent-ring`) in all three
   token blocks, and logo tokens `--logo-1/2/3`, `--logo-glow`. Taken: TensorTailor indigo, GlyphGarage teal,
-  PromptPrism fuchsia, LensLoom violet, BootBay lime (also its Ventoy boot menu and OmniKit, BootBay's successor; see apps.md).
+  PromptPrism fuchsia, LensLoom violet, BootBay lime (also its boot menu and OmniKit; see apps.md).
 - A new app: pick a free colour (rules in apps.md), show the user 2-3 choices as pictures in light and dark, let them
   choose, then add the app to apps.md.
 
