@@ -227,6 +227,7 @@ HIGHLIGHT_FILL = re.compile(r"(^|[;\s{])background(-color)?\s*:\s*highlight\b", 
 CLASS_BAR = re.compile(r"""(^|\s)class\s*=\s*(["'])(?:[^"']*\s)?bar(?:\s[^"']*)?\2""")
 ROLE_IMG = re.compile(r"""(^|\s)role\s*=\s*["']?img\b""", re.I)
 ARIA_NAME = re.compile(r"""(^|\s)aria-label(ledby)?\s*=\s*["'][^"'\s]""", re.I)
+BAR_FILL_CHILD = re.compile(r"\s*<i\b")
 
 
 def score_bar_faults(css, page):
@@ -240,8 +241,12 @@ def score_bar_faults(css, page):
     forced = [(s, body) for b in dark_media_bodies(css, FORCED_MEDIA) for sel, body in top_rules(b) for s in split_selectors(sel)]
     forced_missing = not (any(BAR_ONLY.search(s) and BAR_BORDER.search(body) for s, body in forced)
                           and any(BAR_FILL.search(s) and HIGHLIGHT_FILL.search(body) for s, body in forced))
-    unnamed = sum(1 for _, attrs in TAG.findall(COMMENT.sub("", page))
-                  if CLASS_BAR.search(attrs) and not (ROLE_IMG.search(attrs) and ARIA_NAME.search(attrs)))
+    # A score bar holds its fill (<i>) right inside; a .bar without one is something else, such as GlyphGarage's tool
+    # bars next to PromptPrism's score bars in OmniKit's one page (2026-12-20).
+    text = COMMENT.sub("", page)
+    unnamed = sum(1 for m in TAG.finditer(text)
+                  if CLASS_BAR.search(m.group(2)) and BAR_FILL_CHILD.match(text, m.end())
+                  and not (ROLE_IMG.search(m.group(2)) and ARIA_NAME.search(m.group(2))))
     return status, forced_missing, unnamed
 
 

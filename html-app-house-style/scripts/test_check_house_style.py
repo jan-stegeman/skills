@@ -164,6 +164,8 @@ WARNING_CASES = [
     # components.md "Score bars" (new 2026-12-12, PromptPrism Optimise, a warning first)
     ("score bars with the accent fill, contrast rules and names (also in a template string): no warning",
      page(css=CSS + BARS_CSS) + BARS_HTML, 0, False),
+    ("a tool bar (.bar without a fill inside) next to score bars: no warning (OmniKit, 2026-12-20)",
+     page(css=CSS + BARS_CSS) + BARS_HTML + '<div class="bar"><div class="tabs" role="tablist" aria-label="View"></div></div>', 0, False),
     # components.md "Paste-back box" (new 2026-12-12, PromptPrism Online chat, a warning first)
     ("paste-back box named by its heading, steps with a contrast-theme border (in a template string): no warning",
      page(css=CSS + CHAT_CSS) + CHAT_HTML, 0, False),
@@ -271,7 +273,7 @@ OUTPUT_CASES = [
      page(css=CSS + "\n.sc .bar i { background: var(--accent); }\n@media (forced-colors: active) { .sc .bar i { background: Highlight; } }") + BARS_HTML, 0,
      "WARNING: score bars (.bar i) without their contrast-theme rules"),
     ("score bars without role img or a name: warning",
-     page(css=CSS + BARS_CSS) + '<span class="bar"><i></i></span><span class="bar" role="img" aria-label=""></span><span class="x bar" role="img" aria-label="5 of 100"></span>', 0,
+     page(css=CSS + BARS_CSS) + '<span class="bar"><i></i></span><span class="bar" role="img" aria-label=""> <i></i></span><span class="x bar" role="img" aria-label="5 of 100"><i></i></span>', 0,
      'WARNING: a score bar (class="bar") without role="img" and an aria-label (2x)'),
     # components.md "Paste-back box": a box without a name, steps without a contrast-theme border
     ("paste-back box without role group or aria-labelledby: warning",
