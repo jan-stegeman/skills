@@ -59,6 +59,10 @@ Reference: GlyphGarage `web/app.html` (Alt codes and ASCII table). Use these in 
   ", 3 missing"). A row that still does not fit scrolls sideways instead of wrapping (`flex-wrap: nowrap;
   overflow-x: auto`, buttons `flex: none`, focus ring inside the button with `outline-offset: -2px`); the render
   code saves and restores `scrollLeft` when it draws the row again and scrolls the chosen tab into view.
+- A tab with a count ("History 1"; agreed 2026-12-21, OmniKit's Prompts room, where PromptPrism had the number in its
+  side menu): the number follows the name inside the tab button, in a `<span>` with `--muted` colour, weight 400 and
+  `font-variant-numeric: tabular-nums`; the span is empty and hidden (`:empty { display: none }`) at 0. The name stays
+  the tab's label; the number changes only when the list changes, never a badge or a filled pill.
 
 ## Tiles (cheat-sheet view)
 - Grid `repeat(auto-fill, minmax(86px, 1fr))`, gap 8px; tile 94px high, `--panel-2` + `--elev`, radius 10px.
