@@ -1319,6 +1319,11 @@ Pictures: `D:\AI\tools\glyph-garage\design\pictures\gg53-tabbar-*.png` and `gg53
   `4px 0`, gap `4px 18px`, a wrapping row; the chosen topic `--text` with a 2px `--accent` line under it. Both rows
   keep their choice (`sessionStorage`); a link to a topic opens its group first. Never more than about 7 topics in a
   group; a group with one topic shows no second row.
+- **Tools of a room in groups** (agreed 2026-12-28, OmniKit Network, the user chose "2A" on a page with three labelled
+  designs `D:\AI\OmniKit\design-060\index.html`): a room with more tools than one tab row holds uses the same two
+  levels, the groups (no numbers: not a learning order) over the tools; a group opens the tool chosen last in it, a
+  link to a tool opens its group, the arrow keys move inside one row. A guide page inside (Network basics) keeps its
+  own group and topic rows under them.
 - **A group row that does not fit** (agreed 2026-12-06, GlyphGarage GG 61, the user chose "A · two lines,
   left-aligned" after a live comparison `D:\AI\tools\glyph-garage\design\gg61-groups\index.html`): the group row
   wraps to a second line inside its Toolbar frame, left-aligned, never a sideways scroll:
@@ -1580,6 +1585,17 @@ three styles side by side on one page ("precies goed"; build plan
   1 px `--line` above each next part when the content column is 1180 px or less (container query; narrower parts squeeze the label and value of `.rows2`). Never for parts
   that are not about the same subject; never a part without a heading. Reference: BootBay `src/start.template.html`
   (`.parts`, `.part`, `renderCheck()`, `renderNew()`, `renderUpdate()`); UI check `tests/ui-checks.js` (`home`).
+
+## Status tiles (a row of states on a start page; agreed 2026-12-28, OmniKit Home, the user chose "1A" on a page with three labelled designs `D:\AI\OmniKit\design-060\index.html`)
+- For a start page that sums up what needs the user (OmniKit Home: Updates, Stick health, Backup, Home server). At most
+  4 tiles in one row, `repeat(4, minmax(0, 1fr))`, gap 12px; under about 1150 px of content they go 2 by 2.
+- A tile is an `<a>` to the room or tab that holds the details (whole tile clickable, `title` = where it goes):
+  `--panel` + `--elev`, radius `--radius`, padding `12px 16px 14px`, a 3px top line in the state colour (`--perfect`
+  all well, `--marginal` needs a look, `--tight` a fault, `--line-2` not known), hover `--accent-soft`.
+- Inside, three lines: the label with its 16px line icon (600 13px `--muted`), the value (700 22px, in the state
+  colour; `--text` when not known), and one short line (12.5px `--muted`: what, when). No buttons inside a tile.
+- The state is also in the words (OK, 2 ready, 4 days ago), never only in the colour. Not known (no helper, never
+  checked): a `--faint` dash as the value and the reason as the line.
 
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
