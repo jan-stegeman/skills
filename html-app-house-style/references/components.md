@@ -1631,6 +1631,18 @@ three styles side by side on one page ("precies goed"; build plan
   file name, a hash or a command inside a value is `<code>` (12px mono). Mono for whole sentences or plain words is
   never used.
 
+## Topic list (a long guide as the chapters of a book; agreed 2026-12-29, OmniKit Network basics and Wireshark, the user chose look "7" on the same page)
+- For a guide page with two-level tabs and a jump bar (see "Two-level tabs, topic jump bar, Back/Next and word cards")
+  with many topics (20 or more). The group row, the topic row and the jump bar become ONE list in a left column of
+  220px, gap 24px, with a 1px `--line` border on its right; the topic takes the rest (`minmax(0, 1fr)`).
+- In the side menu's look: group headings 11px 600 uppercase `--faint` (number first: "1 Basics"); topics are buttons
+  (13.5px `--text-2`, min-height 32px, radius 8px, hover `--hover`); the open topic `aria-current="true"` in
+  `--accent-soft` / `--accent`, 600. Under the open topic its parts (the jump bar's headings) as smaller buttons
+  (12.5px `--muted`) with a 2px `--accent-ring` line on their left; a click jumps to the heading.
+- The list is sticky (top 8px) and scrolls on its own when it is taller than the window. Up and Down (Home, End) move
+  through it. Back and Next stay at the end of each topic; a topic opened any way (Back/Next, a link, the search)
+  marks its item and puts the focus on it. The tabs stay in the page, hidden, so links and tests keep their logic.
+
 ## Line width (agreed 2026-12-29, OmniKit, the user chose look "6" on the same page)
 - Text in a card or a page note stops at about 100 letters: `main :is(.card, .pg-card, .page-note) p { max-width:
   100ch }`. Cards, tables, pictures, diagrams and buttons keep the full width. Centred text (an empty state, a drop
