@@ -117,6 +117,25 @@ Reference: GlyphGarage `web/app.html` (Alt codes and ASCII table). Use these in 
   (`Math.max(2200, 60 * text.length)`); a failure message ("Not saved…", "Could not…") stays until the next click or
   key; TensorTailor 3.2 s and GlyphGarage 1.8 s fixed times move to this rule in their own chats.
 
+## Side menu: stars, a Pinned group and one open group (agreed 2026-12-29, OmniKit; the user chose "A" on a page with three labelled designs `D:\AI\OmniKit\review-2026-12-29\menu-choice.html`)
+- For a side menu with many rooms in groups that no longer fits one screen (OmniKit: 26 rooms in 4 groups at
+  1600 x 1000). Group heads keep their fold arrow (`.nav-head`, 13px chevron, `rotate(-90deg)` when folded).
+- A star at the end of every room row: its own `button.nav-star` beside the room link (never inside it), 24px square,
+  radius 6px, a 14px line star (stroke 2), `aria-pressed`, `aria-label` "Pin <room>" or "Unpin <room>". It shows when
+  the row is pointed at or holds the keyboard focus (opacity 0 to 1); a pinned room's star always shows, filled in
+  `--accent`. Hover `--hover`. Enter or Space toggles it.
+- Pinned rooms form a group "Pinned" right under Home, in the order they were pinned, with the same head and fold
+  arrow as the other groups; a pinned room also stays in its own group. Nothing pinned: no Pinned group.
+- Only the group of the open room is unfolded (and Pinned); the other groups show only their head. Opening a room in
+  a folded group unfolds that group. A group the user folds or unfolds by hand stays that way. While searching, every
+  group shows its hits.
+- Settings sits at the bottom of the side bar below a 1px `--line`, always in view; the menu scrolls above it.
+- Stars and folds are saved with the settings that travel with the stick; without the helper they last while the
+  window is open. Help gets a row for the star and one for Pinned, each showing its icon.
+- Test: at 1600 x 1000 the whole menu fits without scrolling with one group open; the star is reached with Tab and
+  toggled with Enter or Space; the star's contrast is at least 3:1 in light and dark. Reference: OmniKit
+  `renderMenu()` in `app\OmniKit.html`.
+
 ## Follow the theme of the page that opened you (agreed 2026-12-15, BootBay W4, the user chose "A: ?theme= in links")
 - Why: BootBay's Start runs on `http://127.0.0.1:<port>` and the apps and their What's new / How to install pages on
   the stick run on `file://`, so they cannot read each other's saved light or dark. Without help, a page that Start
