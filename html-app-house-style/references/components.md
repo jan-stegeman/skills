@@ -1643,6 +1643,14 @@ three styles side by side on one page ("precies goed"; build plan
   through it. Back and Next stay at the end of each topic; a topic opened any way (Back/Next, a link, the search)
   marks its item and puts the focus on it. The tabs stay in the page, hidden, so links and tests keep their logic.
 
+## New in this version (a card once per version; agreed 2026-12-29, OmniKit Home, the user chose look "9" on the same page)
+- On the start page, ABOVE the status tiles, after the page note. A normal card: `.card-icon` tile (sparkle), h2 "New in
+  this version", under it a small `--muted` line "<version> · shown once"; at the right of its head one small
+  secondary button "Got it". The body is a plain list of three to five short sentences about what changed for the
+  user (no codes, no file names), line-height 1.7. No fold arrow (Got it closes it).
+- Shown only for a real version (never a dev build) with news written for it, once: Got it saves the news id in the
+  settings that travel with the app and moves the focus to the first tile. Settings has one row to turn it off.
+
 ## Line width (agreed 2026-12-29, OmniKit, the user chose look "6" on the same page)
 - Text in a card or a page note stops at about 100 letters: `main :is(.card, .pg-card, .page-note) p { max-width:
   100ch }`. Cards, tables, pictures, diagrams and buttons keep the full width. Centred text (an empty state, a drop
