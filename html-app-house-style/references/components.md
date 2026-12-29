@@ -1616,6 +1616,26 @@ three styles side by side on one page ("precies goed"; build plan
 - The state is also in the words (OK, 2 ready, 4 days ago), never only in the colour. Not known (no helper, never
   checked): a `--faint` dash as the value and the reason as the line.
 
+## Row fold (a long tool list kept short; agreed 2026-12-29, OmniKit Windows tools, the user chose look "4" on the picture page `D:\AI\OmniKit\review-2026-12-29\looks.html`)
+- For a list of many tool rows (`.item` with a `data-key`) where each row has a name, one line of what it does, labels,
+  and extra lines (notes, limits). The row shows its name, its first line and its labels; the extra lines
+  (`p.why` without an id) open with a small arrow.
+- The arrow is the card fold button (`button.fold`, 30px, chevron, `aria-expanded`, rotated -90deg when shut), placed
+  FIRST in the row's buttons (`.acts`), vertically centred. `aria-label` "More about <name>" / "Less about <name>",
+  `title` More / Less. Shut by default; a row that was opened stays open when the list draws again (by `data-key`).
+- A line that says why a button is grey (a `p.why` WITH an id, tied by `aria-describedby`) always shows. A status row
+  (a result, a check, no `data-key`) gets no arrow. Keyboard focus from search goes to the Run button, never the arrow.
+
+## Fact values in the normal font (agreed 2026-12-29, OmniKit, the user chose look "5" on the same page)
+- In a fact list (`dl.rows2`: label, value), the value is in the normal font, 13px, line-height 1.6. Only a path, a
+  file name, a hash or a command inside a value is `<code>` (12px mono). Mono for whole sentences or plain words is
+  never used.
+
+## Line width (agreed 2026-12-29, OmniKit, the user chose look "6" on the same page)
+- Text in a card or a page note stops at about 100 letters: `main :is(.card, .pg-card, .page-note) p { max-width:
+  100ch }`. Cards, tables, pictures, diagrams and buttons keep the full width. Centred text (an empty state, a drop
+  area) keeps its centre with `margin-inline: auto`.
+
 ## Empty states and caution labels
 - An area with nothing yet (no result, a stage not built yet): GlyphGarage's `.empty-state`, a 1px dashed
   `--line-2` box, radius 10px, padding 16px, muted 13px centred text. Say what will be there and how to get it (with
