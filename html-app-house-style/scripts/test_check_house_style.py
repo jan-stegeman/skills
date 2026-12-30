@@ -59,6 +59,9 @@ CASES = [
     ("accent set missing a token in light", page(css=CSS + SET.format(l=SET_L.replace("--accent-ring: rgba(162, 28, 175, .3);", ""), d=SET_D, c=SET_D)), 1),
     ("accent set differs between the dark blocks", page(css=CSS + SET.format(l=SET_L, d=SET_D, c=SET_D.replace("#e879f9", "#f0abfc"))), 1),
     ("accent set with low contrast", page(css=CSS + SET.format(l=SET_L.replace("#a21caf", "#e879f9"), d=SET_D, c=SET_D)), 1),
+    ("accent set with its chosen-dark block inside the dark media", page(css=CSS + '\n:root[data-accent="fuchsia"] { ' + SET_L + " }"
+                                                    + '\n@media (prefers-color-scheme: dark) { :root[data-accent="fuchsia"]:not([data-theme="light"]) { ' + SET_D
+                                                    + ' } :root[data-accent="fuchsia"][data-theme="dark"] { ' + SET_D + " } }"), 1),
     ("accent set without its dark media block", page(css=CSS + SET.format(l=SET_L, d=SET_D, c=SET_D).split("@media")[0]
                                                     + ':root[data-accent="fuchsia"][data-theme="dark"] { ' + SET_D + " }"), 1),
     # Sections 4 and 6: version and top bar.

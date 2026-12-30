@@ -135,8 +135,12 @@ def blocks(text):
 def accent_sets(text):
     """{name: {"light"|"dark"|"chosen": tokens}} for every :root[data-accent="<name>"] set (ACCENT_SETS)."""
     out = {}
+    dark_bodies = dark_media_bodies(text)
+    outside = text
+    for body in dark_bodies:  # the light and chosen forms count only outside the system-dark @media (Antigravity 074)
+        outside = outside.replace(body, "")
     for block, rx in ACCENT_SETS.items():
-        sources = dark_media_bodies(text) if block == "dark" else [text]
+        sources = dark_bodies if block == "dark" else [outside]
         for source in sources:
             for name, body in rx.findall(source):
                 tokens = out.setdefault(name, {}).setdefault(block, {})
