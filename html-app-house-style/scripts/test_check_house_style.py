@@ -24,6 +24,10 @@ BAR = ('<div class="brand-name">App</div><div class="brand-sub" id="ver"></div>'
 
 # Every app opens dark until the user chooses light (owner, 2026-12-08): data-theme="dark" on <html> in the markup.
 HTML = '<!doctype html><html lang="en-GB" data-theme="dark">'
+SET_L = "--accent: #a21caf; --accent-2: #86198f; --accent-soft: rgba(162, 28, 175, .1); --accent-text: #ffffff; --accent-ring: rgba(162, 28, 175, .3);"
+SET_D = "--accent: #e879f9; --accent-2: #f0abfc; --accent-soft: rgba(232, 121, 249, .12); --accent-text: #1a0520; --accent-ring: rgba(232, 121, 249, .35);"
+SET = ('\n:root[data-accent="fuchsia"] {{ {l} }}\n@media (prefers-color-scheme: dark) {{ :root[data-accent="fuchsia"]:not([data-theme="light"]) {{ {d} }} }}'
+       '\n:root[data-accent="fuchsia"][data-theme="dark"] {{ {c} }}')
 
 
 def page(css=CSS, light=LIGHT, dark=DARK, chosen=DARK, media=True, bar=BAR, info=INFO, html=HTML):
@@ -50,6 +54,13 @@ CASES = [
     ("missing field border token", page(css=CSS.replace("--field-line: #646e80;", "")), 1),
     ("dark block outside its @media", page(css=CSS.replace("@media (prefers-color-scheme: dark) {", "/* no media */", 1)
                                            .replace("--data: #6b7789;\n}\n}", "--data: #6b7789;\n}"), media=False), 1),
+    # Extra accent sets (components.md "Colour choice", OmniKit 2026-12-30): each set is checked like the main accent.
+    ("good accent set", page(css=CSS + SET.format(l=SET_L, d=SET_D, c=SET_D)), 0),
+    ("accent set missing a token in light", page(css=CSS + SET.format(l=SET_L.replace("--accent-ring: rgba(162, 28, 175, .3);", ""), d=SET_D, c=SET_D)), 1),
+    ("accent set differs between the dark blocks", page(css=CSS + SET.format(l=SET_L, d=SET_D, c=SET_D.replace("#e879f9", "#f0abfc"))), 1),
+    ("accent set with low contrast", page(css=CSS + SET.format(l=SET_L.replace("#a21caf", "#e879f9"), d=SET_D, c=SET_D)), 1),
+    ("accent set without its dark media block", page(css=CSS + SET.format(l=SET_L, d=SET_D, c=SET_D).split("@media")[0]
+                                                    + ':root[data-accent="fuchsia"][data-theme="dark"] { ' + SET_D + " }"), 1),
     # Sections 4 and 6: version and top bar.
     ("release version v2026.12.03-2", page(info=INFO.replace('"version":""', '"version":"v2026.12.03-2"')), 0),
     ("commit local outside a git repo", page(info=INFO.replace("a28f4d1", "local")), 0),

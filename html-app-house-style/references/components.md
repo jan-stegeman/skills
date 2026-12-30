@@ -457,6 +457,26 @@ Reference: GlyphGarage, Convert page (2026-11-26, checked against the real Windo
   back-off after faults, nothing while the page is hidden. Tests never reach the internet: intercept every request
   (CDP Fetch), answer with fakes, count them, and count requests the policy blocked.
 
+## Colour choice (agreed 2026-12-30, OmniKit; the user chose "A" on a page with two labelled forms `D:\AI\tools\Ventoy2TB\plan\omnikit-colour-picker-2026-12-30.html`)
+- Only in OmniKit, the one program (separate apps keep their one accent, section 5 of SKILL.md). Settings, card
+  "Travels with you", the row **Colour** (hint "Menu, buttons and links") right under **Look**.
+- A `.seg` group (`.seg seg-colours`, `role="group"`, `aria-labelledby` the row label) with one button per colour:
+  a 10px round `.dot` (`aria-hidden`, a 1px `--line-2` ring) and the colour's name, so the name always shows, never
+  colour alone. The pressed button is the normal soft segment (`--accent-soft`, `--accent` text, inset ring). The
+  group wraps (`flex-wrap: wrap`) when the card is narrow.
+- Each dot shows its colour in the theme on screen: tokens `--sw-<name>` in the light and both dark blocks.
+- The colours: lime (the default: the base tokens) plus `:root[data-accent="<name>"]` sets in the light form, the
+  dark `@media` form (`:root[data-accent="<name>"]:not([data-theme="light"])`) and `:root[data-accent="<name>"][data-theme="dark"]`.
+  Each set gives the five accent tokens and the logo tokens. `check_house_style.py` checks every set like the main
+  accent (4.5:1 or more, also on the soft fill). A colour must also stay clearly apart from the four status colours
+  (OmniKit measured CIEDE2000 against them: bronze and copper were left out, too close to amber and red).
+- The status colours never change with the choice; the boot menu (a picture theme) stays lime.
+- Contrast themes: `.dot` gets `forced-color-adjust: none` and a 1px `CanvasText` border; inside the pressed button
+  its colour again with `!important` (the shared block clears backgrounds inside a chosen item).
+- Test: a click recolours at once in light and dark (computed `--accent`, `--logo-2`), the engine saves it, a reload
+  keeps it, Lime removes `data-accent`; in forced colours the pressed dot keeps its colour; the page's colour list and
+  the engine's list are the same.
+
 ## Picture editor (one dialog for picture tools)
 Agreed 2026-11-20/21 (PromptPrism, mockup approved, then a second-model UI review). Reference: PromptPrism
 `web/app.html` (`dialog#dlgEdit`, `ed-*` CSS).

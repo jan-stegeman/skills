@@ -89,6 +89,10 @@ its build-info version comes from `BB_VERSION`. Its boot menu (below) is not an 
 OmniKit (the 2 TB stick rebuilt as one program, from 2026-12-16) uses the same lime tokens on purpose: it replaces
 BootBay, and the boot menu is lime too, so the whole stick keeps one colour (the user chose lime 2026-12-17 after
 seeing lime, graphite and bronze). Its theme is kept in the engine's settings, not in localStorage.
+Since 2026-12-30 OmniKit's Settings has a **Colour** choice (components.md "Colour choice"): lime stays the default;
+indigo (light `#4f46e5` / dark `#8a8cff`), teal (`#0d6b64` / `#2dd4bf`; the light one darker than GlyphGarage's so
+the soft fill passes), fuchsia (`#a21caf` / `#e879f9`) and graphite (`#374151` / `#d1d5db`) are the others. Separate
+apps still keep one accent each; violet stays LensLoom's (a separate program).
 
 Light accent darker since 2026-12-04 (was `#4d7c0f`): on its own `--accent-soft` fill it came to 4.12-4.39:1 (side
 bar, hovered buttons), below 4.5. `#436b0d` gives about 5.1-5.4:1 there and keeps `--accent-2` a different, darker
