@@ -10,7 +10,7 @@ Each app has its own accent, so the user sees at once which app is open. Everyth
 | PromptPrism | `D:\AI\tools\prompt-prism` | jan-stegeman/promptprism (planned, private) | `pp-theme` | fuchsia | prism: triangle, one ray in, two out |
 | LensLoom | `D:\AI\tools\lens-loom` | jan-stegeman/lensloom (private) | `ll-theme` | violet | lens aperture (Lucide "aperture", ISC) |
 | BootBay | `D:\AI\tools\bootbay` | jan-stegeman/bootbay (private) | `bb-theme` | lime | USB stick |
-| OmniKit | `D:\AI\tools\omnikit` | jan-stegeman/omnikit (planned, private) | engine setting `look` | lime (same as BootBay) | USB stick |
+| OmniKit | `D:\AI\tools\omnikit` | jan-stegeman/omnikit (private) | engine setting `look` | lime (same as BootBay) | USB stick |
 
 ## Accent tokens
 
